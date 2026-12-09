@@ -36,3 +36,33 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      # The guard: the run only passes if the live address really serves THIS build. A deployment can
+      # report success while something else answers (it happened: GitHub's automatic Jekyll build
+      # served the rendered README for two hours, with status 200 all the way). So: fetch the live
+      # pages past every cache, retry for a few minutes, and compare with the committed build.
+      - name: Verify the live pages
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -u
+          base="${PAGE_URL%/}"
+          verify() { # verify <path on the site> <built file>
+            title="$(grep -o '<title>[^<]*</title>' "$2" | head -n 1)"
+            build="$(grep -o 'assets/styles\.css?v=[0-9a-f]*' "$2" | head -n 1)"
+            if [ -z "$title" ] || [ -z "$build" ]; then echo "::error::$2 has no title or no stylesheet version"; return 1; fi
+            for attempt in $(seq 1 30); do
+              html="$(curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$base/$1?verify=${GITHUB_SHA}-${GITHUB_RUN_ATTEMPT}-$attempt" || true)"
+              if printf '%s' "$html" | grep -qF "$title" \
+                && printf '%s' "$html" | grep -qF "$build" \
+                && ! printf '%s' "$html" | grep -qi 'name="generator" content="Jekyll'; then
+                echo "ok: $base/$1 serves this build ($build) after $attempt attempt(s)"
+                return 0
+              fi
+              sleep 10
+            done
+            echo "::error::$base/$1 does not serve this build after 5 minutes (expected $title and $build, no Jekyll generator tag)"
+            printf '%s' "$html" | head -c 800
+            return 1
+          }
+          verify "" site/index.html
+          verify "en/" site/en/index.html
