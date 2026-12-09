@@ -4,14 +4,24 @@ The landing page for [Karlsberg Quest](https://schloss-karlsberg.github.io/karls
 free, open-source 3D action RPG for the browser, set on the real terrain of Schloss Karlsberg near
 Homburg (Saarland). German at `/`, English at `/en/`.
 
+**Live:** https://schloss-karlsberg.github.io/ (served from this repository by GitHub Pages; the
+game itself stays at [`/karlsberg-quest/`](https://schloss-karlsberg.github.io/karlsberg-quest/)).
+
+Related repositories:
+
+- [schloss-karlsberg/karlsberg-quest](https://github.com/schloss-karlsberg/karlsberg-quest): the game.
+- [schloss-karlsberg/karlsberg-quest-trailer](https://github.com/schloss-karlsberg/karlsberg-quest-trailer):
+  the intro trailer, hero loops and stills shown here (a HyperFrames project). The final video
+  files are served from this repository's `site/media/`.
+
 A static site: hand-written HTML, CSS and a little vanilla JavaScript. No framework, no runtime
 dependencies, no third-party requests. The built pages are committed in [`site/`](site/); that
-folder can be served as it is.
+folder is deployed as it is by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on
+every push to `main` (the workflow runs `scripts/check.mjs` first and builds nothing).
 
-> **Status: ready except for the legal pages and the address.** Pictures, hero loop and trailer
-> are the real ones, captured in the game. Impressum and Datenschutz are still placeholders, and
-> the site address in `site.config.json` is one too: see
-> [Before this goes online](#before-this-goes-online). Nothing here is deployed.
+> **Status:** pictures, hero loop and trailer are the real ones, captured in the game. Impressum
+> and Datenschutz are still placeholders: see
+> [Before you call this finished](#before-you-call-this-finished).
 
 ## Preview
 
@@ -71,6 +81,7 @@ of 28 July 1793. Change it, then `node src/build.mjs` and, for the social cards,
 | `scripts/shots.mjs`, `scripts/cards.mjs` | Screenshots for review; social cards and PNG icons (need a Playwright install, see the files) |
 | `media/` | Sources of the pictures and what fills which slot ([`media/README.md`](media/README.md)) |
 | `site.config.json` | Site address, game address, repository, game version, hero loop |
+| `.github/workflows/pages.yml` | Checks `site/` and deploys it to GitHub Pages |
 
 ## Working on it
 
@@ -134,29 +145,56 @@ cards carry it in the picture. It does not sit under each still: there the chapt
 on the pictures, and a caption per picture would break that. `scripts/check.mjs` fails if one of
 the places loses the line.
 
-## Before this goes online
+## Before you call this finished
 
 1. **Impressum and Datenschutz.** `site/impressum/`, `site/datenschutz/`, `site/en/legal-notice/`
-   and `site/en/privacy/` are placeholders that say what has to be filled in. They carry
-   `noindex`. The texts live in `src/content/*.mjs` under `legal`.
-2. **The address.** `siteUrl` in `site.config.json` is a placeholder (`karlsberg-quest.example`).
-   Canonical links, `hreflang`, the social card address, `robots.txt` and `sitemap.xml` use it.
-   Set it, set `siteUrlIsPlaceholder` to `false`, build.
-3. **Hosting.** Serve `site/` from the address and path in the config. Serve `404.html` with a
-   404 status for missing pages and support HTTP byte ranges for video seeking.
-4. **A licence for this repository**, if it is to be public. The game is MIT; this project has no
-   licence file yet. The pictures and videos that show the palace are bound by CC BY-SA 2.0 DE.
+   and `site/en/privacy/` are public placeholders: a short "this page will be completed" line and
+   the technical facts (static page, no cookies, no tracking, no third-party requests, hosted on
+   GitHub Pages, which processes visitors' IP addresses). They carry `noindex`. The texts live in
+   `src/content/*.mjs` under `legal`. Still to be written by the operator:
+   - **Impressum / legal notice:** name and postal address of the provider; a way to make contact
+     quickly by electronic means (usually an e-mail address); for an association or a company:
+     legal form, authorised representatives, register and registration number; if applicable,
+     the person responsible for editorial content; confirm which details this site needs.
+   - **Datenschutz / privacy:** name and contact details of the controller; the hosting provider
+     (GitHub Pages), which access data it logs (IP address, time, requested file), on what legal
+     basis and for how long; whether a data processing agreement exists and whether data is
+     transferred to a third country; the rights of data subjects (access, rectification,
+     erasure, restriction, objection, complaint to a supervisory authority); a note on the
+     external link to the game.
+
+   Once they are written, remove the placeholder banner (`legal.banner` and the `legal__banner`
+   check in `scripts/check.mjs`) and build.
+2. **A licence for this repository** (see [Licence](#licence)).
+3. **The hero loop:** `"night"` or `"fire"` in `site.config.json` (see above).
+
+## Hosting
+
+`site/` is served by GitHub Pages as the organisation site of `schloss-karlsberg`, so
+`robots.txt`, `sitemap.xml` and `404.html` sit at the domain root. `404.html` is self-contained
+and links to `/` and `/en/`; GitHub Pages serves it with a 404 status for missing pages outside
+the project sites (the game at `/karlsberg-quest/` is its own project site and is not affected).
+`siteUrl` in `site.config.json` is the address used for canonical links, `hreflang`, the social
+card address, `robots.txt` and `sitemap.xml`; change it and build if the site ever moves.
 
 ## Credits
 
 - Typefaces: IM Fell English by Igino Marini and Barlow by The Barlow Project Authors, SIL Open
   Font License 1.1. Licence texts in `src/fonts/` and, on the site, in `assets/fonts/`.
 - The lantern icon comes from the Karlsberg Quest repository (MIT, © 2026 Karlsberg Quest
-  contributors).
+  contributors; `src/LICENSE-lantern.txt`).
 - Pictures and videos are captured in the game. They show terrain data © GeoBasis-DE/LVGL-SL
   (2026), dl-de/by-2-0, data processed; map data © OpenStreetMap contributors, ODbL 1.0; and the
   palace reconstruction: „Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006,
   schloss-carlsberg.de · CC BY-SA 2.0 DE“. That line is required wherever the trailer, a hero
   loop or a picture of the palace is shown; see `media/README.md`.
-- Trailer music: “The Leviathan” by Eldritch Grim, CC0. Sounds and voice: see the credits pages
-  (`site/nachweise/`, `site/en/credits/`) and `media/CREDITS-export.md`.
+- Trailer music: “The Leviathan” by Eldritch Grim, CC0. Sounds and voice (the game's synthetic,
+  CC0 voice clips of Quirin Laub): see the credits pages (`site/nachweise/`, `site/en/credits/`)
+  and [`media/CREDITS-export.md`](media/CREDITS-export.md).
+
+## Licence
+
+No licence has been chosen for this repository yet; third-party material keeps its own licence
+as listed in the credits above, on the credits pages and in `media/CREDITS-export.md`. The
+required attribution lines (above all the palace reconstruction, CC BY-SA 2.0 DE) stay on the
+page as they are.

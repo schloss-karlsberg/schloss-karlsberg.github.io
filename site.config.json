@@ -1,6 +1,6 @@
 {
-  "siteUrl": "https://karlsberg-quest.example",
-  "siteUrlIsPlaceholder": true,
+  "siteUrl": "https://schloss-karlsberg.github.io",
+  "siteUrlIsPlaceholder": false,
   "gameUrl": "https://schloss-karlsberg.github.io/karlsberg-quest/",
   "newsUrl": "https://schloss-karlsberg.github.io/karlsberg-quest/neu.html",
   "repoUrl": "https://github.com/schloss-karlsberg/karlsberg-quest",

@@ -420,47 +420,31 @@ export default {
   },
 
   legal: {
-    banner: 'Placeholder. The operator of this site must fill in this page before publishing.',
+    banner: 'This page will be completed.',
     back: 'Back to the home page',
     imprint: {
       slug: 'legal-notice',
       title: 'Legal notice',
       metaTitle: 'Legal notice – Karlsberg Quest',
-      intro:
-        'The site operator will add the provider’s details here.',
-      todoHeading: 'For the operator to fill in',
-      todo: [
-        'Provider’s name and postal address.',
-        'A way to make contact quickly by electronic means, usually an e-mail address.',
-        'For an association or a company: legal form, authorised representatives, register and registration number.',
-        'If applicable, the person responsible for editorial content.',
-        'Confirm which details are required for this site.',
-      ],
-      knownHeading: 'What is already certain about this site',
+      intro: 'The details of the provider of this site will be added.',
+      knownHeading: 'What is certain about this site',
       known: [
         'It is a static site with no advertising, no shop and no user accounts.',
         'It links to the game and to the game’s public source repository.',
+        'It is hosted on GitHub Pages.',
       ],
     },
     privacy: {
       slug: 'privacy',
       title: 'Privacy',
       metaTitle: 'Privacy – Karlsberg Quest',
-      intro:
-        'The operator will add the privacy policy for the published site here.',
-      todoHeading: 'For the operator to fill in',
-      todo: [
-        'Name and contact details of the data controller.',
-        'The hosting provider, which access data it logs (such as IP address, time, requested file), on what legal basis and for how long.',
-        'Whether a data processing agreement with the hosting provider is in place, and whether data is transferred to a third country.',
-        'The rights of data subjects (access, rectification, erasure, restriction, objection, complaint to a supervisory authority).',
-        'Information about the external link to the game.',
-      ],
-      knownHeading: 'What is technically certain (as of the source code)',
+      intro: 'The privacy policy of this site will be added.',
+      knownHeading: 'What is technically certain',
       known: [
-        'The site sets no cookies and uses no local storage.',
+        'The site is static. It sets no cookies and uses no local storage.',
         'It contains no analytics, advertising or tracking scripts.',
         'Fonts, pictures and videos are served from the same domain. There are no embeds from video platforms and no requests to third parties.',
+        'The site is hosted on GitHub Pages; as the host, GitHub processes visitors’ IP addresses in order to deliver the site.',
         'External links (to the game, the source code, the sources) are only requested when clicked.',
       ],
     },

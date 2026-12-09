@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://karlsberg-quest.example/sitemap.xml
+Sitemap: https://schloss-karlsberg.github.io/sitemap.xml

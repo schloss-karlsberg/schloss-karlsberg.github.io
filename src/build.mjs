@@ -93,4 +93,4 @@ console.log(`hero loop: ${cfg.heroLoop}`);
 if (cfg.siteUrlIsPlaceholder) {
   console.warn(`! siteUrl is the placeholder ${cfg.siteUrl}: set the real address in site.config.json before publishing`);
 }
-console.warn('! Impressum and Datenschutz are placeholders: the owner must fill them in before publishing');
+console.warn('! Impressum and Datenschutz are placeholders: see "Before you call this finished" in README.md');

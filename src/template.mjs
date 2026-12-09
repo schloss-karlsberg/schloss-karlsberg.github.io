@@ -530,7 +530,7 @@ ${footer(ctx, { imprintHref: `../${c.legal.imprint.slug}/`, privacyHref: `../${c
 `;
 }
 
-/** Impressum / Datenschutz placeholders. `kind` is 'imprint' or 'privacy'. */
+/** Impressum / Datenschutz placeholders (the owner's checklist is in README.md). `kind` is 'imprint' or 'privacy'. */
 export function legalPage(ctx, kind, other) {
   const { c } = ctx;
   const page = c.legal[kind];
@@ -546,10 +546,6 @@ ${bar(ctx, { homeHref: '../', otherHref, sections: false })}
     <p class="legal__banner"><strong>${esc(c.legal.banner)}</strong></p>
     <h1>${esc(page.title)}</h1>
     <p>${esc(page.intro)}</p>
-    <h2>${esc(page.todoHeading)}</h2>
-    <ul>
-      ${page.todo.map((x) => `<li>${esc(x)}</li>`).join('\n      ')}
-    </ul>
     <h2>${esc(page.knownHeading)}</h2>
     <ul>
       ${page.known.map((x) => `<li>${esc(x)}</li>`).join('\n      ')}

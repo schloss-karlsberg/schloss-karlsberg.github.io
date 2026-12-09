@@ -412,47 +412,31 @@ export default {
   },
 
   legal: {
-    banner: 'Platzhalter. Diese Seite muss vor der Veröffentlichung vom Betreiber ausgefüllt werden.',
+    banner: 'Diese Seite wird noch ergänzt.',
     back: 'Zurück zur Startseite',
     imprint: {
       slug: 'impressum',
       title: 'Impressum',
       metaTitle: 'Impressum – Karlsberg Quest',
-      intro:
-        'Der Betreiber ergänzt hier die Angaben zum Anbieter.',
-      todoHeading: 'Vom Betreiber einzutragen',
-      todo: [
-        'Name und Anschrift des Anbieters.',
-        'Kontakt für eine schnelle elektronische Kontaktaufnahme, in der Regel eine E-Mail-Adresse.',
-        'Bei einem Verein oder einer Gesellschaft: Rechtsform, Vertretungsberechtigte, Register und Registernummer.',
-        'Gegebenenfalls die verantwortliche Person für redaktionelle Inhalte.',
-        'Prüfen, welche Angaben für diese Seite erforderlich sind.',
-      ],
-      knownHeading: 'Was über diese Seite schon feststeht',
+      intro: 'Die Angaben zum Anbieter dieser Seite werden noch ergänzt.',
+      knownHeading: 'Was über diese Seite feststeht',
       known: [
         'Sie ist eine statische Seite ohne Werbung, ohne Shop und ohne Nutzerkonten.',
         'Sie verlinkt auf das Spiel und auf dessen öffentliches Quellcode-Repository.',
+        'Sie wird über GitHub Pages bereitgestellt.',
       ],
     },
     privacy: {
       slug: 'datenschutz',
       title: 'Datenschutz',
       metaTitle: 'Datenschutz – Karlsberg Quest',
-      intro:
-        'Der Betreiber ergänzt hier die Datenschutzerklärung für die veröffentlichte Website.',
-      todoHeading: 'Vom Betreiber einzutragen',
-      todo: [
-        'Name und Kontaktdaten des Verantwortlichen.',
-        'Der Hosting-Anbieter, welche Zugriffsdaten er protokolliert (etwa IP-Adresse, Zeitpunkt, abgerufene Datei), auf welcher Rechtsgrundlage und wie lange.',
-        'Ob mit dem Hosting-Anbieter ein Vertrag zur Auftragsverarbeitung besteht und ob Daten in ein Drittland übermittelt werden.',
-        'Die Rechte der Betroffenen (Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Beschwerde bei einer Aufsichtsbehörde).',
-        'Informationen zum externen Link auf das Spiel.',
-      ],
-      knownHeading: 'Was technisch feststeht (Stand des Quelltexts)',
+      intro: 'Die Datenschutzerklärung dieser Seite wird noch ergänzt.',
+      knownHeading: 'Was technisch feststeht',
       known: [
-        'Die Seite setzt keine Cookies und nutzt keinen lokalen Speicher.',
+        'Die Seite ist statisch. Sie setzt keine Cookies und nutzt keinen lokalen Speicher.',
         'Sie enthält keine Analyse-, Werbe- oder Tracking-Skripte.',
         'Schriften, Bilder und Videos werden von derselben Domain ausgeliefert. Es gibt keine eingebetteten Inhalte von Videoplattformen und keine Anfragen an Dritte.',
+        'Die Seite wird über GitHub Pages bereitgestellt; GitHub verarbeitet als Hoster dabei die IP-Adressen der Besucher, um die Seite auszuliefern.',
         'Externe Links (zum Spiel, zum Quellcode, zu den Quellen) werden erst beim Anklicken aufgerufen.',
       ],
     },
