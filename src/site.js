@@ -217,7 +217,9 @@
         else {
           clip.failed = true; // the picture stays
           button.hidden = true;
+          figure.classList.remove('is-waiting');
         }
+        update(); // play the fallback, or give a failed clip's turn to the next one
       });
       button.addEventListener('click', () => {
         clip.choice = figure.dataset.state === 'playing' ? 'pause' : 'play';
@@ -240,6 +242,14 @@
       clip.height = smallScreen.matches ? 540 : clip.figure.clientWidth > 1280 ? 1080 : 720;
       return clip.height === 720 && webm && playsWebm ? webm : mp4[clip.height];
     }
+    /** The browser refuses to play without a gesture (a power saving mode, a policy): then
+     *  the section counts as paused, so its button and the badges offer to start the clips. */
+    function refused(error) {
+      if (error?.name !== 'NotAllowedError' || sectionPaused) return;
+      sectionPaused = true;
+      for (const clip of clips) if (clip.choice !== 'play') clip.choice = null;
+      update();
+    }
     function update() {
       const wanted = clips
         .filter((clip) => !clip.failed && pageLoaded && !document.hidden && clip.ratio > 0 &&
@@ -248,9 +258,13 @@
         .sort((a, b) => (b.choice === 'play') - (a.choice === 'play') || b.ratio - a.ratio)
         .slice(0, smallScreen.matches ? 2 : clips.length);
       for (const clip of clips) {
+        // A clip that will start by itself as soon as it is in view (or has a turn) shows its
+        // still without a play badge: a badge would say "press me" where nothing is needed.
+        clip.figure.classList.toggle('is-waiting', !clip.failed &&
+          (clip.choice === 'play' || (clip.choice !== 'pause' && !sectionPaused)));
         if (wanted.includes(clip)) {
           if (!clip.video.hasAttribute('src')) load(clip, pick(clip));
-          if (clip.video.paused) clip.video.play().catch(() => {});
+          if (clip.video.paused) clip.video.play().catch(refused);
         } else if (!clip.video.paused) {
           clip.video.pause();
         }
