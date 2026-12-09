@@ -1,4 +1,11 @@
-// The links and native trailer controls also work with JavaScript disabled.
+// Karlsberg Quest landing page: the little script.
+// The page reads, the play link works and the trailer has its native controls without it.
+// It does four things:
+//   1. keeps the top bar in view and gives it a solid ground once the hero is gone,
+//   2. lets the language switch land on the section the visitor is reading,
+//   3. gives the trailer one large play button and, on large screens, the 1080p file,
+//   4. turns the hero poster into the silent loop, but only when that is welcome: after the
+//      page has loaded, with no reduced motion and no data saver, while the hero is in view.
 (() => {
   'use strict';
   document.documentElement.classList.add('js');
@@ -134,8 +141,7 @@
   button.addEventListener('click', () => {
     userPaused = !userPaused;
     button.setAttribute('aria-pressed', String(userPaused));
-    if (userPaused) video.classList.remove('is-playing');
-    sync();
+    sync(); // paused, the loop holds its frame; the button stays to start it again
   });
 
   const afterLoad = () => {
