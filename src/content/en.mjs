@@ -143,7 +143,7 @@ export default {
           'In the end you stop running. You face the pack and decide what becomes of the chronicle: the museum, the fire, or your own keeping. Afterwards the tour group is waiting on the plateau, with cake, mulled wine and a string of lights.',
         ],
         notes: [
-          { label: 'Fact', text: 'By the early 19th century the palace had been taken down to its foundations. Stone for building it had come from the rubble of the Hohenburg.' },
+          { label: 'Fact', text: 'In 1796 citizens of Homburg leased the right to sell the ruin’s timber and stone. By the early 19th century the palace had been taken down to its foundations. Stone for building it had come from the rubble of the Hohenburg.' },
           { label: 'Fiction', text: 'The chronicle, the “Steinfraß” that eats the stones, and the pack as a haunting.' },
         ],
       },
@@ -192,7 +192,7 @@ export default {
     note: (duration, big, small) =>
       `${duration} minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: ${small} MB, or ${big} MB on large screens.`,
     describe: 'What the trailer shows',
-    description: 'A quiet opening in the present: a flight over the autumn forest, walkers seen from behind, the spring. Then the time slip into the summer of 1789. Three title cards divide the film: “One palace.” leads to the duel with the Schuldbuch, “One night.” to February 1793 with the lantern, the hounds and the huntsman’s chase, “One fire.” to the night of the fire and then 1796 with the creatures of stone. Then a moment of near silence, a fast final montage, the title with the question “What did the fire not devour?”, and last the pack running at the camera. The film’s end card reads “Coming Winter 2027” and “Play the preview free in your browser now”.',
+    description: 'A quiet opening in the present: a flight over the forest near Homburg. Cards say that a palace stood here, that a duke bought the estate on this hill on 27 July 1777, and that his palace burned on 28 July 1793; meanwhile the palace of 1789 rises over today’s forest, catches fire and vanishes. At the spring Quirin Laub, the voice in the brass compass, speaks his first line; after the time slip into the summer of 1789 he introduces himself. Four title cards divide the film. “One palace. Almost 14 million guilders” leads to the court, the kennel boy Jost, the stonecutter’s widow Hanne and the fight with the Schuldbuch. “One night. February 1793: the duke flees” leads to snow, eyes in the fog and the huntsman’s chase. “One fire. 28 July 1793” leads to the burning palace, the Strohmann (a figure of straw) and Hanne again, now in the burning ballroom, with Laub’s “One. Only one.” “One quarry. 1796: sold stone by stone” leads to the creatures of stone. Then a moment of near silence, in which the ruin of 1796 sinks back into today’s forest, and the question “What did the fire not devour?” A fast final montage follows, then the title, and last the pack running at the camera. The film’s end card reads “Coming Winter 2027” and “Play the preview free in your browser now”.',
     music: 'Music: “The Leviathan” by Eldritch Grim and “Determined Pursuit” by Emma_MA, both CC0.',
     allCredits: 'All credits',
     fallback: 'Your browser cannot play this video.',
