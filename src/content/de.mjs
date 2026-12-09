@@ -190,7 +190,7 @@ export default {
     note: (duration, big, small) =>
       `${duration} Minuten, mit Ton. Untertitel lassen sich im Player einschalten. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest: ${small} MB, auf großen Bildschirmen ${big} MB.`,
     describe: 'Was der Trailer zeigt',
-    description: 'Ein ruhiger Anfang im Heute: ein Flug über den Herbstwald, Wanderer von hinten, die Quelle. Dann der Zeitsprung in den Sommer 1789. „Ein Schloss.“: das Duell mit dem Schuldbuch. „Eine Nacht.“: Februar 1793, die Laterne, die Hunde, die Jagd des Pikeurs. „Ein Feuer.“: die Brandnacht, dann 1796 und die Wesen aus Stein. Ein Moment fast ohne Ton, eine schnelle Schlussmontage, der Titel mit der Frage „Was hat das Feuer nicht gefressen?“ und zuletzt die Meute, die auf die Kamera zuläuft. Die Schlusstafel des Films lautet „Winter 2027“ und „Vorabversion jetzt kostenlos im Browser spielen“.',
+    description: 'Ein ruhiger Anfang im Heute: ein Flug über den Herbstwald, Wanderer von hinten, die Quelle. Dann der Zeitsprung in den Sommer 1789. Drei Tafeln gliedern den Film. Auf „Ein Schloss.“ folgt das Duell mit dem Schuldbuch, auf „Eine Nacht.“ der Februar 1793 mit Laterne, Hunden und der Jagd des Pikeurs, auf „Ein Feuer.“ die Brandnacht und danach 1796 mit den Wesen aus Stein. Dann ein Moment fast ohne Ton, eine schnelle Schlussmontage, der Titel mit der Frage „Was hat das Feuer nicht gefressen?“ und zuletzt die Meute, die auf die Kamera zuläuft. Auf der Schlusstafel des Films stehen „Winter 2027“ und „Vorabversion jetzt kostenlos im Browser spielen“.',
     music: 'Musik: „The Leviathan“ von Eldritch Grim und „Determined Pursuit“ von Emma_MA, beide CC0.',
     allCredits: 'Alle Nachweise',
     fallback: 'Dein Browser spielt das Video nicht ab.',

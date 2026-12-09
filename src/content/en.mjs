@@ -198,7 +198,7 @@ export default {
     note: (duration, big, small) =>
       `${duration} minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: ${small} MB, or ${big} MB on large screens.`,
     describe: 'What the trailer shows',
-    description: 'A quiet opening in the present: a flight over the autumn forest, walkers seen from behind, the spring. Then the time slip into the summer of 1789. “One palace.”: the duel with the Schuldbuch. “One night.”: February 1793, the lantern, the hounds, the huntsman’s chase. “One fire.”: the night of the fire, then 1796 and the creatures of stone. A moment of near silence, a fast final montage, the title with the question “What did the fire not devour?”, and last the pack running at the camera. The film’s end card reads “Coming Winter 2027” and “Play the preview free in your browser now”.',
+    description: 'A quiet opening in the present: a flight over the autumn forest, walkers seen from behind, the spring. Then the time slip into the summer of 1789. Three title cards divide the film: “One palace.” leads to the duel with the Schuldbuch, “One night.” to February 1793 with the lantern, the hounds and the huntsman’s chase, “One fire.” to the night of the fire and then 1796 with the creatures of stone. Then a moment of near silence, a fast final montage, the title with the question “What did the fire not devour?”, and last the pack running at the camera. The film’s end card reads “Coming Winter 2027” and “Play the preview free in your browser now”.',
     music: 'Music: “The Leviathan” by Eldritch Grim and “Determined Pursuit” by Emma_MA, both CC0.',
     allCredits: 'All credits',
     fallback: 'Your browser cannot play this video.',
