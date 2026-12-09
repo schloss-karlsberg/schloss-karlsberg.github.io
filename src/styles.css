@@ -1136,12 +1136,16 @@ a:hover {
   border-radius: 50%;
   background: rgba(13, 18, 30, 0.72);
 }
-/* while a clip plays, its badge steps back until the pointer or the keyboard asks for it */
-.clip[data-state='playing'] .clip__toggle .badge {
+/* while a clip plays, and while it waits to start by itself, its badge steps back until the
+   pointer or the keyboard asks for it; it shows when the clip needs the visitor to start it */
+.clip[data-state='playing'] .clip__toggle .badge,
+.clip.is-waiting .clip__toggle .badge {
   opacity: 0;
 }
 .clip[data-state='playing'] .clip__toggle:hover .badge,
-.clip[data-state='playing'] .clip__toggle:focus-visible .badge {
+.clip[data-state='playing'] .clip__toggle:focus-visible .badge,
+.clip.is-waiting .clip__toggle:hover .badge,
+.clip.is-waiting .clip__toggle:focus-visible .badge {
   opacity: 1;
 }
 .clip__toggle:hover .badge {
@@ -1228,6 +1232,15 @@ a:hover {
     aspect-ratio: 21 / 9;
     width: 100%;
     max-height: 64vh;
+  }
+  /* the band comes out of the page's ground at its upper edge instead of starting with a cut */
+  .js .clip--band {
+    background: none;
+  }
+  .js .clip--band img,
+  .js .clip--band .clip__video {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
   }
   /* the picture sinks into the page's ground, so the title can stand on it */
   .js .clip--band::after {

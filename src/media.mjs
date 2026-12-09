@@ -298,7 +298,8 @@ export const heroLoops = {
 /**
  * The five looping clips of "What you do": 16:9, about six seconds, seamless, no audio track.
  * `mp4` holds the renditions by height; the page picks 540p on small screens, 720p from tablet
- * width up and 1080p only where the clip is shown wider than 1280 CSS pixels. `webm` (720p,
+ * width up and 1080p only where the clip is shown wide (wider than 1280 CSS pixels, or from
+ * 900 CSS pixels on a dense screen, which is the walking band on a laptop). `webm` (720p,
  * VP9) is offered only where it is clearly smaller than the 720p MP4; the script uses it when
  * the browser says it plays VP9 and falls back to the MP4 if it then does not.
  * `zoom` shows a clip enlarged around its focus point (the fight's figure is small).

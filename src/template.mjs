@@ -321,7 +321,7 @@ export function homePage(ctx, other) {
         <span class="doing__hint">${esc(c.doing.hint)}</span>
       </p>
     </div>
-    ${clipFigure(d[0], { sizes: '(min-width: 48rem) 100vw, 178vw', cls: 'clip--band' })}
+    ${clipFigure(d[0], { sizes: '100vw', cls: 'clip--band' })}
   </div>
   <div class="wrap">
     <ul class="deeds">

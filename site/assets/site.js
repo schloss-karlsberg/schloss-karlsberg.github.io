@@ -217,7 +217,9 @@
         else {
           clip.failed = true; // the picture stays
           button.hidden = true;
+          figure.classList.remove('is-waiting');
         }
+        update(); // play the fallback, or give a failed clip's turn to the next one
       });
       button.addEventListener('click', () => {
         clip.choice = figure.dataset.state === 'playing' ? 'pause' : 'play';
@@ -234,11 +236,26 @@
       clip.tried.push(src);
       clip.video.src = src;
     }
-    /** 540p on small screens, 720p from tablet width up, 1080p only where shown wider than 1280 px. */
+    /**
+     * 540p on small screens, 720p from tablet width up, 1080p only for a clip shown wide: wider
+     * than 1280 CSS px, or at least 900 CSS px on a dense screen where 720p would be stretched
+     * over more than 1800 device pixels (in practice: the walking band on a laptop or a large
+     * tablet). Never 1080p with data saving on.
+     */
     function pick(clip) {
       const { mp4, webm } = clip.sources;
-      clip.height = smallScreen.matches ? 540 : clip.figure.clientWidth > 1280 ? 1080 : 720;
+      const shown = clip.figure.clientWidth;
+      const wide = shown > 1280 || (shown >= 900 && shown * (window.devicePixelRatio || 1) >= 1800);
+      clip.height = smallScreen.matches ? 540 : wide && !savesData() ? 1080 : 720;
       return clip.height === 720 && webm && playsWebm ? webm : mp4[clip.height];
+    }
+    /** The browser refuses to play without a gesture (a power saving mode, a policy): then
+     *  the section counts as paused, so its button and the badges offer to start the clips. */
+    function refused(error) {
+      if (error?.name !== 'NotAllowedError' || sectionPaused) return;
+      sectionPaused = true;
+      for (const clip of clips) if (clip.choice !== 'play') clip.choice = null;
+      update();
     }
     function update() {
       const wanted = clips
@@ -248,9 +265,13 @@
         .sort((a, b) => (b.choice === 'play') - (a.choice === 'play') || b.ratio - a.ratio)
         .slice(0, smallScreen.matches ? 2 : clips.length);
       for (const clip of clips) {
+        // A clip that will start by itself as soon as it is in view (or has a turn) shows its
+        // still without a play badge: a badge would say "press me" where nothing is needed.
+        clip.figure.classList.toggle('is-waiting', !clip.failed &&
+          (clip.choice === 'play' || (clip.choice !== 'pause' && !sectionPaused)));
         if (wanted.includes(clip)) {
           if (!clip.video.hasAttribute('src')) load(clip, pick(clip));
-          if (clip.video.paused) clip.video.play().catch(() => {});
+          if (clip.video.paused) clip.video.play().catch(refused);
         } else if (!clip.video.paused) {
           clip.video.pause();
         }
