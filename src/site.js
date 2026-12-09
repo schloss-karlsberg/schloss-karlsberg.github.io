@@ -236,10 +236,17 @@
       clip.tried.push(src);
       clip.video.src = src;
     }
-    /** 540p on small screens, 720p from tablet width up, 1080p only where shown wider than 1280 px. */
+    /**
+     * 540p on small screens, 720p from tablet width up, 1080p only for a clip shown wide: wider
+     * than 1280 CSS px, or at least 900 CSS px on a dense screen where 720p would be stretched
+     * over more than 1800 device pixels (in practice: the walking band on a laptop or a large
+     * tablet). Never 1080p with data saving on.
+     */
     function pick(clip) {
       const { mp4, webm } = clip.sources;
-      clip.height = smallScreen.matches ? 540 : clip.figure.clientWidth > 1280 ? 1080 : 720;
+      const shown = clip.figure.clientWidth;
+      const wide = shown > 1280 || (shown >= 900 && shown * (window.devicePixelRatio || 1) >= 1800);
+      clip.height = smallScreen.matches ? 540 : wide && !savesData() ? 1080 : 720;
       return clip.height === 720 && webm && playsWebm ? webm : mp4[clip.height];
     }
     /** The browser refuses to play without a gesture (a power saving mode, a policy): then

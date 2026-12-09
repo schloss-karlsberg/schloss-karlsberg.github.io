@@ -135,8 +135,9 @@ way: no invented quotes, reviews, numbers or features. The game version on the p
 - The five clips of "Was du tust" are each a lazy picture (the clip's first frame) with a video
   over it. A clip gets a file and plays only while it is in view; phones get 540p and at most two
   clips at once, tablets and desktops 720p (WebM where it is clearly smaller and the browser
-  plays VP9, MP4 otherwise and as the fallback), 1080p only where a clip is shown wider than
-  1280 CSS pixels. One button pauses or plays the section, and each clip is its own button.
+  plays VP9, MP4 otherwise and as the fallback), 1080p only where a clip is shown wide
+  (wider than 1280 CSS pixels, or from 900 CSS pixels on a dense screen: the walking band on a
+  laptop). One button pauses or plays the section, and each clip is its own button.
   Under reduced motion and data saving no clip loads until it is asked for. Without JavaScript
   each clip is a plain player with native controls.
 - Pictures come as AVIF, WebP and JPEG in several widths, with width and height set and lazy
@@ -151,6 +152,9 @@ to about 29 KiB with gzip):
 | --- | --- | --- | --- |
 | 1280 px wide, 1× | 480 KiB, 11 requests | + 3.7 MB (1080p) | + 3.8 MB of clips (720p), 140 KiB of first frames |
 | 390 px wide, 3× | 642 KiB, 11 requests | + 1.6 MB (720p) | + 2.8 MB of clips (540p), 314 KiB of first frames |
+
+On a dense laptop screen (1280 px wide, 2×) the walking band takes its 1080p file, so the clips
+come to about 5.5 MB there instead of 3.8 MB.
 
 The German and the English page weigh the same within a few KiB. The hero picture is 96 KiB
 (AVIF, 1920 px) on both. No clip loads before it nears the screen, and none at all under reduced
