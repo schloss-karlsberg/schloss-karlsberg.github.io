@@ -1,0 +1,293 @@
+{
+ "note": "Five silent, seamless loops for the section 'Was du tust'. All 16:9, 30 fps, H.264 High yuv420p (+ VP9 at 720p), no audio track, a keyframe at the start. Posters are the exact first frame.",
+ "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+ "loops": [
+  {
+   "name": "gehen",
+   "order": 1,
+   "title": {
+    "de": "Gehen",
+    "en": "Walk"
+   },
+   "era": "today",
+   "video": {
+    "540": "gehen-540.mp4",
+    "720": "gehen-720.mp4",
+    "1080": "gehen-1080.mp4",
+    "720-webm": "gehen-720.webm"
+   },
+   "poster": {
+    "640": {
+     "avif": "gehen-poster-640.avif",
+     "webp": "gehen-poster-640.webp",
+     "jpg": "gehen-poster-640.jpg"
+    },
+    "1280": {
+     "avif": "gehen-poster-1280.avif",
+     "webp": "gehen-poster-1280.webp",
+     "jpg": "gehen-poster-1280.jpg"
+    }
+   },
+   "bytes": {
+    "gehen-1080.mp4": 2534509,
+    "gehen-720.mp4": 1168159,
+    "gehen-540.mp4": 667037,
+    "gehen-720.webm": 874351
+   },
+   "width": 1920,
+   "height": 1080,
+   "aspect": "16:9",
+   "fps": 30,
+   "frames": 176,
+   "duration": 5.867,
+   "audio": false,
+   "subject": "The visitor walks along the path through the clearing where the palace stood, November light between the trunks; locked-off camera.",
+   "focus": [
+    0.5,
+    0.56
+   ],
+   "alt": {
+    "de": "Eine Gestalt in roter Jacke geht auf einem Waldweg durch das Novemberlicht zwischen hohen Stämmen.",
+    "en": "A figure in a red jacket walks along a forest path through November light between tall trunks."
+   },
+   "palace": false,
+   "seam": "locked-off camera; the walker is out of the picture in the first and last 0.4 s, and those frames dissolve into each other",
+   "seamCheck": {
+    "seam": 1,
+    "median": 0.31,
+    "p95": 0.47,
+    "max": 1.05
+   }
+  },
+  {
+   "name": "fotografieren",
+   "order": 2,
+   "title": {
+    "de": "Fotografieren",
+    "en": "Photograph"
+   },
+   "era": "today",
+   "video": {
+    "540": "fotografieren-540.mp4",
+    "720": "fotografieren-720.mp4",
+    "1080": "fotografieren-1080.mp4",
+    "720-webm": "fotografieren-720.webm"
+   },
+   "poster": {
+    "640": {
+     "avif": "fotografieren-poster-640.avif",
+     "webp": "fotografieren-poster-640.webp",
+     "jpg": "fotografieren-poster-640.jpg"
+    },
+    "1280": {
+     "avif": "fotografieren-poster-1280.avif",
+     "webp": "fotografieren-poster-1280.webp",
+     "jpg": "fotografieren-poster-1280.jpg"
+    }
+   },
+   "bytes": {
+    "fotografieren-1080.mp4": 1007905,
+    "fotografieren-720.mp4": 521993,
+    "fotografieren-540.mp4": 332172,
+    "fotografieren-720.webm": 266614
+   },
+   "width": 1920,
+   "height": 1080,
+   "aspect": "16:9",
+   "fps": 30,
+   "frames": 180,
+   "duration": 6,
+   "audio": false,
+   "subject": "The phone's viewfinder at 2x at the tour's deer stop: the roe doe and her fawn graze, one lifts its head. The viewfinder frame is the game's own UI.",
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "alt": {
+    "de": "Im Sucher der Handykamera äsen eine Ricke und ihr Kitz zwischen den Bäumen; eines hebt den Kopf.",
+    "en": "In the phone camera's viewfinder a roe doe and her fawn graze between the trees; one lifts its head."
+   },
+   "palace": false,
+   "seam": "held viewfinder, no camera movement; 1 s dissolve between two moments in which both animals graze",
+   "seamCheck": {
+    "seam": 0.63,
+    "median": 0.05,
+    "p95": 0.11,
+    "max": 0.54
+   }
+  },
+  {
+   "name": "schleichen",
+   "order": 3,
+   "title": {
+    "de": "Schleichen",
+    "en": "Sneak"
+   },
+   "era": "1793-02",
+   "video": {
+    "540": "schleichen-540.mp4",
+    "720": "schleichen-720.mp4",
+    "1080": "schleichen-1080.mp4",
+    "720-webm": "schleichen-720.webm"
+   },
+   "poster": {
+    "640": {
+     "avif": "schleichen-poster-640.avif",
+     "webp": "schleichen-poster-640.webp",
+     "jpg": "schleichen-poster-640.jpg"
+    },
+    "1280": {
+     "avif": "schleichen-poster-1280.avif",
+     "webp": "schleichen-poster-1280.webp",
+     "jpg": "schleichen-poster-1280.jpg"
+    }
+   },
+   "bytes": {
+    "schleichen-1080.mp4": 2299157,
+    "schleichen-720.mp4": 1087176,
+    "schleichen-540.mp4": 656302,
+    "schleichen-720.webm": 967431
+   },
+   "width": 1920,
+   "height": 1080,
+   "aspect": "16:9",
+   "fps": 30,
+   "frames": 180,
+   "duration": 6,
+   "audio": false,
+   "subject": "February 1793, night and snow: the visitor crouches with the lantern out while a hound of smoke with ember eyes trots past a few metres away and goes off into the fog.",
+   "focus": [
+    0.55,
+    0.52
+   ],
+   "alt": {
+    "de": "Schneenacht: Eine geduckte Gestalt mit gelöschter Laterne, wenige Meter vor ihr trabt ein Hund aus Rauch mit glühenden Augen vorbei.",
+    "en": "A snowy night: a crouched figure with a dark lantern; a few metres ahead a hound of smoke with glowing eyes trots past."
+   },
+   "palace": false,
+   "seam": "locked-off camera; the hound comes in from outside the frame and is far off in the fog at the end, where a 0.4 s dissolve takes it away",
+   "seamCheck": {
+    "seam": 1.35,
+    "median": 0.7,
+    "p95": 1.33,
+    "max": 1.46
+   }
+  },
+  {
+   "name": "kaempfen",
+   "order": 4,
+   "title": {
+    "de": "Kämpfen",
+    "en": "Fight"
+   },
+   "era": "1789",
+   "video": {
+    "540": "kaempfen-540.mp4",
+    "720": "kaempfen-720.mp4",
+    "1080": "kaempfen-1080.mp4",
+    "720-webm": "kaempfen-720.webm"
+   },
+   "poster": {
+    "640": {
+     "avif": "kaempfen-poster-640.avif",
+     "webp": "kaempfen-poster-640.webp",
+     "jpg": "kaempfen-poster-640.jpg"
+    },
+    "1280": {
+     "avif": "kaempfen-poster-1280.avif",
+     "webp": "kaempfen-poster-1280.webp",
+     "jpg": "kaempfen-poster-1280.jpg"
+    }
+   },
+   "bytes": {
+    "kaempfen-1080.mp4": 2597479,
+    "kaempfen-720.mp4": 1153289,
+    "kaempfen-540.mp4": 693361,
+    "kaempfen-720.webm": 1072849
+   },
+   "width": 1920,
+   "height": 1080,
+   "aspect": "16:9",
+   "fps": 30,
+   "frames": 180,
+   "duration": 6,
+   "audio": false,
+   "subject": "The Schuldbuch at dusk: its red ring fills, the visitor rolls out of it, answers with the Bannlicht, walks back in and strikes. No HUD.",
+   "focus": [
+    0.42,
+    0.45
+   ],
+   "alt": {
+    "de": "Unter einem riesigen aufgeschlagenen Buch füllt sich ein roter Ring; eine kleine Gestalt rollt hinaus und antwortet mit einem Lichtkegel.",
+    "en": "A red ring fills under a giant open book; a small figure rolls out of it and answers with a cone of light."
+   },
+   "palace": true,
+   "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+   "seam": "fixed camera; one 6 s cycle of the exchange, captured on its second run so the start equals the end; 0.4 s dissolve",
+   "seamCheck": {
+    "seam": 2.05,
+    "median": 0.85,
+    "p95": 4.2,
+    "max": 36.15
+   }
+  },
+  {
+   "name": "waehlen",
+   "order": 5,
+   "title": {
+    "de": "Wählen",
+    "en": "Choose"
+   },
+   "era": "1793-07",
+   "video": {
+    "540": "waehlen-540.mp4",
+    "720": "waehlen-720.mp4",
+    "1080": "waehlen-1080.mp4",
+    "720-webm": "waehlen-720.webm"
+   },
+   "poster": {
+    "640": {
+     "avif": "waehlen-poster-640.avif",
+     "webp": "waehlen-poster-640.webp",
+     "jpg": "waehlen-poster-640.jpg"
+    },
+    "1280": {
+     "avif": "waehlen-poster-1280.avif",
+     "webp": "waehlen-poster-1280.webp",
+     "jpg": "waehlen-poster-1280.jpg"
+    }
+   },
+   "bytes": {
+    "waehlen-1080.mp4": 1825440,
+    "waehlen-720.mp4": 811754,
+    "waehlen-540.mp4": 487361,
+    "waehlen-720.webm": 469080
+   },
+   "width": 1920,
+   "height": 1080,
+   "aspect": "16:9",
+   "fps": 30,
+   "frames": 180,
+   "duration": 6,
+   "audio": false,
+   "subject": "28 July 1793, the burning ballroom: flames at the tall windows, sparks, Hanne waiting, three things marked by rings on the floor. No choice UI, no outcome.",
+   "focus": [
+    0.55,
+    0.55
+   ],
+   "alt": {
+    "de": "Im brennenden Festsaal wartet Hanne; helle Ringe am Boden markieren drei Dinge, Funken steigen auf.",
+    "en": "Hanne waits in the burning ballroom; bright rings on the floor mark three things, sparks rise."
+   },
+   "palace": true,
+   "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+   "seam": "locked-off camera; 1 s dissolve of flames and sparks",
+   "seamCheck": {
+    "seam": 1.77,
+    "median": 0.87,
+    "p95": 1.41,
+    "max": 1.6
+   }
+  }
+ ]
+}

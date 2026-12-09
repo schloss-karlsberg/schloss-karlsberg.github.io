@@ -12,11 +12,19 @@ swap a picture or a video. The slot map in code is [`src/media.mjs`](../src/medi
 | `trailer/` | The trailer poster | yes |
 | `CREDITS-export.md`, `stills-export.json`, `manifest-export.json` | The delivery's own credits and descriptions, kept as the record | yes |
 
-The delivered videos and captions are in `site/media/`. Their filenames carry the first 12
-hex digits of their SHA-256 digest before the extension (`shasum -a 256 <file> | cut -c1-12`).
-When replacing a file, recompute its digest, rename the file and update its path in
-`src/media.mjs`; `scripts/check.mjs` fails if name and content disagree. The two 720p trailers were encoded locally from the
-delivered 1080p trailers:
+The delivered videos and captions are in `site/media/` under content-hashed names (the first 12
+hex digits of the file's SHA-256 before the extension). `src/video.json` maps each logical name
+(`trailer-de.mp4`) to its stored name; `scripts/video.mjs` writes both:
+
+```sh
+node scripts/video.mjs trailer-de.mp4 trailer-de-720.mp4 trailer-de.vtt   # add or replace by name
+node scripts/video.mjs --prefix uc- gehen-720.mp4                         # the clips carry the prefix uc-
+node scripts/video.mjs --list
+```
+
+Replacing a file removes the old copy; `scripts/check.mjs` fails if a name and its content
+disagree or if `site/media/` holds a video the manifest does not know. The two 720p trailers were
+encoded locally from the delivered 1080p trailers:
 
 ```sh
 ffmpeg -i trailer-de.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -profile:v high -pix_fmt yuv420p \
@@ -34,10 +42,11 @@ ffmpeg -i trailer-de.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -profile:
 | J3 / J3b | Journey, February 1793 | `j3-1793-02-wide.jpg`, `j3b-1793-02-meute.jpg` | The palace in the snow night; the pack |
 | J4 / J4b | Journey, 28 July 1793 | `j4-1793-07-wide.jpg`, `j4b-1793-07-festsaal.jpg` | The palace burning; the ballroom |
 | J5 / J5b | Journey, 1796 | `j5-1796-wide.jpg`, `j5b-1796-steinfresser.jpg` | The court as a stone yard; Steinfresser |
-| D1 | What you do: walk and photograph (21:9, full width) | `d1-heute-weg.jpg` | The path along the Karlsbergweiher |
-| D3 | What you do: sneak (4:3) | `d3-1793-02-schleichen.jpg` | Crouched in the snow, a hound close |
-| D4 | What you do: fight (16:9) | `d4-kampf-schuldbuch.jpg` | The Schuldbuch and the Bannlicht |
-| D5 | What you do: choose (16:9) | `d5-1793-07-wahl.jpg` | The choice in the burning ballroom |
+| U1 | What you do: walk (a band across the page, 21:9 on wide screens) | `uc-gehen-*`, first frame `usecases/uc-gehen.jpg` | The visitor walks through the clearing where the palace stood |
+| U2 | What you do: photograph | `uc-fotografieren-*`, `usecases/uc-fotografieren.jpg` | The phone's viewfinder with the roe doe and her fawn |
+| U3 | What you do: sneak | `uc-schleichen-*`, `usecases/uc-schleichen.jpg` | Crouched in the snow while a hound of smoke trots past |
+| U4 | What you do: fight (shown enlarged 1.25× around its focus) | `uc-kaempfen-*`, `usecases/uc-kaempfen.jpg` | The Schuldbuch's red ring, the roll out of it, the Bannlicht |
+| U5 | What you do: choose | `uc-waehlen-*`, `usecases/uc-waehlen.jpg` | Hanne in the burning ballroom, three things marked on the floor |
 | T1 | Trailer, before playback | `trailer/trailer-poster.jpg` | The burning palace, with the film's 2.39:1 bars |
 | O1 / O2 | The real place (3:2) | `o1-quelle-heute.jpg`, `o2-quelle-1789.jpg` | The same camera at the spring, today and in 1789 |
 
@@ -45,9 +54,13 @@ Not used: `h1-hero-1440` (the hero uses the loop's own first frame, so the swap 
 seen), `hero-poster-portrait.jpg` (on portrait screens the page cuts the same first frame around
 its focus point, for the same reason), `trailer-first-frame`, `trailer-en-subtitled.mp4`.
 
-There is no D2 (the phone camera with the deer): "photograph" has no picture of its own. Its text
-stands under D1 beside "walk", because both belong to the present-day wood that D1 shows. A still
-of the photo mode would be the one worthwhile addition.
+The five clips of "What you do" are silent, seamless loops of about six seconds, 16:9, delivered
+as 1080p, 720p and 540p MP4 and 720p WebM (`usecases-export.json` has the details of each, among
+them how its seam was closed). The picture under each clip is its first frame, taken from the
+1080p file (`ffmpeg -i <clip>-1080.mp4 -frames:v 1 uc-<clip>.png`) and cut by `scripts/media.mjs`
+like every other picture: a new clip needs its new first frame, or the start will show.
+
+The stills D1 to D5 that this section showed before the clips are no longer on the page.
 
 ## How the pictures are cut
 
@@ -58,7 +71,7 @@ cuts further:
 - the hero covers the screen (16:9 on wide screens, a 4:5 box on portrait screens);
 - the wide journey stills are capped at 72 % of the screen height on wide screens and shown 4:3
   on phones;
-- D1 is shown 16:9 on phones.
+- the walking clip is a 21:9 band on wide screens and 16:9 on phones.
 
 The chapter title stands on the lower left corner of each wide journey still, and the lower 40 %
 of the still fades into the era's ground colour.
@@ -83,7 +96,7 @@ reconstruction, which is CC BY-SA 2.0 DE. This line has to stay wherever they ar
 > Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE
 
 The page prints the linked credit once at the head of the journey (it says there that it applies
-to every picture of the palace on the page), below the trailer, in the footer of every page and
+to every picture and clip of the palace on the page; the clips "fight" and "choose" show it), below the trailer, in the footer of every page and
 on the credits pages. The social cards carry it as part of the image. `scripts/check.mjs` fails
 if one of these places loses it. The music and sound credits of the trailer are in
 `src/credits.mjs`, taken from `CREDITS-export.md`.
