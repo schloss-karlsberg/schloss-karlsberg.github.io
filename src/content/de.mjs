@@ -75,7 +75,7 @@ export default {
         wide: 'eraHeute',
         detail: 'eraHeuteDetail',
         body: [
-          'Treffpunkt ist der Wanderparkplatz am Waldrand. Eine Gruppe von fünfzehn Leuten geht los: über den Felsenpfad, am Karlsbergweiher entlang, hinauf zur Karlsbergquelle. Unterwegs lernst du, wie du dich bewegst, zuhörst, schleichst und fotografierst. Gekämpft wird hier nicht.',
+          'Treffpunkt ist der Wanderparkplatz am Waldrand. Die fünfzehnköpfige Gruppe zieht los: über den Felsenpfad, am Karlsbergweiher entlang, hinauf zur Karlsbergquelle. Unterwegs lernst du, wie du dich bewegst, zuhörst, schleichst und fotografierst. Auf dem Waldspaziergang gibt es keine Kämpfe.',
           'Zwischen den Buchen stehen eine Ricke und ihr Kitz. Zwei Hunde rennen bellend ins Unterholz. Am Weiher leiht dir die Försterin Marlene ihren Messstab. An der Quelle geht die Gruppe voraus, und im Trog liegt eine Bussole aus Messing. Sie spricht.',
         ],
         notes: [
@@ -182,7 +182,7 @@ export default {
     play: 'Trailer abspielen',
     note: (duration, big, small) =>
       `Laufzeit ${duration}, mit deutschem Ton und deutschen Untertiteln. Die kleinere Fassung hat ${small} MB, die größere ${big} MB.`,
-    description: 'Eine Wandergruppe zieht durch den Herbstwald zur Karlsbergquelle. Aus dem Brunnentrog spricht Quirin Laub, eine Bussole aus Messing. Das Wasser führt in den Sommer 1789 zum Schloss. Es folgen eine verschneite Nacht mit einer geisterhaften Meute, das brennende Schloss und ein Kampf in der Ruine von 1796. Zum Schluss kehrt der Film zur Quelle zurück und zeigt den Titel des Spiels.',
+    description: 'Eine Wandergruppe zieht durch den Herbstwald zur Karlsbergquelle. Aus dem Brunnentrog spricht Quirin Laub, eine Bussole aus Messing. Das Wasser führt in den Sommer 1789 zum Schloss. Es folgen eine verschneite Nacht mit einer geisterhaften Meute, das brennende Schloss und ein Kampf in der Ruine von 1796. Zum Schluss kehrt der Film zur Quelle zurück. Der Abspann zeigt den Titel des Spiels und lädt zum kostenlosen Spielen im Browser ein.',
     music: 'Musik: „The Leviathan“ von Eldritch Grim, CC0.',
     allCredits: 'Alle Nachweise',
     fallback: 'Dein Browser spielt das Video nicht ab.',
@@ -210,7 +210,7 @@ export default {
       },
       {
         label: 'Fiktion',
-        text: 'Erfunden sind der Geometer Quirin Laub und seine Bussole, die Försterin Marlene, Hanne, der Kanzlist Soll, der Hundejunge Jost, die Chronik, die Meute als Spuk und alle Gegner. Historische Personen sagen nur, was überliefert ist. Der Herzog ist nie zu sehen.',
+        text: 'Erfunden sind der Geometer Quirin Laub und seine Bussole, die Försterin Marlene, Hanne, der Kanzlist Soll, der Hundejunge Jost, die Chronik, die Meute als Spuk und alle Gegner. Historische Personen sprechen überlieferte Zeilen.',
       },
       {
         label: 'Hypothese',
@@ -311,7 +311,7 @@ export default {
       },
       {
         q: 'Für wen ist das Spiel gedacht?',
-        a: 'Für Erwachsene und Jugendliche ab 16 Jahren, laut Inhaltshinweis im Spiel. Vor dem Start steht ein Inhaltshinweis: Es gibt Schreckmomente, Kämpfe gegen erfundene Spukgestalten, eine Verfolgung durch die Meute und eine Szene in einem brennenden Gebäude. Gewalt gegen Menschen wird nur angedeutet, Blut ist nicht zu sehen. In den Einstellungen gibt es einen sanften Modus und die Option „Weniger Bewegung“.',
+        a: 'Für Erwachsene und Jugendliche ab 16 Jahren, laut Inhaltshinweis im Spiel. Vor dem Start steht ein Inhaltshinweis: Es gibt Schreckmomente, Kämpfe gegen erfundene Spukgestalten, eine Verfolgung durch die Meute und eine Szene in einem brennenden Gebäude. Zur Sprache kommen auch Armut, ausstehende Löhne, ein tödlicher Unfall, Plünderung und Zerstörung. Gewalt gegen Menschen wird nur angedeutet, Blut ist nicht zu sehen. In den Einstellungen gibt es einen sanften Modus und die Option „Weniger Bewegung“.',
       },
       {
         q: 'Wer steckt dahinter?',
@@ -437,7 +437,7 @@ export default {
       title: 'Datenschutz',
       metaTitle: 'Datenschutz – Karlsberg Quest',
       intro:
-        'Hier steht noch keine Datenschutzerklärung. Wer diese Seite veröffentlicht, muss sie selbst schreiben oder schreiben lassen. Die Liste unten nennt, was hinein gehört und was sich technisch über diese Seite sagen lässt.',
+        'Der Betreiber ergänzt hier die Datenschutzerklärung für die veröffentlichte Website.',
       todoHeading: 'Vom Betreiber einzutragen',
       todo: [
         'Name und Kontaktdaten des Verantwortlichen.',

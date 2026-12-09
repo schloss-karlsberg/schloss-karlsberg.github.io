@@ -14,7 +14,7 @@ import de from './content/de.mjs';
 import en from './content/en.mjs';
 import * as credits from './credits.mjs';
 import { attribution, heroLoops, slots, trailer } from './media.mjs';
-import { creditsPage, homePage, legalPage } from './template.mjs';
+import { creditsPage, homePage, legalPage, notFoundPage } from './template.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
@@ -38,6 +38,7 @@ write('assets/styles.css', css);
 write('assets/site.js', js);
 cpSync(join(src, 'fonts'), join(out, 'assets/fonts'), { recursive: true });
 cpSync(join(src, 'favicon.svg'), join(out, 'assets/favicon.svg'));
+cpSync(join(src, 'LICENSE-lantern.txt'), join(out, 'assets/LICENSE-lantern.txt'));
 
 // --- pages ---------------------------------------------------------------------------------------
 const pages = [];
@@ -45,8 +46,8 @@ const bytes = (file) => statSync(join(out, file)).size;
 const ctx = (c, base) => ({ c, cfg, media, slots, heroLoops, trailer, attribution, credits, bytes, base, assetVersion });
 if (!heroLoops[cfg.heroLoop]) throw new Error(`site.config.json: heroLoop must be one of ${Object.keys(heroLoops).join(', ')}`);
 
-pages.push(write('index.html', homePage(ctx(de, ''))));
-pages.push(write('en/index.html', homePage(ctx(en, '../'))));
+pages.push(write('index.html', homePage(ctx(de, ''), en)));
+pages.push(write('en/index.html', homePage(ctx(en, '../'), de)));
 pages.push(write(`${de.credits.slug}/index.html`, creditsPage(ctx(de, '../'), en)));
 pages.push(write(`en/${en.credits.slug}/index.html`, creditsPage(ctx(en, '../../'), de)));
 for (const kind of ['imprint', 'privacy']) {
@@ -56,7 +57,9 @@ for (const kind of ['imprint', 'privacy']) {
 
 // --- robots.txt and sitemap.xml ------------------------------------------------------------------
 const origin = cfg.siteUrl.replace(/\/$/, '');
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+const sitePath = new URL(`${origin}/`).pathname;
+write('404.html', notFoundPage(sitePath));
+write('robots.txt', `User-agent: *\nAllow: ${sitePath}\n\nSitemap: ${origin}/sitemap.xml\n`);
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -81,7 +84,7 @@ ${[
 );
 
 // --- report --------------------------------------------------------------------------------------
-console.log(`built ${pages.join(', ')} and 4 legal placeholders (assets v=${assetVersion})`);
+console.log(`built ${pages.join(', ')} plus 404.html and 4 legal placeholders (assets v=${assetVersion})`);
 const missing = Object.keys(slots).filter((name) => !media[name]);
 if (missing.length) console.warn(`! pictures missing for: ${missing.join(', ')} (run: node scripts/media.mjs)`);
 const placeholders = Object.entries(slots).filter(([, s]) => s.placeholder).length;

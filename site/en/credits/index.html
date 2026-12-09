@@ -15,8 +15,8 @@
 <link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/styles.css?v=572e6b1c">
-<script src="../../assets/site.js?v=572e6b1c" defer></script>
+<link rel="stylesheet" href="../../assets/styles.css?v=bfd81c4c">
+<script src="../../assets/site.js?v=bfd81c4c" defer></script>
 </head>
 <body class="legal">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,13 +37,14 @@
     <a class="btn btn--small" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Play now</a>
   </div>
 </header>
-<main id="main" class="legal__main">
+<main id="main" tabindex="-1" class="legal__main">
   <div class="sheet sheet--narrow">
     <h1>Credits</h1>
     <p>What you see and hear on this site, where it comes from and under which licence.</p>
 
     <h2>Pictures and videos</h2>
     <p>All pictures and videos on this site were captured in the game, on its highest graphics tier. The game’s code and own content are under the MIT licence, © 2026 Karlsberg Quest contributors.</p>
+    <p>Lantern icon from the game, © 2026 Karlsberg Quest contributors. <a href="../../assets/LICENSE-lantern.txt">MIT</a>.</p>
 
     <h2>Palace reconstruction</h2>
     <p>The palace of 1789 in the game is a hypothesis. Its model is CC BY-SA 2.0 DE, not MIT. The following line applies to the trailer, both videos at the top of the page and every picture that shows the palace:</p>
@@ -51,16 +52,17 @@
 
     <h2>Terrain, maps, paths</h2>
     <ul>
-      <li>Terrain, vegetation height, point cloud and historic maps: © GeoBasis-DE/LVGL-SL (2026), data processed. <a href="https://www.govdata.de/dl-de/by-2-0">Data licence Germany – attribution – version 2.0</a></li>
+      <li>Terrain, vegetation height and point cloud: © GeoBasis-DE/LVGL-SL (2026), data processed. <a href="https://www.govdata.de/dl-de/by-2-0">Data licence Germany – attribution – version 2.0</a></li>
+      <li>Historic maps: Geoportal Saarland, © GeoBasis-DE/LVGL-SL (2026), data processed. <a href="https://www.govdata.de/dl-de/by-2-0">Data licence Germany – attribution – version 2.0</a></li>
       <li>Paths, water and places: © OpenStreetMap contributors. <a href="https://www.openstreetmap.org/copyright">ODbL 1.0</a></li>
-      <li>3D models and textures: Poly Haven, poly.pizza (Kenney, Quaternius and others), own models. <a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/public/assets/LICENSES.json">CC0 1.0; every file is listed in the game’s LICENSES.json</a></li>
+      <li>3D models and textures: Poly Haven, poly.pizza (Kenney, Quaternius and others). <a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/public/assets/LICENSES.json">CC0 1.0; every file is listed in the game’s LICENSES.json</a></li>
     </ul>
 
     <h2>Trailer: music, voice, sounds</h2>
     <h3>Music</h3>
     <p><a href="https://opengameart.org/content/the-leviathan" lang="en">“The Leviathan”</a> by Eldritch Grim, CC0 1.0.</p>
     <h3>Voice</h3>
-    <p>Quirin Laub, the talking compass: recordings from the game. The voice is synthetic (MOSS-TTS-v1.5), not a real person, and is CC0 1.0.</p>
+    <p>Quirin Laub, the talking compass: recordings from the game. The recordings were synthesised with OpenMOSS’s MOSS-TTS-v1.5 and are licensed CC0 1.0. The voice model is licensed Apache-2.0.</p>
     <h3>Sounds</h3>
     <p>All CC0 1.0, from Freesound:</p>
     <ul class="credit-list">
@@ -89,7 +91,7 @@
     <p><a href="../">Back to the home page</a></p>
   </div>
 </main>
-<footer class="foot">
+<footer class="foot" id="footer">
   <h2 class="vh">Licences, sources, legal</h2>
   <div class="foot__grid">
     <section>

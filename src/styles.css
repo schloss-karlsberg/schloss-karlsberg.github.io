@@ -140,6 +140,7 @@ h3 {
   font-weight: 400;
   line-height: 1.05;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 h2 {
   font-size: var(--fs-h2);
@@ -148,6 +149,7 @@ h2 {
 p {
   margin: 0 0 1em;
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 ul,
 ol,
@@ -200,7 +202,8 @@ a:hover {
 .skip {
   position: absolute;
   left: 0.75rem;
-  top: -4rem;
+  top: 0.75rem;
+  transform: translateY(calc(-100% - 1rem));
   z-index: 30;
   padding: 0.6rem 1rem;
   background: var(--laterne);
@@ -208,7 +211,7 @@ a:hover {
   font-weight: 600;
 }
 .skip:focus {
-  top: 0.75rem;
+  transform: none;
 }
 
 /* ---------- the call to action: a ticket for the tour ---------- */
@@ -250,7 +253,8 @@ a:hover {
   transform: translateY(1px);
 }
 .btn--small {
-  padding: 0.5em 1em 0.55em;
+  min-height: 44px;
+  padding: 0.75em 0.85em;
   font-size: 1rem;
 }
 .btn--small::before {
@@ -258,6 +262,9 @@ a:hover {
   mask-size: 51% 51%;
 }
 .link-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--hell);
   font-weight: 600;
 }
@@ -272,7 +279,7 @@ a:hover {
   gap: 1.5rem;
   height: var(--bar-h);
   padding-inline: var(--gutter);
-  background: linear-gradient(rgba(9, 12, 20, 0.72), rgba(9, 12, 20, 0));
+  background: rgba(13, 18, 30, 0.88);
 }
 .js .bar {
   position: fixed;
@@ -294,6 +301,9 @@ a:hover {
 }
 .bar__mark {
   display: flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
   align-items: center;
   gap: 0.5rem;
   color: var(--hell);
@@ -324,6 +334,9 @@ a:hover {
   list-style: none;
 }
 .bar__nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--hell);
   font-size: 1rem;
   text-decoration: none;
@@ -350,8 +363,8 @@ a:hover {
 .lang > * {
   display: grid;
   place-items: center;
-  min-width: 2.25rem;
-  height: 2.25rem;
+  min-width: max(44px, 2.25rem);
+  min-height: max(44px, 2.25rem);
   border: 1px solid transparent;
 }
 .lang__current {
@@ -436,7 +449,7 @@ a:hover {
       rgba(19, 26, 42, 0.1) 72%,
       rgba(9, 12, 20, 0.35) 100%
     ),
-    linear-gradient(to right, rgba(19, 26, 42, 0.6), rgba(19, 26, 42, 0) 62%);
+    linear-gradient(to right, rgba(19, 26, 42, 0.77), rgba(19, 26, 42, 0) 68%);
 }
 .hero__text {
   position: relative;
@@ -472,22 +485,31 @@ a:hover {
   color: var(--hell);
   font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
 }
+.hero__credits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  background: var(--tinte);
+  padding: 0.25rem 0.65rem;
+}
+.hero__credits p {
+  margin: 0;
+}
 .hero__pause {
-  position: absolute;
-  right: var(--gutter);
-  bottom: clamp(1.25rem, 4vh, 2.5rem);
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: max(44px, 2.75rem);
+  height: max(44px, 2.75rem);
   border: 1px solid rgba(239, 231, 212, 0.55);
   border-radius: 50%;
-  background: rgba(13, 18, 30, 0.6);
+  background: var(--tinte-tief);
   color: var(--hell);
   cursor: pointer;
 }
 .hero__pause[hidden] {
-  display: none;
+  visibility: hidden;
 }
 .hero__pause:hover {
   border-color: var(--laterne);
@@ -545,8 +567,7 @@ a:hover {
   }
 }
 
-/* portrait screens: the picture on top in 4:5 (cut from the same frame around the focus
-   point), the headline over its lower edge */
+/* Portrait crops keep the same framing as the loop, with the headline below the picture. */
 @media (max-aspect-ratio: 4/5) {
   .hero {
     display: block;
@@ -563,13 +584,9 @@ a:hover {
     background: linear-gradient(to top, var(--tinte) 0%, rgba(19, 26, 42, 0.75) 22%, rgba(19, 26, 42, 0) 58%, rgba(9, 12, 20, 0.4) 100%);
   }
   .hero__text {
-    margin-top: -5.5rem;
+    margin-top: 0;
     padding-top: 0;
     padding-bottom: 2rem;
-  }
-  .hero__pause {
-    top: calc(min(125vw, 62svh) - 9.5rem);
-    bottom: auto;
   }
 }
 
@@ -675,7 +692,7 @@ a:hover {
 }
 .slip dl > div {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.75rem;
   padding-block: 0.4rem;
   border-bottom: 1px solid rgba(36, 26, 16, 0.22);
@@ -877,6 +894,7 @@ a:hover {
   grid-row: 2;
 }
 .shot--wide picture {
+  position: relative;
   max-height: 72vh;
   width: 100%;
   outline: 0;
@@ -891,7 +909,7 @@ a:hover {
   }
 }
 /* the picture sinks into the era's ground, so the title can stand on it */
-.shot--wide::after {
+.shot--wide picture::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -904,6 +922,17 @@ a:hover {
   z-index: 1;
   margin: -0.62em var(--gutter) 1.5rem 0;
   font-size: clamp(2.75rem, 1.5rem + 5.6vw, 6.5rem);
+}
+.era__inner:has(.shot--wide figcaption) h3 {
+  margin-top: 0.7rem;
+}
+.media-credit {
+  display: block;
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+figcaption:has(.media-credit) {
+  padding-inline-end: 1rem;
 }
 .era__title {
   display: block;
@@ -1169,6 +1198,7 @@ a:hover {
 /* 16:9, like the file: the film carries its own 2.39:1 bars, and the player's controls sit on
    the lower bar instead of on the picture */
 .trailer__frame {
+  margin-bottom: 1rem;
   position: relative;
   aspect-ratio: 16 / 9;
   background: #000;
@@ -1245,17 +1275,23 @@ a:hover {
   align-self: end;
   font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
   line-height: 1;
-  text-shadow: 0 2px 1rem rgba(9, 12, 20, 0.9);
+  background: var(--tinte-tief);
+  padding-inline: 0.35em;
 }
 .trailer__play-time {
   align-self: start;
   font-family: var(--sans);
   font-size: var(--fs-small);
   font-weight: 600;
-  text-shadow: 0 1px 0.6rem rgba(9, 12, 20, 0.9);
+  justify-self: start;
+  background: var(--tinte-tief);
+  padding-inline: 0.35em;
 }
 .trailer__play:focus-visible {
   outline-offset: -6px;
+}
+.trailer__description {
+  max-width: 56em;
 }
 .trailer__note,
 .trailer__credit {
@@ -1344,7 +1380,7 @@ a:hover {
 }
 .legend > div {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
 }
@@ -1408,8 +1444,8 @@ a:hover {
   vertical-align: baseline;
   font-weight: 400;
 }
-.keys tbody tr:first-child > * {
-  border-top: 1px solid rgba(201, 160, 90, 0.28);
+.keys thead th {
+  font-weight: 600;
 }
 .keys th {
   padding-right: 1.25rem;
@@ -1698,6 +1734,51 @@ kbd {
   color: #7d161b;
 }
 
+@media (any-pointer: coarse) {
+  .foot a,
+  .sheet a,
+  .media-credit a,
+  .trailer__note a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__loop {
+    visibility: hidden;
+  }
+}
+@media (max-width: 24rem) {
+  .legend > div,
+  .notes > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+  .bar,
+  .js .bar {
+    position: relative;
+    height: auto;
+    min-height: var(--bar-h);
+    flex-wrap: wrap;
+  }
+  .bar,
+  .bar__end {
+    gap: 0.5rem;
+  }
+  .bar__end {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .hero__text {
+    padding-top: 1.5rem;
+  }
+  .keys th {
+    padding-right: 0.5rem;
+  }
+}
+
 /* ---------- print ---------- */
 @media print {
   :root {
@@ -1772,7 +1853,7 @@ kbd {
     margin-top: 0.3cm;
     font-size: 26pt;
   }
-  .shot--wide::after {
+  .shot--wide picture::after {
     display: none;
   }
   .era__date,

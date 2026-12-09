@@ -12,7 +12,7 @@
 //
 // All pictures are stills captured in the game; what each one shows is in `media/README.md`.
 // `palace: true` marks a picture that shows the palace reconstruction: it needs the attribution
-// line (see `attribution` below), which the page prints in the footer and on the credits page.
+// line (see `attribution` below), which the page prints in beside the picture and on the credits page.
 
 const S = 'media/stills';
 
@@ -55,8 +55,8 @@ export const slots = {
     src: `${S}/j1-heute-wide.jpg`,
     focus: [0.5, 0.55],
     alt: {
-      de: 'Eine Wandergruppe geht im goldenen Novemberlicht einen Waldweg zwischen Buchen hinauf, von hinten gesehen.',
-      en: 'A group of walkers follows a forest path uphill between beech trees in golden November light, seen from behind.',
+      de: 'Eine Wandergruppe geht im goldenen Novemberlicht einen Waldweg zwischen Buchen entlang, von hinten gesehen.',
+      en: 'A group of walkers follows a forest path between beech trees in golden November light, seen from behind.',
     },
   },
   eraHeuteDetail: {
@@ -136,8 +136,8 @@ export const slots = {
     focus: [0.5, 0.5],
     palace: true,
     alt: {
-      de: 'Im Festsaal brennt es vor den hohen Fenstern. An der Decke hängt ein Kronleuchter, am Boden liegt ein zerbrochener.',
-      en: 'Fire burns in front of the tall windows of the ballroom. One chandelier hangs from the ceiling; another lies broken on the floor.',
+      de: 'Im Festsaal brennt es vor den hohen Fenstern. An der Decke hängt ein Kronleuchter.',
+      en: 'Fire burns in front of the tall windows of the ballroom. A chandelier hangs from the ceiling.',
     },
   },
   era1796: {
@@ -183,8 +183,8 @@ export const slots = {
     src: `${S}/d3-1793-02-schleichen.jpg`,
     focus: [0.4, 0.5],
     alt: {
-      de: 'Geduckt im Schnee, den Messstab auf dem Rücken. Wenige Schritte voraus steht ein Hund aus Rauch mit glühenden Augen.',
-      en: 'Crouched in the snow, the surveyor’s staff on the back. A few steps ahead stands a hound of smoke with glowing eyes.',
+      de: 'Geduckt im Schnee, den Messstab auf dem Rücken. Wenige Schritte voraus stehen zwei Hunde aus Rauch.',
+      en: 'Crouched in the snow, the surveyor’s staff on the back. A few steps ahead are two hounds made of smoke.',
     },
   },
   doFight: {
@@ -206,8 +206,8 @@ export const slots = {
     focus: [0.5, 0.5],
     palace: true,
     alt: {
-      de: 'Im brennenden Festsaal wartet rechts Hanne. Am Boden markieren helle Ringe die Dinge, von denen sich eines retten lässt.',
-      en: 'Hanne waits on the right of the burning ballroom. Bright rings on the floor mark the things of which one can be saved.',
+      de: 'Im brennenden Festsaal wartet rechts Hanne. Am Boden markieren helle Ringe drei Gegenstände, von denen sich einer retten lässt.',
+      en: 'Hanne waits on the right of the burning ballroom. Bright rings mark three objects on the floor. You can save one of them.',
     },
   },
 
@@ -256,15 +256,24 @@ export const slots = {
  * plays video plays it, and here it is the smaller file), WebM as the fallback where H.264 is
  * missing. `minWidth` is the viewport width in CSS pixels from which a source is used.
  */
-const loop = (name) => [
-  { src: `media/${name}-1080.mp4`, type: 'video/mp4', minWidth: 1024 },
-  { src: `media/${name}-1080.webm`, type: 'video/webm', minWidth: 1024 },
-  { src: `media/${name}-720.mp4`, type: 'video/mp4', minWidth: 0 },
-  { src: `media/${name}-720.webm`, type: 'video/webm', minWidth: 0 },
-];
+const loop = (files) => files.map((file) => ({
+  src: `media/${file}`,
+  type: file.endsWith('.mp4') ? 'video/mp4' : 'video/webm',
+  minWidth: file.includes('-1080.') ? 1024 : 0,
+}));
 export const heroLoops = {
-  night: { poster: 'hero', sources: loop('hero-loop') },
-  fire: { poster: 'heroFire', sources: loop('hero-fire') },
+  night: { poster: 'hero', sources: loop([
+    'hero-loop-1080.71cca1223ce1.mp4',
+    'hero-loop-1080.9405d68f0399.webm',
+    'hero-loop-720.32ccc31a5a8f.mp4',
+    'hero-loop-720.73ff290cb606.webm',
+  ]) },
+  fire: { poster: 'heroFire', sources: loop([
+    'hero-fire-1080.115e05bd5a31.mp4',
+    'hero-fire-1080.ba982af21f03.webm',
+    'hero-fire-720.e45ed75a2aa1.mp4',
+    'hero-fire-720.f08a9e50434f.webm',
+  ]) },
 };
 
 export const trailer = {
@@ -272,16 +281,16 @@ export const trailer = {
   height: 1080,
   duration: '1:15',
   de: {
-    src: 'media/trailer-de.mp4',
-    small: 'media/trailer-de-720.mp4', // used on small screens and with data saver
+    src: 'media/trailer-de.2ae5a364694e.mp4',
+    small: 'media/trailer-de-720.8d0089eb6987.mp4', // native default; wide desktops can request 1080p
     // German sound, German captions: available, not switched on.
-    captions: [{ src: 'media/trailer-de.vtt', srclang: 'de', label: 'Deutsch', default: false }],
+    captions: [{ src: 'media/trailer-de.98d2c646cb6c.vtt', srclang: 'de', label: 'Deutsch', default: false }],
   },
   en: {
-    src: 'media/trailer-en.mp4',
-    small: 'media/trailer-en-720.mp4',
+    src: 'media/trailer-en.8416c4acc42f.mp4',
+    small: 'media/trailer-en-720.22889360099c.mp4',
     // English titles, German voice: the English captions are switched on.
-    captions: [{ src: 'media/trailer-en.vtt', srclang: 'en', label: 'English', default: true }],
+    captions: [{ src: 'media/trailer-en.6a00f5663bd3.vtt', srclang: 'en', label: 'English', default: true }],
   },
 };
 

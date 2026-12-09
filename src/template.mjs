@@ -60,11 +60,12 @@ export function createHelpers(ctx) {
   function shot(name, { sizes, cls = '', caption = '', position = false }) {
     const slot = slots[name];
     // A slot still marked as a placeholder shows a tag with its label (scripts/check.mjs fails on it).
+    const credit = slot.palace ? `<span class="media-credit">${palaceLine()}</span>` : '';
     const tag = slot.placeholder ? `\n      <span class="shot__tag">${esc(slot.label)}, ${slot.aspect.join(':')}</span>` : '';
     return `<figure class="shot ${cls}" style="--ar:${slot.aspect[0]}/${slot.aspect[1]}">
       <picture>
         ${img(name, { sizes, position })}
-      </picture>${tag}${caption ? `\n      <figcaption>${esc(caption)}</figcaption>` : ''}
+      </picture>${tag}${caption || credit ? `\n      <figcaption>${caption ? `<span>${esc(caption)}</span>` : ''}${credit}</figcaption>` : ''}
     </figure>`;
   }
 
@@ -77,7 +78,7 @@ export function createHelpers(ctx) {
   return { url, img, shot, srcset, palaceLine };
 }
 
-function head(ctx, { title, description, path, otherPath, noindex = false, social = true }) {
+function head(ctx, { title, description, path, otherPath, noindex = false, social = true, imageAlt }) {
   const { c, cfg, base, assetVersion } = ctx;
   const abs = (p) => `${cfg.siteUrl.replace(/\/$/, '')}/${p}`;
   const dePath = c.lang === 'de' ? path : otherPath;
@@ -107,12 +108,12 @@ ${
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(c.meta.ogImageAlt)}">
+<meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(c.meta.ogTitle)}">
 <meta name="twitter:description" content="${esc(c.meta.ogDescription)}">
 <meta name="twitter:image" content="${abs(og)}">
-<meta name="twitter:image:alt" content="${esc(c.meta.ogImageAlt)}">
+<meta name="twitter:image:alt" content="${esc(imageAlt)}">
 `
     : ''
 }<meta name="theme-color" content="#131a2a">
@@ -126,7 +127,7 @@ ${
 </head>`;
 }
 
-function bar(ctx, { homeHref, otherHref, sections = true }) {
+function bar(ctx, { homeHref, otherHref, sections = true, anchors }) {
   const { c, cfg } = ctx;
   return `<a class="skip" href="#main">${esc(c.nav.skip)}</a>
 <header class="bar${sections ? '' : ' bar--plain'}">
@@ -143,7 +144,7 @@ function bar(ctx, { homeHref, otherHref, sections = true }) {
   <div class="bar__end">
     <div class="lang" role="group" aria-label="${esc(c.nav.langLabel)}">
       <span class="lang__current" aria-current="true" title="${esc(c.self.aria)}">${c.self.short}</span>
-      <a href="${otherHref}" lang="${c.other.lang}" hreflang="${c.other.lang}" title="${esc(c.other.aria)}">${c.other.short}<span class="vh"> – ${esc(c.other.label)}</span></a>
+      <a href="${otherHref}"${anchors ? ` data-alternates="${esc(JSON.stringify(anchors))}"` : ''} lang="${c.other.lang}" hreflang="${c.other.lang}" title="${esc(c.other.aria)}">${c.other.short}<span class="vh"> – ${esc(c.other.label)}</span></a>
     </div>
     <a class="btn btn--small" href="${cfg.gameUrl}">${esc(c.nav.play)}</a>
   </div>
@@ -154,7 +155,7 @@ function footer(ctx, { imprintHref, privacyHref, creditsHref }) {
   const { c, cfg, base } = ctx;
   const f = c.footer;
   const h = createHelpers(ctx);
-  return `<footer class="foot">
+  return `<footer class="foot" id="footer">
   <h2 class="vh">${esc(f.heading)}</h2>
   <div class="foot__grid">
     <section>
@@ -191,26 +192,29 @@ function footer(ctx, { imprintHref, privacyHref, creditsHref }) {
 </footer>`;
 }
 
-export function homePage(ctx) {
+export function homePage(ctx, other) {
   const { c, cfg, slots } = ctx;
   const h = createHelpers(ctx);
   const otherHref = c.lang === 'de' ? 'en/' : '../';
   const path = c.dir;
-  const otherPath = c.other.dir;
+  const otherPath = other.dir;
+  const anchors = { top: 'top', main: 'main', intro: 'intro', closing: 'closing', footer: 'footer' };
+  for (const [section, id] of Object.entries(c.ids)) anchors[id] = other.ids[section];
+  c.journey.eras.forEach((era, i) => { anchors[era.id] = other.journey.eras[i].id; });
 
   // --- hero ------------------------------------------------------------------------------------
   // `heroLoop` in site.config.json picks the loop ("night" or "fire"); its poster is the loop's
   // first frame, so the swap from picture to video cannot be seen.
   const heroLoop = ctx.heroLoops[cfg.heroLoop] ?? ctx.heroLoops.night;
   const [hx, hy] = slots[heroLoop.poster].focus;
-  const loop = `<video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='${JSON.stringify(
+  const loop = `<video class="hero__loop" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='${JSON.stringify(
     heroLoop.sources.map((s) => ({ ...s, src: h.url(s.src) })),
   )}'></video>`;
 
   const hero = `<section class="hero" aria-labelledby="titel">
   <div class="hero__media" style="--pos:${Math.round(hx * 100)}% ${Math.round(hy * 100)}%">
     <picture>
-        ${h.img(heroLoop.poster, { sizes: '(max-aspect-ratio: 4/5) 222vw, 100vw', eager: true })}
+        ${h.img(heroLoop.poster, { sizes: '(max-aspect-ratio: 4/5) max(100vw, min(222vw, 110svh)), max(100vw, 178svh)', eager: true })}
     </picture>
     ${loop}
   </div>
@@ -222,12 +226,15 @@ export function homePage(ctx) {
       <a class="link-quiet" href="#${c.ids.trailer}">${esc(c.hero.trailer)}</a>
     </div>
     <p class="hero__note">${esc(c.hero.playNote)}</p>
+    <div class="hero__credits">
+      <p class="media-credit">${h.palaceLine()}</p>
+      <button class="hero__pause" type="button" hidden aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">${esc(c.hero.pause)}</span></button>
+    </div>
   </div>
-  <button class="hero__pause" type="button" hidden data-pause="${esc(c.hero.pause)}" data-resume="${esc(c.hero.resume)}" aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">${esc(c.hero.pause)}</span></button>
 </section>`;
 
   // --- what it is ------------------------------------------------------------------------------
-  const intro = `<section class="intro" aria-labelledby="intro-h">
+  const intro = `<section class="intro" id="intro" aria-labelledby="intro-h">
   <div class="wrap intro__grid">
     <div class="intro__text">
       <h2 id="intro-h" class="vh">${esc(c.intro.heading)}</h2>
@@ -257,7 +264,7 @@ export function homePage(ctx) {
           ${era.body.map((p) => `<p>${esc(p)}</p>`).join('\n          ')}
         </div>
         <div class="era__aside">
-          ${h.shot(era.detail, { sizes: '(min-width: 62rem) 26rem, 70vw', cls: 'shot--detail' })}
+          ${h.shot(era.detail, { sizes: '(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))', cls: 'shot--detail' })}
           <dl class="notes">
             ${era.notes.map((n) => `<div><dt>${stamp(n.label)}</dt><dd>${esc(n.text)}</dd></div>`).join('\n            ')}
           </dl>
@@ -319,7 +326,7 @@ export function homePage(ctx) {
   // Click to play: `preload="none"`, so no byte of the film is fetched before the visitor starts
   // it. The poster is a lazy picture under the video, not the `poster` attribute: browsers fetch
   // that attribute's file at once, however far down the page the video is. With JavaScript a
-  // large play button lies over the poster, and small screens get the 720p file (`data-small`).
+  // large play button lies over the poster, and small screens get a 720p file by default.
   const t = ctx.trailer[c.lang];
   const mb = (file) => Math.round(ctx.bytes(file) / 1e6);
   const trailer = `<section class="trailer" id="${c.ids.trailer}" aria-labelledby="trailer-h">
@@ -329,8 +336,8 @@ export function homePage(ctx) {
       <picture class="trailer__poster">
         ${h.img('trailerPoster', { sizes: '(min-width: 80rem) 76rem, 100vw', alt: '' })}
       </picture>
-      <video class="trailer__video" controls playsinline preload="none" width="${ctx.trailer.width}" height="${ctx.trailer.height}" aria-label="${esc(c.trailer.label)}" data-small="${h.url(t.small)}">
-        <source src="${h.url(t.src)}" type="video/mp4">
+      <video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" width="${ctx.trailer.width}" height="${ctx.trailer.height}" aria-label="${esc(c.trailer.label)}" data-large="${h.url(t.src)}">
+        <source src="${h.url(t.small)}" type="video/mp4">
         ${t.captions
           .map((k) => `<track kind="captions" src="${h.url(k.src)}" srclang="${k.srclang}" label="${esc(k.label)}"${k.default ? ' default' : ''}>`)
           .join('\n        ')}
@@ -338,8 +345,9 @@ export function homePage(ctx) {
       </video>
       <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">${esc(c.trailer.play)}</span> <span class="trailer__play-time">${esc(ctx.trailer.duration)}</span></button>
     </div>
-    <p class="trailer__note">${esc(c.trailer.note(ctx.trailer.duration, mb(t.src), mb(t.small)))}</p>
-    <p class="trailer__credit">${h.palaceLine()}. ${esc(c.trailer.music)} <a href="${c.credits.slug}/">${esc(c.trailer.allCredits)}</a></p>
+    <p class="trailer__description" id="trailer-description">${esc(c.trailer.description)}</p>
+    <p class="trailer__note">${esc(c.trailer.note(ctx.trailer.duration, mb(t.src), mb(t.small)))} <a href="${h.url(t.src)}" download>${esc(c.trailer.download)}</a></p>
+    <p class="trailer__credit media-credit">${h.palaceLine()}. ${esc(c.trailer.music)} <a href="${c.credits.slug}/">${esc(c.trailer.allCredits)}</a></p>
   </div>
 </section>`;
 
@@ -353,8 +361,8 @@ export function homePage(ctx) {
         ${p.paras.map((x) => `<p>${esc(x)}</p>`).join('\n        ')}
       </div>
       <div class="thennow">
-        ${h.shot('placeToday', { sizes: '(min-width: 62rem) 30rem, 100vw', caption: p.thenNow.today })}
-        ${h.shot('place1789', { sizes: '(min-width: 62rem) 30rem, 100vw', caption: p.thenNow.then })}
+        ${h.shot('placeToday', { sizes: '(min-width: 90rem) 29rem, (min-width: 40rem) 43vw, 88vw', caption: p.thenNow.today })}
+        ${h.shot('place1789', { sizes: '(min-width: 90rem) 29rem, (min-width: 40rem) 43vw, 88vw', caption: p.thenNow.then })}
       </div>
     </div>
     <h3>${esc(p.legendHeading)}</h3>
@@ -379,7 +387,7 @@ export function homePage(ctx) {
         <h3>${esc(k.heading)}</h3>
         <table class="keys">
           <caption class="vh">${esc(k.caption)}</caption>
-          <thead class="vh"><tr><th scope="col">${esc(k.colAction)}</th><th scope="col">${esc(k.colKeys)}</th></tr></thead>
+          <thead><tr><th scope="col">${esc(k.colAction)}</th><th scope="col">${esc(k.colKeys)}</th></tr></thead>
           <tbody>
             ${k.rows.map(([a, keys]) => `<tr><th scope="row">${esc(a)}</th><td>${keys}</td></tr>`).join('\n            ')}
           </tbody>
@@ -432,7 +440,7 @@ export function homePage(ctx) {
   </div>
 </section>`;
 
-  const closing = `<section class="closing" aria-labelledby="closing-h">
+  const closing = `<section class="closing" id="closing" aria-labelledby="closing-h">
   <div class="wrap">
     ${lantern('closing__lantern')}
     <h2 id="closing-h">${esc(c.closing.line)} <span>${esc(c.closing.sub)}</span></h2>
@@ -441,10 +449,10 @@ export function homePage(ctx) {
   </div>
 </section>`;
 
-  return `${head(ctx, { title: c.meta.title, description: c.meta.description, path, otherPath })}
+  return `${head(ctx, { title: c.meta.title, description: c.meta.description, path, otherPath, imageAlt: slots[heroLoop.poster].alt[c.lang] })}
 <body id="top">
-${bar(ctx, { homeHref: '#top', otherHref })}
-<main id="main">
+${bar(ctx, { homeHref: '#top', otherHref, anchors })}
+<main id="main" tabindex="-1">
 ${hero}
 ${intro}
 ${journey}
@@ -476,13 +484,14 @@ export function creditsPage(ctx, other) {
   return `${head(ctx, { title: page.metaTitle, description: page.metaDescription, path, otherPath, social: false })}
 <body class="legal">
 ${bar(ctx, { homeHref: '../', otherHref, sections: false })}
-<main id="main" class="legal__main">
+<main id="main" tabindex="-1" class="legal__main">
   <div class="sheet sheet--narrow">
     <h1>${esc(page.title)}</h1>
     <p>${esc(page.intro)}</p>
 
     <h2>${esc(x.pictures.heading)}</h2>
     ${x.pictures.paras.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
+    <p>${esc(x.pictures.icon)} <a href="${base}assets/LICENSE-lantern.txt">MIT</a>.</p>
 
     <h2>${esc(x.palace.heading)}</h2>
     ${x.palace.paras.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
@@ -497,14 +506,14 @@ ${bar(ctx, { homeHref: '../', otherHref, sections: false })}
 
     <h2>${esc(x.trailer.heading)}</h2>
     <h3>${esc(x.trailer.music)}</h3>
-    <p><a href="${music.url}" lang="en">“${esc(music.title)}”</a> ${esc(x.trailer.by)} ${esc(music.author)}, ${esc(music.licence)}.</p>
+    <p><a href="${music.url}" lang="en">${c.lang === 'de' ? '„' : '“'}${esc(music.title)}${c.lang === 'de' ? '“' : '”'}</a> ${esc(x.trailer.by)} ${esc(music.author)}, ${esc(music.licence)}.</p>
     <h3>${esc(x.trailer.voice)}</h3>
     <p>${esc(x.trailer.voiceText)}</p>
     <h3>${esc(x.trailer.sounds)}</h3>
     <p>${esc(x.trailer.soundsIntro)}</p>
     <ul class="credit-list">
       ${sounds
-        .map((s) => `<li><a href="${s.url}" lang="en">“${esc(s.title)}”</a> ${esc(x.trailer.by)} ${esc(s.author)} <span>(${esc(s.use[c.lang])})</span></li>`)
+        .map((s) => `<li><a href="${s.url}" lang="en">${c.lang === 'de' ? '„' : '“'}${esc(s.title)}${c.lang === 'de' ? '“' : '”'}</a> ${esc(x.trailer.by)} ${esc(s.author)} <span>(${esc(s.use[c.lang])})</span></li>`)
         .join('\n      ')}
     </ul>
     <p>${esc(x.trailer.gameSounds)}</p>
@@ -532,7 +541,7 @@ export function legalPage(ctx, kind, other) {
   return `${head(ctx, { title: page.metaTitle, description: page.intro, path, otherPath, noindex: true, social: false })}
 <body class="legal">
 ${bar(ctx, { homeHref: '../', otherHref, sections: false })}
-<main id="main" class="legal__main">
+<main id="main" tabindex="-1" class="legal__main">
   <div class="sheet sheet--narrow">
     <p class="legal__banner"><strong>${esc(c.legal.banner)}</strong></p>
     <h1>${esc(page.title)}</h1>
@@ -549,6 +558,35 @@ ${bar(ctx, { homeHref: '../', otherHref, sections: false })}
   </div>
 </main>
 ${footer(ctx, { imprintHref: `../${c.legal.imprint.slug}/`, privacyHref: `../${c.legal.privacy.slug}/`, creditsHref: `../${c.credits.slug}/` })}
+</body>
+</html>
+`;
+}
+
+export function notFoundPage(sitePath) {
+  return `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Diese Seite wurde nicht gefunden. Page not found.">
+<title>Seite nicht gefunden – Karlsberg Quest</title>
+<style>
+  body { max-width: 40rem; margin: 3rem auto; padding: 1rem; font: 1.125rem/1.5 system-ui; background: #131a2a; color: #efe7d4; }
+  a { display: inline-flex; min-height: 44px; align-items: center; color: #f2c14e; }
+  a:focus-visible { outline: 3px solid #f2c14e; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Seite nicht gefunden</h1>
+<p><a href="${esc(sitePath)}">Zur deutschen Startseite</a></p>
+<section lang="en">
+<h2>Page not found</h2>
+<p><a href="${esc(sitePath)}en/">Go to the English home page</a></p>
+</section>
+</main>
 </body>
 </html>
 `;

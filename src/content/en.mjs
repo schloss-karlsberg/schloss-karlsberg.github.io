@@ -79,7 +79,7 @@ export default {
         wide: 'eraHeute',
         detail: 'eraHeuteDetail',
         body: [
-          'The group meets at the hikers’ car park on the edge of the forest. Fifteen people set off: along the Felsenpfad, past the Karlsbergweiher, up to the Karlsbergquelle. On the way you learn to walk, listen, sneak and take photos. There is no fighting here.',
+          'The group meets at the hikers’ car park on the edge of the forest. Fifteen people set off: along the Felsenpfad, past the Karlsbergweiher, up to the Karlsbergquelle. On the way you learn to walk, listen, sneak and take photos. There is no combat on the forest walk.',
           'A roe doe and her fawn stand among the beeches. Two dogs bolt barking into the undergrowth. At the pond Marlene, the forester, lends you her surveyor’s staff. At the spring the group walks on ahead, and in the trough lies a brass compass. It talks.',
         ],
         notes: [
@@ -190,7 +190,7 @@ export default {
     play: 'Play the trailer',
     note: (duration, big, small) =>
       `Runs ${duration}, with German audio and English captions. The smaller version is ${small} MB and the larger version is ${big} MB.`,
-    description: 'A tour group walks through the autumn woods to the Karlsbergquelle spring. Quirin Laub, a brass compass, speaks from the trough. The water takes the visitor back to the palace in the summer of 1789. A snowy night with ghostly hounds follows, then the palace fire and a fight in the ruins in 1796. The trailer returns to the spring and shows the game’s title.',
+    description: 'A tour group walks through the autumn woods to the Karlsbergquelle spring. Quirin Laub, a brass compass, speaks from the trough. The water takes the visitor back to the palace in the summer of 1789. A snowy night with ghostly hounds follows, then the palace fire and a fight in the ruins in 1796. The trailer returns to the spring. The end card shows the title and invites you to play for free in your browser.',
     music: 'Music: “The Leviathan” by Eldritch Grim, CC0.',
     allCredits: 'All credits',
     fallback: 'Your browser cannot play this video.',
@@ -218,7 +218,7 @@ export default {
       },
       {
         label: 'Fiction',
-        text: 'Invented: the surveyor Quirin Laub and his compass, Marlene the forester, Hanne, the clerk Soll, the kennel boy Jost, the chronicle, the pack as a haunting, and every enemy. Historical figures say only what the record hands down. The duke is never seen.',
+        text: 'Invented: the surveyor Quirin Laub and his compass, Marlene the forester, Hanne, the clerk Soll, the kennel boy Jost, the chronicle, the pack as a haunting, and every enemy. Historical figures speak lines preserved in the sources.',
       },
       {
         label: 'Hypothesis',
@@ -319,7 +319,7 @@ export default {
       },
       {
         q: 'Who is it for?',
-        a: 'The game’s content note recommends it for ages 16 and up. A content note comes before the start: there are frights, fights against invented spectres, a chase by the pack and a scene in a burning building. Violence against people is only implied, and no blood is shown. The settings offer a gentle mode (“Sanfter Modus”) and a reduced-motion option.',
+        a: 'The game’s content note recommends it for ages 16 and up. A content note comes before the start: it mentions scares, fights against fictional spectres, a chase by the pack and a scene in a burning building. The story also deals with poverty, unpaid wages, a fatal accident, looting and destruction. Violence against people is only implied, and no blood is shown. The settings offer a gentle mode (“Sanfter Modus”) and a reduced-motion option.',
       },
       {
         q: 'Who makes it?',
@@ -445,7 +445,7 @@ export default {
       title: 'Privacy',
       metaTitle: 'Privacy – Karlsberg Quest',
       intro:
-        'There is no privacy policy here yet. Whoever publishes this site has to write one, or have one written. The list below names what belongs in it and what can be said about the site technically.',
+        'The operator will add the privacy policy for the published site here.',
       todoHeading: 'For the operator to fill in',
       todo: [
         'Name and contact details of the data controller.',
