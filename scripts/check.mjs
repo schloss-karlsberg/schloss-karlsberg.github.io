@@ -223,6 +223,23 @@ for (const [path, { tags, html }] of localFiles) {
       !find('track', { kind: 'captions', label: track.label, srclang: track.srclang }).some(({ a }) => a.src.endsWith(track.src))) {
       fail(path, 'incorrect trailer controls, description or captions');
     }
+    // The order of the page: the trailer is the second screen, then what you do, then the journey.
+    const order = find('section').map(({ a }) => a.id).filter((id) => Object.values(c.ids).includes(id));
+    const expected = ['trailer', 'doing', 'journey', 'place', 'play', 'open', 'faq'].map((key) => c.ids[key]);
+    if (JSON.stringify(order) !== JSON.stringify(expected)) fail(path, `sections out of order: ${order.join(', ')}`);
+    if (!new RegExp(`<section class="hero"[\\s\\S]*?</section>\\s*<section class="trailer" id="${c.ids.trailer}"`).test(html)) {
+      fail(path, 'the trailer must follow the hero directly');
+    }
+    // The hero's second action goes to the trailer and names the length the manifest records.
+    const watch = find('a', { class: 'watch', href: `#${c.ids.trailer}` });
+    if (watch.length !== 1 || !('data-trailer' in watch[0].a) ||
+      !html.includes(`<span class="watch__time">${trailer.duration}<span class="vh">`) ||
+      !html.includes(`<span class="trailer__play-time">${trailer.duration}</span>`)) {
+      fail(path, 'the hero needs one trailer link with the trailer\'s length');
+    }
+    if ((html.match(/<dl class="hero__facts">[\s\S]*?<\/dl>/)?.[0].match(/<dt>/g) ?? []).length !== c.hero.facts.length) {
+      fail(path, 'the hero is missing its facts');
+    }
     const licenceToken = ` · <a href="${attribution.licenceUrl}" rel="license">CC BY-SA 2.0 DE</a>`;
     // The palace line stands three times on a home page: once in the journey (for its stills and
     // every other picture of the palace on the page), under the trailer, and in the footer.
