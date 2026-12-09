@@ -117,6 +117,11 @@ const used = new Set([
   ...[trailer.de, trailer.en].flatMap(({ src, small, captions }) => [src, small, ...captions.map((t) => t.src)]),
 ]);
 for (const file of used) if (!videoNames.includes(file)) fail(file, 'used on the page but not in src/video.json');
+// a clip file that nothing plays is dead weight on every deploy (the two hero loops stay: one
+// line in site.config.json switches between them)
+for (const [name, { file }] of Object.entries(videoManifest)) {
+  if (name.startsWith('uc-') && !used.has(file)) fail(file, `src/video.json names ${name}, but no clip plays it`);
+}
 
 for (const [path, { tags, html }] of localFiles) {
   const { c, other, noindex = false } = pages.get(path);
