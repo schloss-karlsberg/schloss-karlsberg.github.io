@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+// Builds the static site into `site/`: two home pages (German at /, English at /en/), the four
+// legal placeholders, the stylesheet, the script, the fonts, robots.txt and sitemap.xml.
+// No dependencies. Pictures and videos in `site/media/` come from `scripts/media.mjs`.
+//
+//   node src/build.mjs
+
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import de from './content/de.mjs';
+import en from './content/en.mjs';
+import { slots, video } from './media.mjs';
+import { homePage, legalPage } from './template.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const src = join(root, 'src');
+const out = join(root, 'site');
+const cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
+const mediaPath = join(src, 'media.generated.json');
+const media = existsSync(mediaPath) ? JSON.parse(readFileSync(mediaPath, 'utf8')) : {};
+
+const write = (path, text) => {
+  const file = join(out, path);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, text);
+  return path;
+};
+
+// --- assets --------------------------------------------------------------------------------------
+const css = readFileSync(join(src, 'styles.css'), 'utf8');
+const js = readFileSync(join(src, 'site.js'), 'utf8');
+const assetVersion = createHash('sha256').update(css).update(js).digest('hex').slice(0, 8);
+write('assets/styles.css', css);
+write('assets/site.js', js);
+cpSync(join(src, 'fonts'), join(out, 'assets/fonts'), { recursive: true });
+cpSync(join(src, 'favicon.svg'), join(out, 'assets/favicon.svg'));
+
+// --- pages ---------------------------------------------------------------------------------------
+const pages = [];
+const ctx = (c, base) => ({ c, cfg, media, slots, video, base, assetVersion });
+
+pages.push(write('index.html', homePage(ctx(de, ''))));
+pages.push(write('en/index.html', homePage(ctx(en, '../'))));
+for (const kind of ['imprint', 'privacy']) {
+  write(`${de.legal[kind].slug}/index.html`, legalPage(ctx(de, '../'), kind, en));
+  write(`en/${en.legal[kind].slug}/index.html`, legalPage(ctx(en, '../../'), kind, de));
+}
+
+// --- robots.txt and sitemap.xml ------------------------------------------------------------------
+const origin = cfg.siteUrl.replace(/\/$/, '');
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+write(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${['', 'en/']
+  .map(
+    (p) => `  <url>
+    <loc>${origin}/${p}</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="${origin}/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${origin}/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}/"/>
+  </url>`,
+  )
+  .join('\n')}
+</urlset>
+`,
+);
+
+// --- report --------------------------------------------------------------------------------------
+console.log(`built ${pages.join(', ')} and 4 legal placeholders (assets v=${assetVersion})`);
+const missing = Object.keys(slots).filter((name) => !media[name]);
+if (missing.length) console.warn(`! pictures missing for: ${missing.join(', ')} (run: node scripts/media.mjs)`);
+const placeholders = Object.entries(slots).filter(([, s]) => s.placeholder).length;
+if (placeholders) console.warn(`! ${placeholders} of ${Object.keys(slots).length} picture slots still hold placeholders`);
+if (video.placeholder) console.warn('! hero loop and trailer are placeholders');
+if (cfg.siteUrlIsPlaceholder) {
+  console.warn(`! siteUrl is the placeholder ${cfg.siteUrl}: set the real address in site.config.json before publishing`);
+}
+console.warn('! Impressum and Datenschutz are placeholders: the owner must fill them in before publishing');
