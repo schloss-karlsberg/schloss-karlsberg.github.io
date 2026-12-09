@@ -1233,6 +1233,15 @@ a:hover {
     width: 100%;
     max-height: 64vh;
   }
+  /* the band comes out of the page's ground at its upper edge instead of starting with a cut */
+  .js .clip--band {
+    background: none;
+  }
+  .js .clip--band img,
+  .js .clip--band .clip__video {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+  }
   /* the picture sinks into the page's ground, so the title can stand on it */
   .js .clip--band::after {
     content: '';
