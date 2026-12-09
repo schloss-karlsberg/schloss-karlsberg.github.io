@@ -198,13 +198,11 @@ for (const [path, { tags, html }] of localFiles) {
       fail(path, 'incorrect trailer controls, description or captions');
     }
     const licenceToken = ` · <a href="${attribution.licenceUrl}" rel="license">CC BY-SA 2.0 DE</a>`;
-    if (!/<div class="hero__credits">\s*<p class="media-credit">/.test(html) ||
-      !html.includes('<p class="trailer__credit media-credit">') ||
-      [...html.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)].some(([, figure]) =>
-        Object.keys(slots).some((key) => slots[key].palace && figure.includes(`media/${key}-`)) &&
-        !figure.includes(licenceToken))) fail(path, 'missing palace attribution next to media');
-    const palaceStills = Object.values(slots).filter(({ palace }) => palace).length - 3; // two hero posters and the trailer poster
-    if (html.split(licenceToken).length - 1 !== palaceStills + 3) fail(path, 'incorrect number of palace attributions');
+    // The palace line stands three times on a home page: once in the journey (for its stills and
+    // every other picture of the palace on the page), under the trailer, and in the footer.
+    if (!/<div class="wrap journey__head">[\s\S]*?<p class="media-credit">/.test(html) ||
+      !html.includes('<p class="trailer__credit media-credit">')) fail(path, 'missing palace attribution in the journey or under the trailer');
+    if (html.split(licenceToken).length - 1 !== 3) fail(path, 'incorrect number of palace attributions');
   }
 }
 
