@@ -1046,25 +1046,25 @@
           "width": 640,
           "height": 360,
           "file": "media/trailerPoster-640.avif",
-          "bytes": 11206
+          "bytes": 13892
         },
         {
           "width": 960,
           "height": 540,
           "file": "media/trailerPoster-960.avif",
-          "bytes": 19610
+          "bytes": 24185
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/trailerPoster-1280.avif",
-          "bytes": 28953
+          "bytes": 35243
         },
         {
           "width": 1920,
           "height": 1080,
           "file": "media/trailerPoster-1920.avif",
-          "bytes": 51458
+          "bytes": 56836
         }
       ],
       "webp": [
@@ -1072,25 +1072,25 @@
           "width": 640,
           "height": 360,
           "file": "media/trailerPoster-640.webp",
-          "bytes": 12272
+          "bytes": 14802
         },
         {
           "width": 960,
           "height": 540,
           "file": "media/trailerPoster-960.webp",
-          "bytes": 22294
+          "bytes": 26884
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/trailerPoster-1280.webp",
-          "bytes": 33668
+          "bytes": 39208
         },
         {
           "width": 1920,
           "height": 1080,
           "file": "media/trailerPoster-1920.webp",
-          "bytes": 61638
+          "bytes": 66450
         }
       ],
       "jpg": [
@@ -1098,25 +1098,25 @@
           "width": 640,
           "height": 360,
           "file": "media/trailerPoster-640.jpg",
-          "bytes": 20547
+          "bytes": 21680
         },
         {
           "width": 960,
           "height": 540,
           "file": "media/trailerPoster-960.jpg",
-          "bytes": 37635
+          "bytes": 39568
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/trailerPoster-1280.jpg",
-          "bytes": 58662
+          "bytes": 59898
         },
         {
           "width": 1920,
           "height": 1080,
           "file": "media/trailerPoster-1920.jpg",
-          "bytes": 102043
+          "bytes": 100500
         }
       ]
     }
