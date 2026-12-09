@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karlsberg Quest – a free action RPG in your browser</title>
+<meta name="description" content="On 28 July 1793 Schloss Karlsberg near Homburg burned. Karlsberg Quest is a free 3D action RPG for the browser: a guided walk through today’s forest and a journey back to the 1790s. No account, no install. The game is in German.">
+<link rel="canonical" href="https://karlsberg-quest.example/en/">
+<link rel="alternate" hreflang="de" href="https://karlsberg-quest.example/">
+<link rel="alternate" hreflang="en" href="https://karlsberg-quest.example/en/">
+<link rel="alternate" hreflang="x-default" href="https://karlsberg-quest.example/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karlsberg Quest">
+<meta property="og:title" content="Karlsberg Quest">
+<meta property="og:description" content="A palace that burned in 1793 and a forest that remembers. A free 3D action RPG for the browser, set on the real terrain of the Karlsberg in Saarland, Germany.">
+<meta property="og:url" content="https://karlsberg-quest.example/en/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://karlsberg-quest.example/assets/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karlsberg Quest: the palace on the Karlsberg on a winter night, every window lit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Karlsberg Quest">
+<meta name="twitter:description" content="A palace that burned in 1793 and a forest that remembers. A free 3D action RPG for the browser, set on the real terrain of the Karlsberg in Saarland, Germany.">
+<meta name="twitter:image" content="https://karlsberg-quest.example/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="Karlsberg Quest: the palace on the Karlsberg on a winter night, every window lit.">
+<meta name="theme-color" content="#131a2a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css?v=b576219a">
+<script src="../assets/site.js?v=b576219a" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar__mark" href="#top" aria-label="Karlsberg Quest, back to top"><svg class="bar__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg><span>Karlsberg Quest</span></a>
+  <nav class="bar__nav" aria-label="Sections">
+    <ul>
+      <li><a href="#journey">The journey</a></li>
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#place">The place</a></li>
+      <li><a href="#controls">Controls</a></li>
+      <li><a href="#contribute">Contribute</a></li>
+    </ul>
+  </nav>
+  <div class="bar__end">
+    <p class="lang" aria-label="Language">
+      <span class="lang__current" aria-current="true" title="English (current language)">EN</span>
+      <a href="../" lang="de" hreflang="de" title="Diese Seite auf Deutsch lesen">DE<span class="vh"> – Deutsch</span></a>
+    </p>
+    <a class="btn btn--small" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Play now</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="titel">
+  <div class="hero__media">
+    <picture>
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="../media/heroPortrait-480.webp 480w, ../media/heroPortrait-576.webp 576w" sizes="100vw">
+        <source media="(max-aspect-ratio: 4/5)" type="image/jpeg" srcset="../media/heroPortrait-480.jpg 480w, ../media/heroPortrait-576.jpg 576w" sizes="100vw">
+        <source type="image/webp" srcset="../media/hero-640.webp 640w, ../media/hero-960.webp 960w, ../media/hero-1280.webp 1280w" sizes="100vw">
+        <img src="../media/hero-960.jpg" srcset="../media/hero-640.jpg 640w, ../media/hero-960.jpg 960w, ../media/hero-1280.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Placeholder: the palace on a winter night, every window lit; a figure in a red jacket stands in the snow before it." fetchpriority="high" decoding="async">
+    </picture>
+    <video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='[{"src":"../media/hero-loop-720.webm","type":"video/webm","minWidth":0},{"src":"../media/hero-loop-720.mp4","type":"video/mp4","minWidth":0}]'></video>
+    <span class="shot__tag shot__tag--hero">Placeholder H1, 16:9</span>
+  </div>
+  <div class="hero__text">
+    <h1 id="titel">Karlsberg Quest</h1>
+    <p class="hero__lead">On 28 July 1793 the palace on the Karlsberg burned. A forest stands there now, and it remembers.</p>
+    <p class="hero__kind">A 3D action RPG on the real terrain near Homburg in Saarland, Germany.</p>
+    <div class="hero__cta">
+      <a class="btn" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Play now</a>
+      <a class="link-quiet" href="#trailer">Watch the trailer</a>
+    </div>
+    <p class="hero__note">Runs in your browser. Free, no account, no install. The game is in German.</p>
+  </div>
+  <button class="hero__pause" type="button" hidden data-pause="Pause background video" data-resume="Play background video" aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">Pause background video</span></button>
+</section>
+<section class="intro" aria-labelledby="intro-h">
+  <div class="wrap intro__grid">
+    <div class="intro__text">
+      <h2 id="intro-h" class="vh">What Karlsberg Quest is</h2>
+      <p class="intro__first">Karlsberg Quest is a 3D action RPG that runs in the browser, free and open source.</p>
+      <p>You join a guided tour of the Karlsberg one November afternoon, touch the water at the Karlsbergquelle, and find yourself in the summer of 1789, in front of a palace that no longer exists.</p>
+      <p>From there the story runs through the night the duke fled and the day the palace burned, to the ruin of 1796: you take on errands for the people you meet, fight invented spectres, and stay out of the way of a pack of hounds that nobody ever called off.</p>
+    </div>
+    <aside class="slip" aria-labelledby="slip-h">
+      <h3 id="slip-h">At a glance</h3>
+      <dl>
+        <div><dt>Playtime</dt><dd>about two hours</dd></div>
+        <div><dt>Length</dt><dd>five chapters, three endings</dd></div>
+        <div><dt>Language</dt><dd>German, text and voices</dd></div>
+        <div><dt>Played</dt><dd>in the browser, with keyboard and mouse, or by touch in landscape</dd></div>
+        <div><dt>Price</dt><dd>none</dd></div>
+        <div><dt>Licence</dt><dd>open source, code under MIT</dd></div>
+        <div><dt>Age</dt><dd>16 and over, by the game’s own content note</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+<section class="journey" id="journey" aria-labelledby="journey-h">
+  <div class="wrap journey__head">
+    <h2 id="journey-h">Five times, one hill</h2>
+    <p class="lead">Every era is the same place, seen again. The journey starts and ends at the Karlsbergquelle, the spring below the palace.</p>
+  </div>
+  <div class="journey__track">
+    <div class="staff" aria-hidden="true"><span class="staff__light"><svg class="staff__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg></span></div>
+    <ol class="eras">
+    <li class="era era--today" id="today">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 1</span> <span class="era__date">Today</span></p>
+        <h3><span class="vh">Today: </span><span class="era__title" lang="de">Die Führung</span> <span class="era__gloss">The guided tour</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="../media/eraHeute-640.webp 640w, ../media/eraHeute-960.webp 960w, ../media/eraHeute-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="../media/eraHeute-960.jpg" srcset="../media/eraHeute-640.jpg 640w, ../media/eraHeute-960.jpg 960w, ../media/eraHeute-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: autumn forest against the light, the tour group on the path to the Karlsbergquelle." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J1, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>The group meets at the hikers’ car park on the edge of the forest. Fifteen people set off: along the Felsenpfad, past the Karlsbergweiher, up to the Karlsbergquelle. On the way you learn to walk, listen, sneak and take photos. There is no fighting here.</p>
+          <p>A roe doe and her fawn stand among the beeches. Two dogs bolt barking into the undergrowth. At the pond Marlene, the forester, lends you her surveyor’s staff. At the spring the group walks on ahead, and in the trough lies a brass compass. It talks.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="../media/eraHeuteDetail-400.webp 400w, ../media/eraHeuteDetail-640.webp 640w, ../media/eraHeuteDetail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/eraHeuteDetail-960.jpg" srcset="../media/eraHeuteDetail-400.jpg 400w, ../media/eraHeuteDetail-640.jpg 640w, ../media/eraHeuteDetail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the stone trough of the Karlsbergquelle with its name plate." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J1b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>The rock path, the pond, the spring and the brook lie in the game where they lie on the ground.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The group, the forester, the talking compass.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    <li class="era era--summer" id="summer-1789">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 2</span> <span class="era__date">Summer 1789</span></p>
+        <h3><span class="vh">Summer 1789: </span><span class="era__title" lang="de">Der Hof</span> <span class="era__gloss">The court</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="../media/era1789-640.webp 640w, ../media/era1789-960.webp 960w, ../media/era1789-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="../media/era1789-960.jpg" srcset="../media/era1789-640.jpg 640w, ../media/era1789-960.jpg 960w, ../media/era1789-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: the palace gate in the summer of 1789, flags on the pillars, the pale wings of the palace behind." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J2, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>One touch, and the brook runs backwards. The forest gives way to an open hill. At the top stands the palace at its height: pale façades, flags at the gate, and a court that costs more than the country earns.</p>
+          <p>You find yourself a coat so as not to stand out. You listen to Hanne, a stonemason’s widow still waiting for her husband’s wages. At dusk you walk into the Karlslust, where the menagerie stands, and hear the pack for the first time.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="../media/era1789Detail-400.webp 400w, ../media/era1789Detail-640.webp 640w, ../media/era1789Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/era1789Detail-960.jpg" srcset="../media/era1789Detail-400.jpg 400w, ../media/era1789Detail-640.jpg 640w, ../media/era1789Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the registry, shelves full of files, a pale figure by the window." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J2b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The duchy took in about 800,000 a year.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>Hanne. The palace in the game is a reconstruction, which makes it a hypothesis.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    <li class="era era--winter" id="february-1793">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 3</span> <span class="era__date">February 1793</span></p>
+        <h3><span class="vh">February 1793: </span><span class="era__title" lang="de">Die Flucht</span> <span class="era__gloss">The flight</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="../media/era179302-640.webp 640w, ../media/era179302-960.webp 960w, ../media/era179302-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="../media/era179302-960.jpg" srcset="../media/era179302-640.jpg 640w, ../media/era179302-960.jpg 960w, ../media/era179302-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: a February night in 1793, the palace above the snowy slope, every window lit." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J3, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>Frost, fog, moonlight on snow. A farmer from Rohrbach has climbed the park fence to warn the duke: French riders are looking for a way to the palace by night. You follow his trail with a lantern.</p>
+          <p>The lantern is the problem. Whoever carries a light is seen, and the duke’s hounds go on hunting although nobody calls them any more. You do not fight them. You crouch, put out the light and wait until the horn moves away.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="../media/era179302Detail-400.webp 400w, ../media/era179302Detail-640.webp 640w, ../media/era179302Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/era179302Detail-960.jpg" srcset="../media/era179302Detail-400.jpg 400w, ../media/era179302Detail-640.jpg 640w, ../media/era179302Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the pack in the snow, dark hounds between the palace wall and the lantern light." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J3b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>The farmer’s warning and the duke’s departure at about ten at night, as told in the memoirs of the court painter Mannlich.</dd></div>
+            <div><dt><span class="stamp stamp--disputed">Disputed</span></dt><dd>The date: 9 February, 3 February or late February, depending on the source. The game follows 9 February.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    <li class="era era--fire" id="july-1793">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 4</span> <span class="era__date">28 July 1793</span></p>
+        <h3><span class="vh">28 July 1793: </span><span class="era__title" lang="de">Der Nachmittag</span> <span class="era__gloss">The afternoon</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="../media/era179307-640.webp 640w, ../media/era179307-960.webp 960w, ../media/era179307-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="../media/era179307-960.jpg" srcset="../media/era179307-640.jpg 640w, ../media/era179307-960.jpg 960w, ../media/era179307-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: the spring on the night of 28 July 1793; the palace burns above the slope." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J4, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>Straw carts stand in the court of honour. The picture gallery is empty; paler rectangles on the green damask show where the paintings hung. Under its floor somebody has hidden a book.</p>
+          <p>Then the fire starts. You climb through the smoke to the ballroom and can save exactly one object. After that you have to get out.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="../media/era179307Detail-400.webp 400w, ../media/era179307Detail-640.webp 640w, ../media/era179307Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/era179307Detail-960.jpg" srcset="../media/era179307Detail-400.jpg 400w, ../media/era179307Detail-640.jpg 640w, ../media/era179307Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the ballroom in smoke, a chandelier, pale patches on the walls." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J4b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>On 28 July 1793 withdrawing French troops set fire to the palace. Mannlich had moved the paintings out beforehand; they became part of the founding stock of the Alte Pinakothek in Munich.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The hidden book, and whatever rises from the straw in the courtyard.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    <li class="era era--ruin" id="ruin-1796">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 5</span> <span class="era__date">1796</span></p>
+        <h3><span class="vh">1796: </span><span class="era__title" lang="de">Der Steinbruch</span> <span class="era__gloss">The quarry</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="../media/era1796-640.webp 640w, ../media/era1796-960.webp 960w, ../media/era1796-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="../media/era1796-960.jpg" srcset="../media/era1796-640.jpg 640w, ../media/era1796-960.jpg 960w, ../media/era1796-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: the court of honour in 1796 as a stone yard, a giant of wall blocks at its edge." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J5, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>The ruin has lost its roof, and carts stand in the yard. Homburg is taking the stones, just as the palace once took the stones of the Hohenburg. While you search, walls come apart, and something large gets up out of the rubble.</p>
+          <p>In the end you stop running. You face the pack and decide what becomes of the chronicle: the museum, the fire, or your own keeping. Afterwards the tour group is waiting on the plateau, with cake, mulled wine and a string of lights.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="../media/era1796Detail-400.webp 400w, ../media/era1796Detail-640.webp 640w, ../media/era1796Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/era1796Detail-960.jpg" srcset="../media/era1796Detail-400.jpg 400w, ../media/era1796Detail-640.jpg 640w, ../media/era1796Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the spring in 1796, the well house half dismantled, smoke over the slope." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder J5b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>By the early 19th century the palace had been taken down to its foundations. Stone for building it had come from the rubble of the Hohenburg.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The chronicle, the “Steinfraß” that eats the stones, and the pack as a haunting.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    </ol>
+  </div>
+</section>
+<section class="doing" id="game" aria-labelledby="doing-h">
+  <div class="wrap">
+    <h2 id="doing-h">What you do</h2>
+    <ul class="deeds">
+      <li class="deed" style="--ratio:1.7778">
+        <figure class="shot " style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="../media/doWalk-480.webp 480w, ../media/doWalk-800.webp 800w, ../media/doWalk-1280.webp 1280w" sizes="(min-width: 48rem) 55vw, 100vw">
+        <img src="../media/doWalk-1280.jpg" srcset="../media/doWalk-480.jpg 480w, ../media/doWalk-800.jpg 800w, ../media/doWalk-1280.jpg 1280w" sizes="(min-width: 48rem) 55vw, 100vw" width="1280" height="720" alt="Placeholder: view through pines and ferns to the Karlsbergweiher in autumn." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder D1, 16:9</span>
+    </figure>
+        <h3>Walk</h3>
+        <p>The ground is real: an elevation model from Saarland’s open laser-scan data, one measured point per metre. Paths, pond and spring are where you would find them outdoors.</p>
+      </li>
+      <li class="deed" style="--ratio:1.3333">
+        <figure class="shot " style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="../media/doPhoto-480.webp 480w, ../media/doPhoto-800.webp 800w, ../media/doPhoto-960.webp 960w" sizes="(min-width: 48rem) 40vw, 100vw">
+        <img src="../media/doPhoto-960.jpg" srcset="../media/doPhoto-480.jpg 480w, ../media/doPhoto-800.jpg 800w, ../media/doPhoto-960.jpg 960w" sizes="(min-width: 48rem) 40vw, 100vw" width="960" height="720" alt="Placeholder: the roe doe and her fawn in the phone camera’s viewfinder." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder D2, 4:3</span>
+    </figure>
+        <h3>Photograph</h3>
+        <p>In the present you carry your phone. Good photos fill an album and unlock cards in the Codex. In the past you have no signal.</p>
+      </li>
+      <li class="deed" style="--ratio:1.3333">
+        <figure class="shot " style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="../media/doSneak-480.webp 480w, ../media/doSneak-800.webp 800w, ../media/doSneak-960.webp 960w" sizes="(min-width: 48rem) 40vw, 100vw">
+        <img src="../media/doSneak-960.jpg" srcset="../media/doSneak-480.jpg 480w, ../media/doSneak-800.jpg 800w, ../media/doSneak-960.jpg 960w" sizes="(min-width: 48rem) 40vw, 100vw" width="960" height="720" alt="Placeholder: winter night, lantern in hand, the huntsman on horseback on the slope." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder D3, 4:3</span>
+    </figure>
+        <h3>Sneak</h3>
+        <p>You escape the pack; you do not beat it. Crouch, keep to hollow ways and cover, put out the lantern, cross water. The horn tells you what the hounds are doing.</p>
+      </li>
+      <li class="deed" style="--ratio:1.7778">
+        <figure class="shot " style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="../media/doFight-480.webp 480w, ../media/doFight-800.webp 800w, ../media/doFight-1280.webp 1280w" sizes="(min-width: 48rem) 55vw, 100vw">
+        <img src="../media/doFight-1280.jpg" srcset="../media/doFight-480.jpg 480w, ../media/doFight-800.jpg 800w, ../media/doFight-1280.jpg 1280w" sizes="(min-width: 48rem) 55vw, 100vw" width="1280" height="720" alt="Placeholder: a fight in the court of honour against a swarm of Mahnbriefe." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder D4, 16:9</span>
+    </figure>
+        <h3>Fight</h3>
+        <p>The surveyor’s staff strikes; hold the attack and it becomes a heavy blow. A roll gets you out of the way. The lantern’s Bannlicht opens what otherwise stays shut. Every enemy is invented: mist creatures, unpaid decrees on the wing, stone eaters, and four large ones, among them a ledger of debts as big as a door.</p>
+      </li>
+      <li class="deed" style="--ratio:2.3333">
+        <figure class="shot " style="--ar:21/9">
+      <picture>
+        <source type="image/webp" srcset="../media/doChoose-640.webp 640w, ../media/doChoose-960.webp 960w, ../media/doChoose-1280.webp 1280w" sizes="(min-width: 80rem) 76rem, 100vw">
+        <img src="../media/doChoose-960.jpg" srcset="../media/doChoose-640.jpg 640w, ../media/doChoose-960.jpg 960w, ../media/doChoose-1280.jpg 1280w" sizes="(min-width: 80rem) 76rem, 100vw" width="1280" height="549" alt="Placeholder: the party on the plateau at dusk, fairy lights between the trees, a laid table." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder D5, 21:9</span>
+    </figure>
+        <h3>Choose</h3>
+        <p>In the end the chronicle is in your hands. The museum, the fire, or keep it: no ending is the right one, and each closes with a party.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="trailer" id="trailer" aria-labelledby="trailer-h">
+  <div class="wrap">
+    <h2 id="trailer-h">The trailer</h2>
+    <div class="trailer__frame">
+      <video class="trailer__video" controls playsinline preload="none" width="1280" height="720" poster="../media/trailerPoster-1280.jpg" aria-label="Karlsberg Quest trailer">
+        <source src="../media/trailer-en.mp4" type="video/mp4">
+        <track kind="captions" src="../media/trailer-en.vtt" srclang="en" label="English" default>
+        <p>Your browser cannot play this video. <a href="../media/trailer-en.mp4">Download the trailer (MP4)</a></p>
+      </video>
+    </div>
+    <p class="trailer__note">With captions. The video is hosted on this site and loads only when you start it.</p>
+    <p class="trailer__note trailer__note--placeholder">Placeholder: the trailer is in production. This slideshow only holds its place.</p>
+  </div>
+</section>
+<section class="place" id="place" aria-labelledby="place-h">
+  <div class="sheet">
+    <div class="sheet__cols">
+      <div class="sheet__prose">
+        <h2 id="place-h">The hill is real</h2>
+        <p>On 27 July 1777 Karl II. August, Duke of Pfalz-Zweibrücken, bought the Louisenhof farm on the Buchenberg near Homburg. Within a few years it had become Schloss Karlsberg, with an orangery, a picture gallery and a menagerie, and with a kennel that Mannlich, his court painter and director of building, was told to build “for a thousand hounds”.</p>
+        <p>On a February night in 1793 the duke fled from French troops; a farmer had warned him. On 28 July 1793 the palace was plundered and set on fire. The ruin then served as a quarry, and by the early 19th century it had been taken down to its foundations.</p>
+        <p>Today the Karlsberg is forest. You can still see the remains of the orangery, the clearing of the court of honour, ponds and fountains. The hill is a protected archaeological monument, so the rule in the game is the rule outdoors: look, do not dig. The game shows no find spots and gives no digging tips.</p>
+      </div>
+      <div class="thennow">
+        <figure class="shot " style="--ar:3/2">
+      <picture>
+        <source type="image/webp" srcset="../media/placeToday-480.webp 480w, ../media/placeToday-800.webp 800w, ../media/placeToday-1080.webp 1080w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <img src="../media/placeToday-1080.jpg" srcset="../media/placeToday-480.jpg 480w, ../media/placeToday-800.jpg 800w, ../media/placeToday-1080.jpg 1080w" sizes="(min-width: 62rem) 30rem, 100vw" width="1080" height="720" alt="Placeholder: the Karlsbergquelle today, a walled trough on the slope in the autumn forest." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder O1, 3:2</span>
+      <figcaption>The Karlsbergquelle today</figcaption>
+    </figure>
+        <figure class="shot " style="--ar:3/2">
+      <picture>
+        <source type="image/webp" srcset="../media/place1789-480.webp 480w, ../media/place1789-800.webp 800w, ../media/place1789-1080.webp 1080w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <img src="../media/place1789-1080.jpg" srcset="../media/place1789-480.jpg 480w, ../media/place1789-800.jpg 800w, ../media/place1789-1080.jpg 1080w" sizes="(min-width: 62rem) 30rem, 100vw" width="1080" height="720" alt="Placeholder: the same slope in 1789, a well house at the spring, the palace on the hill above." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Placeholder O2, 3:2</span>
+      <figcaption>The same slope in the game, 1789</figcaption>
+    </figure>
+      </div>
+    </div>
+    <h3>What is documented and what is not</h3>
+    <dl class="legend">
+      <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>Documented, with a source. The game’s Codex holds 48 cards, each with a label and its sources.</dd></div>
+      <div><dt><span class="stamp stamp--disputed">Disputed</span></dt><dd>Where the sources disagree, the game says so: on the date of the flight, the price paid for the Louisenhof, the place where the duke died.</dd></div>
+      <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>Invented: the surveyor Quirin Laub and his compass, Marlene the forester, Hanne, the clerk Soll, the kennel boy Jost, the chronicle, the pack as a haunting, and every enemy. Historical figures say only what the record hands down. The duke is never seen.</dd></div>
+      <div><dt><span class="stamp stamp--hypothesis">Hypothesis</span></dt><dd>The palace of 1789 is a reconstruction, and the terrain of that time is derived from today’s. This is how it may have looked.</dd></div>
+    </dl>
+    <h3>Sources for this section</h3>
+    <ul class="sources">
+      <li><a href="https://archive.org/details/eindeutschermale00mann" hreflang="de">J. C. von Mannlich, memoirs (German edition of 1910)</a></li>
+      <li><a href="https://www.homburg.de/leben-in-homburg/touristisches/sehenswertes/schloss-karlsberg/" hreflang="de">City of Homburg: Schloss Karlsberg</a></li>
+      <li><a href="https://schloss-karlsberg.de/schloss-karlsberg-3/" hreflang="de">schloss-karlsberg.de: history of the palace</a></li>
+      <li><a href="https://de.wikisource.org/wiki/ADB:Karl_II._(Herzog_von_Pfalz-Zweibr%C3%BCcken)" hreflang="de">Allgemeine Deutsche Biographie: Karl II. August</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Karlsberg_Castle">Wikipedia: Karlsberg Castle</a></li>
+      <li><a href="https://journals.ub.uni-heidelberg.de/index.php/bus/article/download/53625/47240" hreflang="de">J. Schwan, “Schloss Carlsberg bei Homburg-Saar”, Burgen und Schlösser 53 (2012)</a></li>
+    </ul>
+    <p class="sheet__note">The full list is in the game, under „Lizenzen &amp; Quellen“ and on every Codex card. Most sources are in German.</p>
+  </div>
+</section>
+<section class="play" id="controls" aria-labelledby="play-h">
+  <div class="wrap">
+    <h2 id="play-h">How to play</h2>
+    <div class="play__grid">
+      <div class="play__keys">
+        <h3>Keyboard and mouse</h3>
+        <table class="keys">
+          <caption class="vh">The keys you need most</caption>
+          <thead class="vh"><tr><th scope="col">Action</th><th scope="col">Key</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Move, sprint</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, <kbd>Shift</kbd></td></tr>
+            <tr><th scope="row">Look around</th><td>mouse</td></tr>
+            <tr><th scope="row">Talk, interact</th><td><kbd>E</kbd></td></tr>
+            <tr><th scope="row">Sneak</th><td><kbd>C</kbd></td></tr>
+            <tr><th scope="row">Phone camera (in the present)</th><td><kbd>N</kbd></td></tr>
+            <tr><th scope="row">Attack, hold for the heavy blow</th><td>left mouse button or <kbd>K</kbd></td></tr>
+            <tr><th scope="row">Dodge</th><td><kbd>Space</kbd></td></tr>
+            <tr><th scope="row">Bannlicht</th><td>right mouse button or <kbd>G</kbd></td></tr>
+            <tr><th scope="row">Lantern</th><td><kbd>L</kbd></td></tr>
+            <tr><th scope="row">Balsam, heals</th><td><kbd>H</kbd></td></tr>
+            <tr><th scope="row">Shift era, hold to return to the spring</th><td><kbd>Q</kbd></td></tr>
+            <tr><th scope="row">Map</th><td><kbd>M</kbd></td></tr>
+            <tr><th scope="row">Pause, save</th><td><kbd>Esc</kbd></td></tr>
+          </tbody>
+        </table>
+        <p class="play__note">The combat keys only arrive with the time travel. The game explains each key when you need it.</p>
+      </div>
+      <div class="play__side">
+        <h3>Touch</h3>
+        <p>On phones and tablets you play in landscape: a stick to walk, swipe to look, tap to talk. Stance, phone, era shift and pause have buttons of their own, and the survey tools sit under „Erkunden“.</p>
+        <h3>What your browser needs</h3>
+        <ul>
+          <li>A current browser with WebGL 2. Tested in Chrome; Edge and Firefox should work, Safari is untested.</li>
+          <li>A dedicated or a recent integrated GPU. On weak hardware the game lowers its quality by itself.</li>
+          <li>About 55 MB for the whole game. Terrain and models load per area and era.</li>
+          <li>Your progress is saved in the browser’s local storage. Gamepads are not supported yet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="open" id="contribute" aria-labelledby="open-h">
+  <div class="wrap open__grid">
+    <div>
+      <h2 id="open-h">Open to anyone who wants to build</h2>
+      <p>Karlsberg Quest is a free project. The code and the project’s own writing are under the MIT licence; third-party 3D models and textures are CC0. The game is built with Vite, TypeScript and three.js.</p>
+      <p>Open community tasks and reported bugs live in the repository as Markdown files. The contributing guide covers setup, rules and the way to a pull request. The guide is in English; everything the player sees in the game is German.</p>
+    </div>
+    <ul class="open__links">
+      <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest">Browse the source</a></li>
+      <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/CONTRIBUTING.md">Read the contributing guide</a></li>
+      <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/tree/main/.mc/tasks">Open tasks</a></li>
+      <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/neu.html">What’s new in each version (German)</a></li>
+    </ul>
+  </div>
+</section>
+<section class="faq" id="questions" aria-labelledby="faq-h">
+  <div class="wrap faq__wrap">
+    <h2 id="faq-h">Questions people ask</h2>
+    <div class="faq__list">
+      <details>
+        <summary>Is there an English version of the game?</summary>
+        <p>No. The game’s text and voices are German. This page exists in English; the game does not.</p>
+      </details>
+      <details>
+        <summary>Does it cost anything?</summary>
+        <p>No. There is no shop, no in-game currency and no account. The game is a static website, and everything runs in your browser.</p>
+      </details>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>About two hours for the five chapters. You can save from the pause menu at any time and pick up later with „Weiter“ (continue).</p>
+      </details>
+      <details>
+        <summary>Does it run on a phone?</summary>
+        <p>Yes, by touch in landscape, on phones and tablets. Development targets the desktop first. On weaker devices the game turns its graphics down by itself.</p>
+      </details>
+      <details>
+        <summary>Where is my progress stored?</summary>
+        <p>In your browser’s local storage, on your device. If you clear your browser data or switch devices, you start again.</p>
+      </details>
+      <details>
+        <summary>Is this history or fiction?</summary>
+        <p>Both, and the game always says which is which. What is documented sits in the Codex with its source. What is invented carries the label „Fiktion“. The spectres and the frame story are made up; there is no documented ghost or treasure legend for the Karlsberg.</p>
+      </details>
+      <details>
+        <summary>Who is it for?</summary>
+        <p>Adults and teenagers from 16. A content note comes before the start: there are frights, fights against invented spectres, a chase by the pack and a scene in a burning building. Violence against people is only implied, and no blood is shown. The settings offer a gentle mode („Sanfter Modus“) and a reduced-motion option.</p>
+      </details>
+      <details>
+        <summary>Who makes it?</summary>
+        <p>An independent open-source project. Its contributors are listed in the repository’s history. It is not affiliated with or endorsed by the city of Homburg or the WaldPark Schloss Karlsberg.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="closing" aria-labelledby="closing-h">
+  <div class="wrap">
+    <svg class="closing__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg>
+    <h2 id="closing-h">The tour starts at the edge of the forest. <span>Everything else starts at the spring.</span></h2>
+    <a class="btn" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Play now</a>
+    <p class="hero__note">Runs in your browser. Free, no account, no install. The game is in German.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <h2 class="vh">Licences, sources, legal</h2>
+  <div class="foot__grid">
+    <section>
+      <h3>Licence</h3>
+      <p>The game’s code and own content: MIT licence, © 2026 Karlsberg Quest contributors.</p>
+      <p>Third-party 3D models and textures: CC0 1.0. Every file is listed with its author and source in the game’s LICENSES.json.</p>
+    </section>
+    <section>
+      <h3>Picture credits and data</h3>
+      <p>All pictures and videos on this page were captured in the game.</p>
+      <p>Terrain and historic maps: © GeoBasis-DE/LVGL-SL (2026), Data licence Germany – attribution – version 2.0; data processed.</p>
+      <p>Paths, water and places: © OpenStreetMap contributors, ODbL 1.0.</p>
+      <p>Palace reconstruction 1789: a hypothesis. Floor plans partly after the 2006 site plan, schloss-carlsberg.de, CC BY-SA 2.0 DE.</p>
+    </section>
+    <section>
+      <h3>Typefaces</h3>
+      <p>IM Fell English by Igino Marini and Barlow by The Barlow Project Authors, both under the SIL Open Font License 1.1 and served from this site.</p>
+      <p>Licence texts: <a href="../assets/fonts/OFL-IMFell.txt">IM Fell English</a>, <a href="../assets/fonts/OFL-Barlow.txt">Barlow</a></p>
+    </section>
+    <nav aria-label="More">
+      <h3>More</h3>
+      <ul>
+        <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/">Start the game</a></li>
+        <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest">Source code</a></li>
+        <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/public/assets/LICENSES.json">The game’s licences (LICENSES.json)</a></li>
+        <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/neu.html" hreflang="de">What’s new (German)</a></li>
+        <li><a href="legal-notice/">Legal notice</a></li>
+        <li><a href="privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot__base">
+    <p>This page describes game version 0.15.2 of 9 December 2026. This page sets no cookies, counts no visits and loads nothing from third parties.</p>
+    <p>Trademarks belong to their owners. Karlsberg Quest is an independent fan project and is not affiliated with or endorsed by the city of Homburg, the WaldPark Schloss Karlsberg, or any brewery.</p>
+  </div>
+</footer>
+</body>
+</html>

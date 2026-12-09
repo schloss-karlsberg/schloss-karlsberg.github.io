@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karlsberg Quest – kostenloses Action-Rollenspiel im Browser</title>
+<meta name="description" content="Am 28. Juli 1793 brannte Schloss Karlsberg bei Homburg. Karlsberg Quest ist ein kostenloses 3D-Action-Rollenspiel im Browser: eine Führung durch den Wald von heute und eine Zeitreise in die 1790er. Ohne Konto, ohne Installation.">
+<link rel="canonical" href="https://karlsberg-quest.example/">
+<link rel="alternate" hreflang="de" href="https://karlsberg-quest.example/">
+<link rel="alternate" hreflang="en" href="https://karlsberg-quest.example/en/">
+<link rel="alternate" hreflang="x-default" href="https://karlsberg-quest.example/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karlsberg Quest">
+<meta property="og:title" content="Karlsberg Quest">
+<meta property="og:description" content="Ein Schloss, das 1793 abbrannte, und ein Wald, der sich erinnert. Kostenloses 3D-Action-Rollenspiel im Browser, auf dem echten Gelände des Karlsbergs bei Homburg.">
+<meta property="og:url" content="https://karlsberg-quest.example/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://karlsberg-quest.example/assets/og-de.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karlsberg Quest: das Schloss auf dem Karlsberg in einer Winternacht, alle Fenster erleuchtet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Karlsberg Quest">
+<meta name="twitter:description" content="Ein Schloss, das 1793 abbrannte, und ein Wald, der sich erinnert. Kostenloses 3D-Action-Rollenspiel im Browser, auf dem echten Gelände des Karlsbergs bei Homburg.">
+<meta name="twitter:image" content="https://karlsberg-quest.example/assets/og-de.jpg">
+<meta name="twitter:image:alt" content="Karlsberg Quest: das Schloss auf dem Karlsberg in einer Winternacht, alle Fenster erleuchtet.">
+<meta name="theme-color" content="#131a2a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css?v=b576219a">
+<script src="assets/site.js?v=b576219a" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="bar">
+  <a class="bar__mark" href="#top" aria-label="Karlsberg Quest, zum Seitenanfang"><svg class="bar__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg><span>Karlsberg Quest</span></a>
+  <nav class="bar__nav" aria-label="Abschnitte">
+    <ul>
+      <li><a href="#reise">Die Reise</a></li>
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#ort">Der Ort</a></li>
+      <li><a href="#steuerung">Steuerung</a></li>
+      <li><a href="#mitmachen">Mitmachen</a></li>
+    </ul>
+  </nav>
+  <div class="bar__end">
+    <p class="lang" aria-label="Sprache">
+      <span class="lang__current" aria-current="true" title="Deutsch (aktuelle Sprache)">DE</span>
+      <a href="en/" lang="en" hreflang="en" title="Read this page in English">EN<span class="vh"> – English</span></a>
+    </p>
+    <a class="btn btn--small" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Jetzt spielen</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="titel">
+  <div class="hero__media">
+    <picture>
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="media/heroPortrait-480.webp 480w, media/heroPortrait-576.webp 576w" sizes="100vw">
+        <source media="(max-aspect-ratio: 4/5)" type="image/jpeg" srcset="media/heroPortrait-480.jpg 480w, media/heroPortrait-576.jpg 576w" sizes="100vw">
+        <source type="image/webp" srcset="media/hero-640.webp 640w, media/hero-960.webp 960w, media/hero-1280.webp 1280w" sizes="100vw">
+        <img src="media/hero-960.jpg" srcset="media/hero-640.jpg 640w, media/hero-960.jpg 960w, media/hero-1280.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Platzhalter: Das Schloss in einer Winternacht, alle Fenster erleuchtet; davor eine Gestalt in roter Jacke im Schnee." fetchpriority="high" decoding="async">
+    </picture>
+    <video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='[{"src":"media/hero-loop-720.webm","type":"video/webm","minWidth":0},{"src":"media/hero-loop-720.mp4","type":"video/mp4","minWidth":0}]'></video>
+    <span class="shot__tag shot__tag--hero">Platzhalter H1, 16:9</span>
+  </div>
+  <div class="hero__text">
+    <h1 id="titel">Karlsberg Quest</h1>
+    <p class="hero__lead">Am 28. Juli 1793 brannte das Schloss auf dem Karlsberg. Heute steht dort Wald, und der erinnert sich.</p>
+    <p class="hero__kind">Ein Action-Rollenspiel in 3D, auf dem echten Gelände bei Homburg im Saarland.</p>
+    <div class="hero__cta">
+      <a class="btn" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Jetzt spielen</a>
+      <a class="link-quiet" href="#trailer">Trailer ansehen</a>
+    </div>
+    <p class="hero__note">Läuft direkt im Browser. Kostenlos, ohne Konto, ohne Installation.</p>
+  </div>
+  <button class="hero__pause" type="button" hidden data-pause="Hintergrundvideo anhalten" data-resume="Hintergrundvideo abspielen" aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">Hintergrundvideo anhalten</span></button>
+</section>
+<section class="intro" aria-labelledby="intro-h">
+  <div class="wrap intro__grid">
+    <div class="intro__text">
+      <h2 id="intro-h" class="vh">Was Karlsberg Quest ist</h2>
+      <p class="intro__first">Karlsberg Quest ist ein Action-Rollenspiel in 3D, das im Browser läuft, kostenlos und quelloffen.</p>
+      <p>Du gehst an einem Novembernachmittag mit einer Führung über den Karlsberg, berührst an der Karlsbergquelle das Wasser und stehst im Sommer 1789 vor einem Schloss, das es nicht mehr gibt.</p>
+      <p>Von dort führt die Geschichte durch die Nacht der Flucht und den Tag des Brandes bis in die Ruine von 1796: mit Aufträgen von den Leuten, die du triffst, mit Kämpfen gegen erfundene Spukgestalten und mit einer Meute, die nie abgeblasen wurde.</p>
+    </div>
+    <aside class="slip" aria-labelledby="slip-h">
+      <h3 id="slip-h">Steckbrief</h3>
+      <dl>
+        <div><dt>Spielzeit</dt><dd>etwa zwei Stunden</dd></div>
+        <div><dt>Umfang</dt><dd>fünf Kapitel, drei Enden</dd></div>
+        <div><dt>Sprache</dt><dd>Deutsch, Text und Stimmen</dd></div>
+        <div><dt>Gespielt wird</dt><dd>im Browser, mit Tastatur und Maus oder per Touch im Querformat</dd></div>
+        <div><dt>Preis</dt><dd>keiner</dd></div>
+        <div><dt>Lizenz</dt><dd>Open Source, Code unter MIT</dd></div>
+        <div><dt>Ab</dt><dd>16 Jahren, laut Inhaltshinweis im Spiel</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+<section class="journey" id="reise" aria-labelledby="journey-h">
+  <div class="wrap journey__head">
+    <h2 id="journey-h">Fünf Zeiten, ein Berg</h2>
+    <p class="lead">Jede Epoche ist derselbe Ort, noch einmal gesehen. Die Reise beginnt und endet an der Karlsbergquelle.</p>
+  </div>
+  <div class="journey__track">
+    <div class="staff" aria-hidden="true"><span class="staff__light"><svg class="staff__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg></span></div>
+    <ol class="eras">
+    <li class="era era--today" id="heute">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Kapitel 1</span> <span class="era__date">Heute</span></p>
+        <h3><span class="vh">Heute: </span><span class="era__title">Die Führung</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="media/eraHeute-640.webp 640w, media/eraHeute-960.webp 960w, media/eraHeute-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="media/eraHeute-960.jpg" srcset="media/eraHeute-640.jpg 640w, media/eraHeute-960.jpg 960w, media/eraHeute-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Herbstwald im Gegenlicht, die Gruppe der Führung auf dem Weg zur Karlsbergquelle." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J1, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>Treffpunkt ist der Wanderparkplatz am Waldrand. Eine Gruppe von fünfzehn Leuten geht los: über den Felsenpfad, am Karlsbergweiher entlang, hinauf zur Karlsbergquelle. Unterwegs lernst du gehen, zuhören, schleichen und fotografieren. Gekämpft wird hier nicht.</p>
+          <p>Zwischen den Buchen stehen eine Ricke und ihr Kitz. Zwei Hunde rennen bellend ins Unterholz. Am Weiher leiht dir die Försterin Marlene ihren Messstab. An der Quelle geht die Gruppe voraus, und im Trog liegt eine Bussole aus Messing. Sie spricht.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="media/eraHeuteDetail-400.webp 400w, media/eraHeuteDetail-640.webp 640w, media/eraHeuteDetail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/eraHeuteDetail-960.jpg" srcset="media/eraHeuteDetail-400.jpg 400w, media/eraHeuteDetail-640.jpg 640w, media/eraHeuteDetail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Der steinerne Trog der Karlsbergquelle mit dem Schild „Karlsbergquelle“." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J1b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Felsenpfad, Weiher, Quelle und Bach liegen im Spiel dort, wo sie im Gelände liegen.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiktion</span></dt><dd>Die Gruppe, die Försterin, die sprechende Bussole.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    <li class="era era--summer" id="sommer-1789">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Kapitel 2</span> <span class="era__date">Sommer 1789</span></p>
+        <h3><span class="vh">Sommer 1789: </span><span class="era__title">Der Hof</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="media/era1789-640.webp 640w, media/era1789-960.webp 960w, media/era1789-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="media/era1789-960.jpg" srcset="media/era1789-640.jpg 640w, media/era1789-960.jpg 960w, media/era1789-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Das Schlosstor im Sommer 1789, Fahnen an den Pfeilern, dahinter die hellen Flügel des Schlosses." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J2, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>Eine Berührung, und der Bach läuft rückwärts. Der Wald weicht einem offenen Berg. Oben steht das Schloss auf seiner Höhe: helle Fassaden, Fahnen am Tor und ein Hof, der mehr kostet, als das Land einnimmt.</p>
+          <p>Du besorgst dir einen Rock, um nicht aufzufallen. Du hörst Hanne zu, der Witwe eines Steinhauers, die auf den Lohn ihres Mannes wartet. In der Dämmerung gehst du in die Karlslust, wo die Menagerie steht, und hörst die Meute zum ersten Mal.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="media/era1789Detail-400.webp 400w, media/era1789Detail-640.webp 640w, media/era1789Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/era1789Detail-960.jpg" srcset="media/era1789Detail-400.jpg 400w, media/era1789Detail-640.jpg 640w, media/era1789Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Die Registratur, Regale voller Akten, am Fenster eine blasse Gestalt." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J2b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Das Herzogtum nahm im Jahr etwa 800 000 ein.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiktion</span></dt><dd>Hanne. Das Schloss im Spiel ist eine Rekonstruktion, also eine Hypothese.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    <li class="era era--winter" id="februar-1793">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Kapitel 3</span> <span class="era__date">Februar 1793</span></p>
+        <h3><span class="vh">Februar 1793: </span><span class="era__title">Die Flucht</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="media/era179302-640.webp 640w, media/era179302-960.webp 960w, media/era179302-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="media/era179302-960.jpg" srcset="media/era179302-640.jpg 640w, media/era179302-960.jpg 960w, media/era179302-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Februarnacht 1793, das Schloss über dem verschneiten Hang, alle Fenster erleuchtet." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J3, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>Frost, Nebel, Mondlicht auf Schnee. Ein Bauer aus Rohrbach ist über den Parkzaun geklettert, um den Herzog zu warnen: Französische Reiter suchen nachts einen Weg zum Schloss. Du folgst seiner Spur mit der Laterne.</p>
+          <p>Die Laterne ist das Problem. Wer Licht macht, wird gesehen, und die Hunde des Herzogs jagen weiter, obwohl niemand mehr ruft. Gegen sie kämpfst du nicht. Du duckst dich, löschst das Licht und wartest, bis das Horn sich entfernt.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="media/era179302Detail-400.webp 400w, media/era179302Detail-640.webp 640w, media/era179302Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/era179302Detail-960.jpg" srcset="media/era179302Detail-400.jpg 400w, media/era179302Detail-640.jpg 640w, media/era179302Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Die Meute im Schnee, dunkle Hunde zwischen Schlossmauer und Laternenlicht." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J3b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Die Warnung des Bauern und die Abfahrt des Herzogs gegen zehn Uhr abends, überliefert in den Lebenserinnerungen des Hofmalers Mannlich.</dd></div>
+            <div><dt><span class="stamp stamp--disputed">Strittig</span></dt><dd>Das Datum: 9. Februar, 3. Februar oder Ende Februar, je nach Quelle. Das Spiel folgt dem 9. Februar.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    <li class="era era--fire" id="juli-1793">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Kapitel 4</span> <span class="era__date">28. Juli 1793</span></p>
+        <h3><span class="vh">28. Juli 1793: </span><span class="era__title">Der Nachmittag</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="media/era179307-640.webp 640w, media/era179307-960.webp 960w, media/era179307-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="media/era179307-960.jpg" srcset="media/era179307-640.jpg 640w, media/era179307-960.jpg 960w, media/era179307-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Die Quelle in der Nacht des 28. Juli 1793, über dem Hang brennt das Schloss." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J4, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>Im Ehrenhof stehen Strohwagen. Die Bildergalerie ist leer; hellere Rechtecke auf dem grünen Damast zeigen, wo die Bilder hingen. Unter ihrem Boden hat jemand ein Buch versteckt.</p>
+          <p>Dann brennt es. Du steigst durch den Rauch in den Festsaal hinauf und kannst genau einen Gegenstand retten. Danach musst du hinaus.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="media/era179307Detail-400.webp 400w, media/era179307Detail-640.webp 640w, media/era179307Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/era179307Detail-960.jpg" srcset="media/era179307Detail-400.jpg 400w, media/era179307Detail-640.jpg 640w, media/era179307Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Der Festsaal im Rauch, ein Kronleuchter, an den Wänden helle Stellen." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J4b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Am 28. Juli 1793 zündeten abziehende französische Truppen das Schloss an. Die Gemälde hatte Mannlich vorher fortgebracht; sie wurden ein Grundstock der Alten Pinakothek in München.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiktion</span></dt><dd>Das versteckte Buch und alles, was im Hof aus dem Stroh aufsteht.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    <li class="era era--ruin" id="ruine-1796">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Kapitel 5</span> <span class="era__date">1796</span></p>
+        <h3><span class="vh">1796: </span><span class="era__title">Der Steinbruch</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="media/era1796-640.webp 640w, media/era1796-960.webp 960w, media/era1796-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
+        <img src="media/era1796-960.jpg" srcset="media/era1796-640.jpg 640w, media/era1796-960.jpg 960w, media/era1796-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Der Ehrenhof 1796 als Steinplatz, am Rand ein Riese aus Mauerblöcken." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J5, 16:9</span>
+    </figure>
+        <div class="era__body">
+          <p>Die Ruine hat kein Dach mehr, im Hof stehen Karren. Homburg holt sich die Steine, so wie sich das Schloss einst die Steine der Hohenburg geholt hat. Während du suchst, lösen sich Mauern auf, und aus dem Schutt erhebt sich etwas Großes.</p>
+          <p>Am Ende läufst du nicht mehr weg. Du stellst dich der Meute und entscheidest, was aus der Chronik wird: ins Museum, ins Feuer, oder du behältst sie. Danach wartet die Führung auf dem Plateau, mit Kuchen, Glühwein und Lichterkette.</p>
+        </div>
+        <div class="era__aside">
+          <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="media/era1796Detail-400.webp 400w, media/era1796Detail-640.webp 640w, media/era1796Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/era1796Detail-960.jpg" srcset="media/era1796Detail-400.jpg 400w, media/era1796Detail-640.jpg 640w, media/era1796Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Die Quelle 1796, die Brunnenstube halb abgetragen, Rauch über dem Hang." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter J5b, 4:3</span>
+    </figure>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Anfang des 19. Jahrhunderts war das Schloss bis auf die Fundamente abgetragen. Für seinen Bau hatte man Steine aus den Trümmern der Hohenburg geholt.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiktion</span></dt><dd>Die Chronik, der Steinfraß und die Meute als Spuk.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </li>
+    </ol>
+  </div>
+</section>
+<section class="doing" id="spiel" aria-labelledby="doing-h">
+  <div class="wrap">
+    <h2 id="doing-h">Was du tust</h2>
+    <ul class="deeds">
+      <li class="deed" style="--ratio:1.7778">
+        <figure class="shot " style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="media/doWalk-480.webp 480w, media/doWalk-800.webp 800w, media/doWalk-1280.webp 1280w" sizes="(min-width: 48rem) 55vw, 100vw">
+        <img src="media/doWalk-1280.jpg" srcset="media/doWalk-480.jpg 480w, media/doWalk-800.jpg 800w, media/doWalk-1280.jpg 1280w" sizes="(min-width: 48rem) 55vw, 100vw" width="1280" height="720" alt="Platzhalter: Blick durch Kiefern und Farn auf den Karlsbergweiher im Herbst." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter D1, 16:9</span>
+    </figure>
+        <h3>Gehen</h3>
+        <p>Das Gelände ist echt: ein Geländemodell aus den offenen Laserscan-Daten des Saarlands, ein Messpunkt pro Meter. Wege, Weiher und Quelle liegen dort, wo du sie auch draußen findest.</p>
+      </li>
+      <li class="deed" style="--ratio:1.3333">
+        <figure class="shot " style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="media/doPhoto-480.webp 480w, media/doPhoto-800.webp 800w, media/doPhoto-960.webp 960w" sizes="(min-width: 48rem) 40vw, 100vw">
+        <img src="media/doPhoto-960.jpg" srcset="media/doPhoto-480.jpg 480w, media/doPhoto-800.jpg 800w, media/doPhoto-960.jpg 960w" sizes="(min-width: 48rem) 40vw, 100vw" width="960" height="720" alt="Platzhalter: Ricke und Kitz im Sucher der Handykamera." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter D2, 4:3</span>
+    </figure>
+        <h3>Fotografieren</h3>
+        <p>Im Heute hast du dein Handy dabei. Gute Fotos füllen ein Album und schalten Karten im Codex frei. In der Vergangenheit hast du kein Netz.</p>
+      </li>
+      <li class="deed" style="--ratio:1.3333">
+        <figure class="shot " style="--ar:4/3">
+      <picture>
+        <source type="image/webp" srcset="media/doSneak-480.webp 480w, media/doSneak-800.webp 800w, media/doSneak-960.webp 960w" sizes="(min-width: 48rem) 40vw, 100vw">
+        <img src="media/doSneak-960.jpg" srcset="media/doSneak-480.jpg 480w, media/doSneak-800.jpg 800w, media/doSneak-960.jpg 960w" sizes="(min-width: 48rem) 40vw, 100vw" width="960" height="720" alt="Platzhalter: Winternacht, die Laterne in der Hand, am Hang der Pikeur zu Pferd." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter D3, 4:3</span>
+    </figure>
+        <h3>Schleichen</h3>
+        <p>Der Meute entkommst du, du besiegst sie nicht: ducken, Hohlwege und Deckung nutzen, die Laterne löschen, durchs Wasser gehen. Das Horn verrät, was sie gerade tut.</p>
+      </li>
+      <li class="deed" style="--ratio:1.7778">
+        <figure class="shot " style="--ar:16/9">
+      <picture>
+        <source type="image/webp" srcset="media/doFight-480.webp 480w, media/doFight-800.webp 800w, media/doFight-1280.webp 1280w" sizes="(min-width: 48rem) 55vw, 100vw">
+        <img src="media/doFight-1280.jpg" srcset="media/doFight-480.jpg 480w, media/doFight-800.jpg 800w, media/doFight-1280.jpg 1280w" sizes="(min-width: 48rem) 55vw, 100vw" width="1280" height="720" alt="Platzhalter: Kampf im Ehrenhof gegen einen Schwarm Mahnbriefe." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter D4, 16:9</span>
+    </figure>
+        <h3>Kämpfen</h3>
+        <p>Der Messstab schlägt zu; hältst du den Angriff, wird ein Wuchthieb daraus. Mit einer Rolle weichst du aus. Das Bannlicht der Laterne öffnet, was sonst verschlossen bleibt. Alle Gegner sind erfunden: Nebellinge, Mahnbriefe, Steinfresser und vier große, darunter ein Schuldbuch, groß wie eine Tür.</p>
+      </li>
+      <li class="deed" style="--ratio:2.3333">
+        <figure class="shot " style="--ar:21/9">
+      <picture>
+        <source type="image/webp" srcset="media/doChoose-640.webp 640w, media/doChoose-960.webp 960w, media/doChoose-1280.webp 1280w" sizes="(min-width: 80rem) 76rem, 100vw">
+        <img src="media/doChoose-960.jpg" srcset="media/doChoose-640.jpg 640w, media/doChoose-960.jpg 960w, media/doChoose-1280.jpg 1280w" sizes="(min-width: 80rem) 76rem, 100vw" width="1280" height="549" alt="Platzhalter: Das Fest auf dem Plateau in der Dämmerung, Lichterketten zwischen den Bäumen, ein gedeckter Tisch." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter D5, 21:9</span>
+    </figure>
+        <h3>Entscheiden</h3>
+        <p>Am Ende liegt die Chronik bei dir. Museum, verbrennen oder behalten: Kein Ende ist das richtige, und jedes schließt mit einem Fest.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="trailer" id="trailer" aria-labelledby="trailer-h">
+  <div class="wrap">
+    <h2 id="trailer-h">Der Trailer</h2>
+    <div class="trailer__frame">
+      <video class="trailer__video" controls playsinline preload="none" width="1280" height="720" poster="media/trailerPoster-1280.jpg" aria-label="Trailer zu Karlsberg Quest">
+        <source src="media/trailer-de.mp4" type="video/mp4">
+        <track kind="captions" src="media/trailer-de.vtt" srclang="de" label="Deutsch" default>
+        <p>Dein Browser spielt das Video nicht ab. <a href="media/trailer-de.mp4">Trailer herunterladen (MP4)</a></p>
+      </video>
+    </div>
+    <p class="trailer__note">Mit Untertiteln. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest.</p>
+    <p class="trailer__note trailer__note--placeholder">Platzhalter: Der Trailer wird gerade produziert. Diese Diashow steht nur an seiner Stelle.</p>
+  </div>
+</section>
+<section class="place" id="ort" aria-labelledby="place-h">
+  <div class="sheet">
+    <div class="sheet__cols">
+      <div class="sheet__prose">
+        <h2 id="place-h">Den Berg gibt es wirklich</h2>
+        <p>Am 27. Juli 1777 kaufte Herzog Karl II. August von Pfalz-Zweibrücken den Louisenhof auf dem Buchenberg bei Homburg. In wenigen Jahren wurde daraus Schloss Karlsberg, mit Orangerie, Bildergalerie und Menagerie und mit einem Zwinger, den der Hofmaler und Baudirektor Mannlich „für tausend Hunde“ bauen sollte.</p>
+        <p>In einer Februarnacht 1793 floh der Herzog vor französischen Truppen; ein Bauer hatte ihn gewarnt. Am 28. Juli 1793 wurde das Schloss geplündert und angezündet. Die Ruine diente danach als Steinbruch, und Anfang des 19. Jahrhunderts war sie bis auf die Fundamente abgetragen.</p>
+        <p>Heute ist der Karlsberg Wald. Zu sehen sind die Reste der Orangerie, die Lichtung des Ehrenhofs, Weiher und Brunnen. Der Berg ist ein geschütztes Bodendenkmal, und deshalb gilt im Spiel wie draußen: schauen, nicht graben. Das Spiel zeigt keine Fundstellen und gibt keine Grabtipps.</p>
+      </div>
+      <div class="thennow">
+        <figure class="shot " style="--ar:3/2">
+      <picture>
+        <source type="image/webp" srcset="media/placeToday-480.webp 480w, media/placeToday-800.webp 800w, media/placeToday-1080.webp 1080w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <img src="media/placeToday-1080.jpg" srcset="media/placeToday-480.jpg 480w, media/placeToday-800.jpg 800w, media/placeToday-1080.jpg 1080w" sizes="(min-width: 62rem) 30rem, 100vw" width="1080" height="720" alt="Platzhalter: Die Karlsbergquelle heute, ein gemauerter Trog am Hang im Herbstwald." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter O1, 3:2</span>
+      <figcaption>Die Karlsbergquelle heute</figcaption>
+    </figure>
+        <figure class="shot " style="--ar:3/2">
+      <picture>
+        <source type="image/webp" srcset="media/place1789-480.webp 480w, media/place1789-800.webp 800w, media/place1789-1080.webp 1080w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <img src="media/place1789-1080.jpg" srcset="media/place1789-480.jpg 480w, media/place1789-800.jpg 800w, media/place1789-1080.jpg 1080w" sizes="(min-width: 62rem) 30rem, 100vw" width="1080" height="720" alt="Platzhalter: Derselbe Hang 1789, eine Brunnenstube an der Quelle, oben auf dem Berg das Schloss." loading="lazy" decoding="async">
+      </picture>
+      <span class="shot__tag">Platzhalter O2, 3:2</span>
+      <figcaption>Derselbe Hang im Spiel, 1789</figcaption>
+    </figure>
+      </div>
+    </div>
+    <h3>Was belegt ist und was nicht</h3>
+    <dl class="legend">
+      <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Belegt, mit Quelle. Im Codex des Spiels stehen 48 Karten, jede mit Etikett und Quellenangabe.</dd></div>
+      <div><dt><span class="stamp stamp--disputed">Strittig</span></dt><dd>Wo sich die Quellen widersprechen, steht das dabei: beim Datum der Flucht, beim Kaufpreis des Louisenhofs, beim Sterbeort des Herzogs.</dd></div>
+      <div><dt><span class="stamp stamp--fiction">Fiktion</span></dt><dd>Erfunden sind der Geometer Quirin Laub und seine Bussole, die Försterin Marlene, Hanne, der Kanzlist Soll, der Hundejunge Jost, die Chronik, die Meute als Spuk und alle Gegner. Historische Personen sagen nur, was überliefert ist. Der Herzog ist nie zu sehen.</dd></div>
+      <div><dt><span class="stamp stamp--hypothesis">Hypothese</span></dt><dd>Das Schloss von 1789 ist eine Rekonstruktion, das Gelände jener Zeit aus dem heutigen abgeleitet. So könnte es ausgesehen haben.</dd></div>
+    </dl>
+    <h3>Quellen für diesen Abschnitt</h3>
+    <ul class="sources">
+      <li><a href="https://archive.org/details/eindeutschermale00mann">J. C. von Mannlich, Lebenserinnerungen (deutsche Ausgabe 1910)</a></li>
+      <li><a href="https://www.homburg.de/leben-in-homburg/touristisches/sehenswertes/schloss-karlsberg/">Stadt Homburg: Schloss Karlsberg</a></li>
+      <li><a href="https://schloss-karlsberg.de/schloss-karlsberg-3/">schloss-karlsberg.de: Geschichte des Schlosses</a></li>
+      <li><a href="https://de.wikisource.org/wiki/ADB:Karl_II._(Herzog_von_Pfalz-Zweibr%C3%BCcken)">Allgemeine Deutsche Biographie: Karl II. August</a></li>
+      <li><a href="https://de.wikipedia.org/wiki/Schloss_Karlsberg">Wikipedia: Schloss Karlsberg</a></li>
+      <li><a href="https://journals.ub.uni-heidelberg.de/index.php/bus/article/download/53625/47240">J. Schwan, „Schloss Carlsberg bei Homburg-Saar“, Burgen und Schlösser 53 (2012)</a></li>
+    </ul>
+    <p class="sheet__note">Die vollständige Liste steht im Spiel unter „Lizenzen &amp; Quellen“ und an jeder Codex-Karte.</p>
+  </div>
+</section>
+<section class="play" id="steuerung" aria-labelledby="play-h">
+  <div class="wrap">
+    <h2 id="play-h">So spielst du</h2>
+    <div class="play__grid">
+      <div class="play__keys">
+        <h3>Tastatur und Maus</h3>
+        <table class="keys">
+          <caption class="vh">Die wichtigsten Tasten</caption>
+          <thead class="vh"><tr><th scope="col">Aktion</th><th scope="col">Taste</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Gehen, rennen</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, <kbd>Umschalt</kbd></td></tr>
+            <tr><th scope="row">Umsehen</th><td>Maus</td></tr>
+            <tr><th scope="row">Sprechen, benutzen</th><td><kbd>E</kbd></td></tr>
+            <tr><th scope="row">Schleichen</th><td><kbd>C</kbd></td></tr>
+            <tr><th scope="row">Handykamera (im Heute)</th><td><kbd>N</kbd></td></tr>
+            <tr><th scope="row">Angriff, halten für den Wuchthieb</th><td>linke Maustaste oder <kbd>K</kbd></td></tr>
+            <tr><th scope="row">Ausweichen</th><td><kbd>Leertaste</kbd></td></tr>
+            <tr><th scope="row">Bannlicht</th><td>rechte Maustaste oder <kbd>G</kbd></td></tr>
+            <tr><th scope="row">Laterne</th><td><kbd>L</kbd></td></tr>
+            <tr><th scope="row">Balsam, heilt</th><td><kbd>H</kbd></td></tr>
+            <tr><th scope="row">Zeitwechsel, halten für die Rückkehr zur Quelle</th><td><kbd>Q</kbd></td></tr>
+            <tr><th scope="row">Karte</th><td><kbd>M</kbd></td></tr>
+            <tr><th scope="row">Pause, speichern</th><td><kbd>Esc</kbd></td></tr>
+          </tbody>
+        </table>
+        <p class="play__note">Die Kampftasten kommen erst mit der Zeitreise dazu. Das Spiel erklärt jede Taste, wenn du sie brauchst.</p>
+      </div>
+      <div class="play__side">
+        <h3>Touch</h3>
+        <p>Auf Handy und Tablet spielst du im Querformat: ein Stick zum Gehen, wischen zum Umsehen, antippen zum Sprechen. Haltung, Handy, Epochenwechsel und Pause haben eigene Tasten, die Vermessungswerkzeuge liegen unter „Erkunden“.</p>
+        <h3>Was dein Browser braucht</h3>
+        <ul>
+          <li>Einen aktuellen Browser mit WebGL 2. Getestet ist Chrome; Edge und Firefox sollten laufen, Safari ist ungetestet.</li>
+          <li>Eine eigene oder eine neuere integrierte Grafikkarte. Auf schwacher Hardware senkt das Spiel die Qualität von selbst.</li>
+          <li>Etwa 55 MB für das ganze Spiel. Gelände und Modelle laden je Gebiet und Epoche nach.</li>
+          <li>Der Spielstand liegt im lokalen Speicher deines Browsers. Gamepads werden noch nicht unterstützt.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="open" id="mitmachen" aria-labelledby="open-h">
+  <div class="wrap open__grid">
+    <div>
+      <h2 id="open-h">Offen für alle, die mitbauen wollen</h2>
+      <p>Karlsberg Quest ist ein freies Projekt. Der Code und die eigenen Texte stehen unter der MIT-Lizenz, die 3D-Modelle und Texturen Dritter sind CC0. Gebaut ist das Spiel mit Vite, TypeScript und three.js.</p>
+      <p>Offene Aufgaben für die Community und gemeldete Fehler liegen als Markdown-Dateien im Repository. Die Anleitung erklärt Einrichtung, Regeln und den Weg zum Pull Request. Sie ist auf Englisch; alles, was man im Spiel sieht, ist Deutsch.</p>
+    </div>
+    <ul class="open__links">
+      <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest">Quellcode ansehen</a></li>
+      <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/CONTRIBUTING.md">Anleitung zum Mitmachen (CONTRIBUTING)</a></li>
+      <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/tree/main/.mc/tasks">Offene Aufgaben</a></li>
+      <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/neu.html">Neuigkeiten zu jeder Version</a></li>
+    </ul>
+  </div>
+</section>
+<section class="faq" id="fragen" aria-labelledby="faq-h">
+  <div class="wrap faq__wrap">
+    <h2 id="faq-h">Häufige Fragen</h2>
+    <div class="faq__list">
+      <details>
+        <summary>Kostet das Spiel etwas?</summary>
+        <p>Nein. Es gibt keinen Shop, keine Spielwährung und kein Konto. Das Spiel ist eine statische Website; alles läuft in deinem Browser.</p>
+      </details>
+      <details>
+        <summary>Wie lange dauert ein Durchgang?</summary>
+        <p>Etwa zwei Stunden für die fünf Kapitel. Du kannst jederzeit über das Pausenmenü speichern und später mit „Weiter“ fortsetzen.</p>
+      </details>
+      <details>
+        <summary>Gibt es das Spiel auch auf Englisch?</summary>
+        <p>Nein. Texte und Stimmen sind deutsch. Diese Seite gibt es auf Englisch, das Spiel selbst nicht.</p>
+      </details>
+      <details>
+        <summary>Läuft es auf dem Handy?</summary>
+        <p>Ja, per Touch im Querformat, auf Handys und Tablets. Entwickelt wird zuerst für den Desktop. Auf schwächeren Geräten stellt das Spiel die Grafik selbst herunter.</p>
+      </details>
+      <details>
+        <summary>Wo liegt mein Spielstand?</summary>
+        <p>Im lokalen Speicher deines Browsers, auf deinem Gerät. Wer die Browserdaten löscht oder das Gerät wechselt, fängt neu an.</p>
+      </details>
+      <details>
+        <summary>Ist das Geschichte oder erfunden?</summary>
+        <p>Beides, und das Spiel sagt immer, was was ist. Belegtes steht mit Quelle im Codex. Erfundenes trägt das Etikett „Fiktion“. Die Spukgestalten und die Rahmenhandlung sind erfunden; eine belegte Geister- oder Schatzsage gibt es für den Karlsberg nicht.</p>
+      </details>
+      <details>
+        <summary>Für wen ist das Spiel gedacht?</summary>
+        <p>Für Erwachsene und Jugendliche ab 16. Vor dem Start steht ein Inhaltshinweis: Es gibt Schreckmomente, Kämpfe gegen erfundene Spukgestalten, eine Verfolgung durch die Meute und eine Szene in einem brennenden Gebäude. Gewalt gegen Menschen wird nur angedeutet, Blut ist nicht zu sehen. In den Einstellungen gibt es einen sanften Modus und die Option „Weniger Bewegung“.</p>
+      </details>
+      <details>
+        <summary>Wer steckt dahinter?</summary>
+        <p>Ein unabhängiges Open-Source-Projekt. Wer daran mitarbeitet, steht in der Versionsgeschichte des Repositorys. Es ist nicht mit der Stadt Homburg oder dem WaldPark Schloss Karlsberg verbunden und wird von ihnen nicht unterstützt.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="closing" aria-labelledby="closing-h">
+  <div class="wrap">
+    <svg class="closing__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg>
+    <h2 id="closing-h">Die Führung beginnt am Waldrand. <span>Der Rest beginnt an der Quelle.</span></h2>
+    <a class="btn" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Jetzt spielen</a>
+    <p class="hero__note">Läuft direkt im Browser. Kostenlos, ohne Konto, ohne Installation.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <h2 class="vh">Lizenzen, Quellen, Rechtliches</h2>
+  <div class="foot__grid">
+    <section>
+      <h3>Lizenz</h3>
+      <p>Code und eigene Inhalte des Spiels: MIT-Lizenz, © 2026 Karlsberg Quest contributors.</p>
+      <p>3D-Modelle und Texturen Dritter: CC0 1.0. Jede Datei ist mit Urheber und Quelle in der Datei LICENSES.json des Spiels aufgeführt.</p>
+    </section>
+    <section>
+      <h3>Bildnachweis und Daten</h3>
+      <p>Alle Bilder und Videos dieser Seite sind Aufnahmen aus dem Spiel.</p>
+      <p>Gelände und historische Karten: © GeoBasis-DE/LVGL-SL (2026), Datenlizenz Deutschland – Namensnennung – Version 2.0; Daten verändert.</p>
+      <p>Wege, Gewässer und Orte: © OpenStreetMap-Mitwirkende, ODbL 1.0.</p>
+      <p>Schloss-Rekonstruktion 1789: eine Hypothese. Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de, CC BY-SA 2.0 DE.</p>
+    </section>
+    <section>
+      <h3>Schriften</h3>
+      <p>IM Fell English von Igino Marini und Barlow von The Barlow Project Authors, beide unter der SIL Open Font License 1.1 und von dieser Seite selbst ausgeliefert.</p>
+      <p>Lizenztexte: <a href="assets/fonts/OFL-IMFell.txt">IM Fell English</a>, <a href="assets/fonts/OFL-Barlow.txt">Barlow</a></p>
+    </section>
+    <nav aria-label="Mehr">
+      <h3>Mehr</h3>
+      <ul>
+        <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/">Spiel starten</a></li>
+        <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest">Quellcode</a></li>
+        <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/public/assets/LICENSES.json">Lizenzen des Spiels (LICENSES.json)</a></li>
+        <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/neu.html">Neuigkeiten</a></li>
+        <li><a href="impressum/">Impressum</a></li>
+        <li><a href="datenschutz/">Datenschutz</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot__base">
+    <p>Stand dieser Seite: Spielversion 0.15.2 vom 9. Dezember 2026. Diese Seite setzt keine Cookies, zählt keine Besuche und lädt nichts von Dritten.</p>
+    <p>Marken gehören ihren Inhabern. Karlsberg Quest ist ein unabhängiges Fanprojekt und steht in keiner Verbindung zur Stadt Homburg, zum WaldPark Schloss Karlsberg oder zu einer Brauerei.</p>
+  </div>
+</footer>
+</body>
+</html>
