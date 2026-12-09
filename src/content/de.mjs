@@ -39,9 +39,8 @@ export default {
   hero: {
     title: 'Karlsberg Quest',
     lead: 'Am 28. Juli 1793 brannte das Schloss auf dem Karlsberg. Heute steht dort Wald, und der erinnert sich.',
-    kind: 'Ein Action-Rollenspiel in 3D, auf dem echten Gelände bei Homburg im Saarland.',
     play: 'Jetzt spielen',
-    playNote: 'Läuft direkt im Browser. Kostenlos, ohne Konto, ohne Installation.',
+    playNote: 'Ein Action-Rollenspiel in 3D. Läuft direkt im Browser: kostenlos, ohne Konto, ohne Installation.',
     trailer: 'Trailer ansehen',
     pause: 'Hintergrundvideo anhalten',
     resume: 'Hintergrundvideo abspielen',
@@ -97,7 +96,7 @@ export default {
           'Du besorgst dir einen Rock, um nicht aufzufallen. Du hörst Hanne zu, der Witwe eines Steinhauers, die auf den Lohn ihres Mannes wartet. In der Dämmerung gehst du in die Karlslust, wo die Menagerie steht, und hörst die Meute zum ersten Mal.',
         ],
         notes: [
-          { label: 'Fakt', text: 'Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Das Herzogtum nahm im Jahr etwa 800 000 ein.' },
+          { label: 'Fakt', text: 'Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Das Herzogtum nahm im Jahr etwa 800 000 ein.' },
           { label: 'Fiktion', text: 'Hanne. Das Schloss im Spiel ist eine Rekonstruktion, also eine Hypothese.' },
         ],
       },
@@ -192,7 +191,7 @@ export default {
   place: {
     heading: 'Den Berg gibt es wirklich',
     paras: [
-      'Am 27. Juli 1777 kaufte Herzog Karl II. August von Pfalz-Zweibrücken den Louisenhof auf dem Buchenberg bei Homburg. In wenigen Jahren wurde daraus Schloss Karlsberg, mit Orangerie, Bildergalerie und Menagerie und mit einem Zwinger, den der Hofmaler und Baudirektor Mannlich „für tausend Hunde“ bauen sollte.',
+      'Am 27. Juli 1777 kaufte Herzog Karl II. August von Pfalz-Zweibrücken den Louisenhof auf dem Buchenberg bei Homburg. In wenigen Jahren wurde daraus Schloss Karlsberg, mit Orangerie, Bildergalerie und Menagerie und mit einem Zwinger, den der Hofmaler und Baudirektor Mannlich „für tausend Hunde“ bauen sollte.',
       'In einer Februarnacht 1793 floh der Herzog vor französischen Truppen; ein Bauer hatte ihn gewarnt. Am 28. Juli 1793 wurde das Schloss geplündert und angezündet. Die Ruine diente danach als Steinbruch, und Anfang des 19. Jahrhunderts war sie bis auf die Fundamente abgetragen.',
       'Heute ist der Karlsberg Wald. Zu sehen sind die Reste der Orangerie, die Lichtung des Ehrenhofs, Weiher und Brunnen. Der Berg ist ein geschütztes Bodendenkmal, und deshalb gilt im Spiel wie draußen: schauen, nicht graben. Das Spiel zeigt keine Fundstellen und gibt keine Grabtipps.',
     ],
@@ -259,9 +258,9 @@ export default {
     browser: {
       heading: 'Was dein Browser braucht',
       items: [
-        'Einen aktuellen Browser mit WebGL 2. Getestet ist Chrome; Edge und Firefox sollten laufen, Safari ist ungetestet.',
+        'Einen aktuellen Browser mit WebGL 2. Getestet ist Chrome; Edge und Firefox sollten laufen, Safari ist ungetestet.',
         'Eine eigene oder eine neuere integrierte Grafikkarte. Auf schwacher Hardware senkt das Spiel die Qualität von selbst.',
-        'Etwa 55 MB für das ganze Spiel. Gelände und Modelle laden je Gebiet und Epoche nach.',
+        'Etwa 55 MB für das ganze Spiel. Gelände und Modelle laden je Gebiet und Epoche nach.',
         'Der Spielstand liegt im lokalen Speicher deines Browsers. Gamepads werden noch nicht unterstützt.',
       ],
     },
@@ -372,10 +371,10 @@ export default {
         'Hier steht noch kein Impressum. Wer diese Seite veröffentlicht, muss die folgenden Angaben selbst eintragen. Die Liste ist eine Gedächtnisstütze und keine Rechtsberatung.',
       todoHeading: 'Vom Betreiber einzutragen',
       todo: [
-        'Name und ladungsfähige Anschrift des Anbieters (§ 5 DDG). Ein Postfach genügt nicht.',
+        'Name und ladungsfähige Anschrift des Anbieters (§ 5 DDG). Ein Postfach genügt nicht.',
         'Kontakt für eine schnelle elektronische Kontaktaufnahme, in der Regel eine E-Mail-Adresse.',
         'Bei einem Verein oder einer Gesellschaft: Rechtsform, Vertretungsberechtigte, Register und Registernummer.',
-        'Falls die Seite journalistisch-redaktionelle Inhalte enthält: die verantwortliche Person nach § 18 Abs. 2 MStV.',
+        'Falls die Seite journalistisch-redaktionelle Inhalte enthält: die verantwortliche Person nach § 18 Abs. 2 MStV.',
         'Prüfen lassen, ob für ein privates, nicht geschäftsmäßiges Projekt überhaupt eine Impressumspflicht besteht.',
       ],
       knownHeading: 'Was über diese Seite schon feststeht',
@@ -392,7 +391,7 @@ export default {
         'Hier steht noch keine Datenschutzerklärung. Wer diese Seite veröffentlicht, muss sie selbst schreiben oder schreiben lassen. Die Liste unten nennt, was hinein gehört und was sich technisch über diese Seite sagen lässt.',
       todoHeading: 'Vom Betreiber einzutragen',
       todo: [
-        'Name und Kontaktdaten des Verantwortlichen (Art. 13 DSGVO).',
+        'Name und Kontaktdaten des Verantwortlichen (Art. 13 DSGVO).',
         'Der Hosting-Anbieter, welche Zugriffsdaten er protokolliert (etwa IP-Adresse, Zeitpunkt, abgerufene Datei), auf welcher Rechtsgrundlage und wie lange.',
         'Ob mit dem Hosting-Anbieter ein Vertrag zur Auftragsverarbeitung besteht und ob Daten in ein Drittland übermittelt werden.',
         'Die Rechte der Betroffenen (Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Beschwerde bei einer Aufsichtsbehörde).',

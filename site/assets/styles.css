@@ -452,16 +452,10 @@ a:hover {
 }
 .hero__lead {
   max-width: 25em;
-  margin: clamp(1rem, 2.5vh, 1.75rem) 0 0.6rem;
+  margin: clamp(1rem, 2.5vh, 1.75rem) 0 0;
   font-family: var(--serif);
   font-size: clamp(1.3125rem, 1rem + 1.35vw, 2.125rem);
   line-height: 1.22;
-}
-.hero__kind {
-  max-width: 34em;
-  margin: 0;
-  color: var(--hell);
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
 }
 .hero__cta {
   display: flex;
@@ -471,9 +465,10 @@ a:hover {
   margin-top: clamp(1.25rem, 3vh, 2rem);
 }
 .hero__note {
-  margin: 0.9rem 0 0;
-  color: var(--gedaempft);
-  font-size: var(--fs-small);
+  max-width: 36em;
+  margin: 1rem 0 0;
+  color: var(--hell);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
 }
 .hero__pause {
   position: absolute;
@@ -1057,9 +1052,19 @@ a:hover {
   background: #000;
   outline: 1px solid rgba(201, 160, 90, 0.45);
 }
+.trailer__poster,
 .trailer__video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+.trailer__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.trailer__video {
   object-fit: contain;
 }
 .trailer__note {
@@ -1514,7 +1519,7 @@ kbd {
   .hero__loop,
   .hero__pause,
   .hero__media::after,
-  .trailer__frame,
+  .trailer__video,
   .shot__tag,
   .closing__lantern,
   .era__date::before {

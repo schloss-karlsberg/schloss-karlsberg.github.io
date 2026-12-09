@@ -809,7 +809,33 @@
       9
     ],
     "variants": {
+      "webp": [
+        {
+          "width": 640,
+          "height": 360,
+          "file": "media/trailerPoster-640.webp",
+          "bytes": 20148
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "file": "media/trailerPoster-960.webp",
+          "bytes": 42454
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/trailerPoster-1280.webp",
+          "bytes": 77744
+        }
+      ],
       "jpg": [
+        {
+          "width": 640,
+          "height": 360,
+          "file": "media/trailerPoster-640.jpg",
+          "bytes": 27783
+        },
         {
           "width": 960,
           "height": 540,

@@ -42,9 +42,8 @@ export default {
   hero: {
     title: 'Karlsberg Quest',
     lead: 'On 28 July 1793 the palace on the Karlsberg burned. A forest stands there now, and it remembers.',
-    kind: 'A 3D action RPG on the real terrain near Homburg in Saarland, Germany.',
     play: 'Play now',
-    playNote: 'Runs in your browser. Free, no account, no install. The game is in German.',
+    playNote: 'A 3D action RPG. Runs in your browser: free, no account, no install. The game is in German.',
     trailer: 'Watch the trailer',
     pause: 'Pause background video',
     resume: 'Play background video',
@@ -102,7 +101,7 @@ export default {
           'You find yourself a coat so as not to stand out. You listen to Hanne, a stonemason’s widow still waiting for her husband’s wages. At dusk you walk into the Karlslust, where the menagerie stands, and hear the pack for the first time.',
         ],
         notes: [
-          { label: 'Fact', text: 'According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The duchy took in about 800,000 a year.' },
+          { label: 'Fact', text: 'According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The duchy took in about 800,000 a year.' },
           { label: 'Fiction', text: 'Hanne. The palace in the game is a reconstruction, which makes it a hypothesis.' },
         ],
       },
@@ -200,7 +199,7 @@ export default {
   place: {
     heading: 'The hill is real',
     paras: [
-      'On 27 July 1777 Karl II. August, Duke of Pfalz-Zweibrücken, bought the Louisenhof farm on the Buchenberg near Homburg. Within a few years it had become Schloss Karlsberg, with an orangery, a picture gallery and a menagerie, and with a kennel that Mannlich, his court painter and director of building, was told to build “for a thousand hounds”.',
+      'On 27 July 1777 Karl II. August, Duke of Pfalz-Zweibrücken, bought the Louisenhof farm on the Buchenberg near Homburg. Within a few years it had become Schloss Karlsberg, with an orangery, a picture gallery and a menagerie, and with a kennel that Mannlich, his court painter and director of building, was told to build “for a thousand hounds”.',
       'On a February night in 1793 the duke fled from French troops; a farmer had warned him. On 28 July 1793 the palace was plundered and set on fire. The ruin then served as a quarry, and by the early 19th century it had been taken down to its foundations.',
       'Today the Karlsberg is forest. You can still see the remains of the orangery, the clearing of the court of honour, ponds and fountains. The hill is a protected archaeological monument, so the rule in the game is the rule outdoors: look, do not dig. The game shows no find spots and gives no digging tips.',
     ],
@@ -267,9 +266,9 @@ export default {
     browser: {
       heading: 'What your browser needs',
       items: [
-        'A current browser with WebGL 2. Tested in Chrome; Edge and Firefox should work, Safari is untested.',
+        'A current browser with WebGL 2. Tested in Chrome; Edge and Firefox should work, Safari is untested.',
         'A dedicated or a recent integrated GPU. On weak hardware the game lowers its quality by itself.',
-        'About 55 MB for the whole game. Terrain and models load per area and era.',
+        'About 55 MB for the whole game. Terrain and models load per area and era.',
         'Your progress is saved in the browser’s local storage. Gamepads are not supported yet.',
       ],
     },

@@ -32,8 +32,8 @@
 <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=b576219a">
-<script src="assets/site.js?v=b576219a" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=62494298">
+<script src="assets/site.js?v=62494298" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -55,10 +55,10 @@
     </ul>
   </nav>
   <div class="bar__end">
-    <p class="lang" aria-label="Sprache">
+    <div class="lang" role="group" aria-label="Sprache">
       <span class="lang__current" aria-current="true" title="Deutsch (aktuelle Sprache)">DE</span>
       <a href="en/" lang="en" hreflang="en" title="Read this page in English">EN<span class="vh"> – English</span></a>
-    </p>
+    </div>
     <a class="btn btn--small" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Jetzt spielen</a>
   </div>
 </header>
@@ -77,12 +77,11 @@
   <div class="hero__text">
     <h1 id="titel">Karlsberg Quest</h1>
     <p class="hero__lead">Am 28. Juli 1793 brannte das Schloss auf dem Karlsberg. Heute steht dort Wald, und der erinnert sich.</p>
-    <p class="hero__kind">Ein Action-Rollenspiel in 3D, auf dem echten Gelände bei Homburg im Saarland.</p>
     <div class="hero__cta">
       <a class="btn" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Jetzt spielen</a>
       <a class="link-quiet" href="#trailer">Trailer ansehen</a>
     </div>
-    <p class="hero__note">Läuft direkt im Browser. Kostenlos, ohne Konto, ohne Installation.</p>
+    <p class="hero__note">Ein Action-Rollenspiel in 3D. Läuft direkt im Browser: kostenlos, ohne Konto, ohne Installation.</p>
   </div>
   <button class="hero__pause" type="button" hidden data-pause="Hintergrundvideo anhalten" data-resume="Hintergrundvideo abspielen" aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">Hintergrundvideo anhalten</span></button>
 </section>
@@ -176,7 +175,7 @@
       <span class="shot__tag">Platzhalter J2b, 4:3</span>
     </figure>
           <dl class="notes">
-            <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Das Herzogtum nahm im Jahr etwa 800 000 ein.</dd></div>
+            <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Das Herzogtum nahm im Jahr etwa 800 000 ein.</dd></div>
             <div><dt><span class="stamp stamp--fiction">Fiktion</span></dt><dd>Hanne. Das Schloss im Spiel ist eine Rekonstruktion, also eine Hypothese.</dd></div>
           </dl>
         </div>
@@ -341,7 +340,11 @@
   <div class="wrap">
     <h2 id="trailer-h">Der Trailer</h2>
     <div class="trailer__frame">
-      <video class="trailer__video" controls playsinline preload="none" width="1280" height="720" poster="media/trailerPoster-1280.jpg" aria-label="Trailer zu Karlsberg Quest">
+      <picture class="trailer__poster">
+        <source type="image/webp" srcset="media/trailerPoster-640.webp 640w, media/trailerPoster-960.webp 960w, media/trailerPoster-1280.webp 1280w" sizes="(min-width: 80rem) 76rem, 100vw">
+        <img src="media/trailerPoster-960.jpg" srcset="media/trailerPoster-640.jpg 640w, media/trailerPoster-960.jpg 960w, media/trailerPoster-1280.jpg 1280w" sizes="(min-width: 80rem) 76rem, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+      </picture>
+      <video class="trailer__video" controls playsinline preload="none" width="1280" height="720" aria-label="Trailer zu Karlsberg Quest">
         <source src="media/trailer-de.mp4" type="video/mp4">
         <track kind="captions" src="media/trailer-de.vtt" srclang="de" label="Deutsch" default>
         <p>Dein Browser spielt das Video nicht ab. <a href="media/trailer-de.mp4">Trailer herunterladen (MP4)</a></p>
@@ -356,7 +359,7 @@
     <div class="sheet__cols">
       <div class="sheet__prose">
         <h2 id="place-h">Den Berg gibt es wirklich</h2>
-        <p>Am 27. Juli 1777 kaufte Herzog Karl II. August von Pfalz-Zweibrücken den Louisenhof auf dem Buchenberg bei Homburg. In wenigen Jahren wurde daraus Schloss Karlsberg, mit Orangerie, Bildergalerie und Menagerie und mit einem Zwinger, den der Hofmaler und Baudirektor Mannlich „für tausend Hunde“ bauen sollte.</p>
+        <p>Am 27. Juli 1777 kaufte Herzog Karl II. August von Pfalz-Zweibrücken den Louisenhof auf dem Buchenberg bei Homburg. In wenigen Jahren wurde daraus Schloss Karlsberg, mit Orangerie, Bildergalerie und Menagerie und mit einem Zwinger, den der Hofmaler und Baudirektor Mannlich „für tausend Hunde“ bauen sollte.</p>
         <p>In einer Februarnacht 1793 floh der Herzog vor französischen Truppen; ein Bauer hatte ihn gewarnt. Am 28. Juli 1793 wurde das Schloss geplündert und angezündet. Die Ruine diente danach als Steinbruch, und Anfang des 19. Jahrhunderts war sie bis auf die Fundamente abgetragen.</p>
         <p>Heute ist der Karlsberg Wald. Zu sehen sind die Reste der Orangerie, die Lichtung des Ehrenhofs, Weiher und Brunnen. Der Berg ist ein geschütztes Bodendenkmal, und deshalb gilt im Spiel wie draußen: schauen, nicht graben. Das Spiel zeigt keine Fundstellen und gibt keine Grabtipps.</p>
       </div>
@@ -430,9 +433,9 @@
         <p>Auf Handy und Tablet spielst du im Querformat: ein Stick zum Gehen, wischen zum Umsehen, antippen zum Sprechen. Haltung, Handy, Epochenwechsel und Pause haben eigene Tasten, die Vermessungswerkzeuge liegen unter „Erkunden“.</p>
         <h3>Was dein Browser braucht</h3>
         <ul>
-          <li>Einen aktuellen Browser mit WebGL 2. Getestet ist Chrome; Edge und Firefox sollten laufen, Safari ist ungetestet.</li>
+          <li>Einen aktuellen Browser mit WebGL 2. Getestet ist Chrome; Edge und Firefox sollten laufen, Safari ist ungetestet.</li>
           <li>Eine eigene oder eine neuere integrierte Grafikkarte. Auf schwacher Hardware senkt das Spiel die Qualität von selbst.</li>
-          <li>Etwa 55 MB für das ganze Spiel. Gelände und Modelle laden je Gebiet und Epoche nach.</li>
+          <li>Etwa 55 MB für das ganze Spiel. Gelände und Modelle laden je Gebiet und Epoche nach.</li>
           <li>Der Spielstand liegt im lokalen Speicher deines Browsers. Gamepads werden noch nicht unterstützt.</li>
         </ul>
       </div>

@@ -130,10 +130,10 @@ function bar(ctx, { homeHref, otherHref, sections = true }) {
       : ''
   }
   <div class="bar__end">
-    <p class="lang" aria-label="${esc(c.nav.langLabel)}">
+    <div class="lang" role="group" aria-label="${esc(c.nav.langLabel)}">
       <span class="lang__current" aria-current="true" title="${esc(c.self.aria)}">${c.self.short}</span>
       <a href="${otherHref}" lang="${c.other.lang}" hreflang="${c.other.lang}" title="${esc(c.other.aria)}">${c.other.short}<span class="vh"> – ${esc(c.other.label)}</span></a>
-    </p>
+    </div>
     <a class="btn btn--small" href="${cfg.gameUrl}">${esc(c.nav.play)}</a>
   </div>
 </header>`;
@@ -214,7 +214,6 @@ export function homePage(ctx) {
   <div class="hero__text">
     <h1 id="titel">${esc(c.hero.title)}</h1>
     <p class="hero__lead">${esc(c.hero.lead)}</p>
-    <p class="hero__kind">${esc(c.hero.kind)}</p>
     <div class="hero__cta">
       <a class="btn" href="${cfg.gameUrl}">${esc(c.hero.play)}</a>
       <a class="link-quiet" href="#${c.ids.trailer}">${esc(c.hero.trailer)}</a>
@@ -307,20 +306,23 @@ export function homePage(ctx) {
 
   // --- trailer ---------------------------------------------------------------------------------
   const t = video.trailer[c.lang];
-  const poster = media.trailerPoster?.variants.jpg.at(-1);
+  // The poster is a lazy picture under the video, not the `poster` attribute: browsers fetch
+  // that attribute's file at once, however far down the page the video is.
+  const posterPicture = media.trailerPoster
+    ? `<picture class="trailer__poster">
+        ${h.img('trailerPoster', { sizes: '(min-width: 80rem) 76rem, 100vw', alt: '' })}
+      </picture>`
+    : '';
   const trailerBody = t.sources.length
-    ? `<video class="trailer__video" controls playsinline preload="none" width="${video.trailer.width}" height="${video.trailer.height}"${
-        poster ? ` poster="${h.url(poster.file)}"` : ''
-      } aria-label="${esc(c.trailer.label)}">
+    ? `${posterPicture}
+      <video class="trailer__video" controls playsinline preload="none" width="${video.trailer.width}" height="${video.trailer.height}" aria-label="${esc(c.trailer.label)}">
         ${t.sources.map((s) => `<source src="${h.url(s.src)}" type="${s.type}">`).join('\n        ')}
         ${t.captions
           .map((k) => `<track kind="captions" src="${h.url(k.src)}" srclang="${k.srclang}" label="${esc(k.label)}"${k.default ? ' default' : ''}>`)
           .join('\n        ')}
         <p>${esc(c.trailer.fallback)} <a href="${h.url(t.sources.at(-1).src)}">${esc(c.trailer.download)}</a></p>
       </video>`
-    : poster
-      ? `<img class="trailer__video" src="${h.url(poster.file)}" width="${poster.width}" height="${poster.height}" alt="" loading="lazy" decoding="async">`
-      : '';
+    : posterPicture;
   const trailer = `<section class="trailer" id="${c.ids.trailer}" aria-labelledby="trailer-h">
   <div class="wrap">
     <h2 id="trailer-h">${esc(c.trailer.heading)}</h2>

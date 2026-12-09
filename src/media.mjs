@@ -212,8 +212,7 @@ export const slots = {
   trailerPoster: {
     label: 'T1',
     aspect: [16, 9],
-    widths: [960, 1280, 1920],
-    formats: ['jpg'], // the poster attribute takes one file
+    widths: [640, 960, 1280, 1920],
     src: `${P}/k3-nachmittag.jpg`,
     placeholder: true,
     alt: { de: '', en: '' },
