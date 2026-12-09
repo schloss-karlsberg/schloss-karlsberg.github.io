@@ -135,7 +135,7 @@ export default {
           'Am Ende läufst du nicht mehr weg. Du stellst dich der Meute und entscheidest, was aus der Chronik wird: ins Museum, ins Feuer, oder du behältst sie. Danach wartet die Führung auf dem Plateau, mit Kuchen, Glühwein und Lichterkette.',
         ],
         notes: [
-          { label: 'Fakt', text: 'Anfang des 19. Jahrhunderts war das Schloss bis auf die Fundamente abgetragen. Für seinen Bau hatte man Steine aus den Trümmern der Hohenburg geholt.' },
+          { label: 'Fakt', text: '1796 pachteten Homburger Bürger das Recht, Holz und Steine der Ruine zu verkaufen. Anfang des 19. Jahrhunderts war das Schloss bis auf die Fundamente abgetragen. Für seinen Bau hatte man Steine aus den Trümmern der Hohenburg geholt.' },
           { label: 'Fiktion', text: 'Die Chronik, der Steinfraß und die Meute als Spuk.' },
         ],
       },
@@ -184,7 +184,7 @@ export default {
     note: (duration, big, small) =>
       `${duration} Minuten, mit Ton. Untertitel lassen sich im Player einschalten. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest: ${small} MB, auf großen Bildschirmen ${big} MB.`,
     describe: 'Was der Trailer zeigt',
-    description: 'Ein ruhiger Anfang im Heute: ein Flug über den Herbstwald, Wanderer von hinten, die Quelle. Dann der Zeitsprung in den Sommer 1789. Drei Tafeln gliedern den Film. Auf „Ein Schloss.“ folgt das Duell mit dem Schuldbuch, auf „Eine Nacht.“ der Februar 1793 mit Laterne, Hunden und der Jagd des Pikeurs, auf „Ein Feuer.“ die Brandnacht und danach 1796 mit den Wesen aus Stein. Dann ein Moment fast ohne Ton, eine schnelle Schlussmontage, der Titel mit der Frage „Was hat das Feuer nicht gefressen?“ und zuletzt die Meute, die auf die Kamera zuläuft. Auf der Schlusstafel des Films stehen „Winter 2027“ und „Vorabversion jetzt kostenlos im Browser spielen“.',
+    description: 'Erst ein ruhiger Flug über den Wald bei Homburg. Tafeln erzählen von dem Schloss, das hier stand und 1793 brannte, und es wächst über den Bäumen auf und verbrennt. An der Quelle spricht Quirin Laub, die Stimme in der Bussole, dann folgt der Zeitsprung in den Sommer 1789. Vier Tafeln gliedern den Film: Auf „Ein Schloss. Fast 14 Millionen Gulden“ folgen der Hof, Jost, Hanne und das Schuldbuch, auf „Eine Nacht. Februar 1793: Der Herzog flieht“ die Jagd des Pikeurs, auf „Ein Feuer. 28. Juli 1793“ der Brand, Hanne im Festsaal und Laubs „Eins. Nur eins.“, auf „Ein Steinbruch. 1796: Stein für Stein verkauft“ die Wesen aus Stein. Dann sinkt die Ruine in den heutigen Wald zurück, und die Frage „Was hat das Feuer nicht gefressen?“ erscheint. Nach Montage und Titel läuft die Meute auf die Kamera zu. Auf der Schlusstafel stehen „Winter 2027“ und „Vorabversion jetzt kostenlos im Browser spielen“.',
     music: 'Musik: „The Leviathan“ von Eldritch Grim und „Determined Pursuit“ von Emma_MA, beide CC0.',
     allCredits: 'Alle Nachweise',
     fallback: 'Dein Browser spielt das Video nicht ab.',

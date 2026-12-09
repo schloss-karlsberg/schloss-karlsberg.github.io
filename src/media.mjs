@@ -233,7 +233,7 @@ export const slots = {
     },
   },
 
-  // --- Trailer poster: a full 16:9 picture from the film (the second cut's has no bars) ----------
+  // --- Trailer poster: a full 16:9 picture from the film (the second and third cut share it; it has no bars) ----------
   trailerPoster: {
     label: 'T1',
     aspect: [16, 9],
@@ -329,7 +329,7 @@ export const clips = {
 };
 
 /**
- * The trailer (second cut, 73 s), one file per language. `small` is the 720p rendition (the
+ * The trailer (third cut, 93.5 s), one file per language. `small` is the 720p rendition (the
  * default without JavaScript and on small screens), `src` the 1080p one. A new cut is a matter of
  * `node scripts/video.mjs trailer-de.mp4 trailer-de-720.mp4 trailer-de.vtt ...`, the duration
  * below, and a build.
@@ -337,7 +337,7 @@ export const clips = {
 export const trailer = {
   width: 1920,
   height: 1080,
-  duration: '1:13',
+  duration: '1:33',
   de: {
     src: stored('trailer-de.mp4'),
     small: stored('trailer-de-720.mp4'),

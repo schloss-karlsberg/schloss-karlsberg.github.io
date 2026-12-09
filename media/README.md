@@ -23,7 +23,7 @@ node scripts/video.mjs --list
 ```
 
 Replacing a file removes the old copy; `scripts/check.mjs` fails if a name and its content
-disagree or if `site/media/` holds a video the manifest does not know. The trailer is the second cut (73 s);
+disagree or if `site/media/` holds a video the manifest does not know. The trailer is the third cut (93.5 s);
 its 1080p and 720p files and both caption files are used as delivered.
 
 ## What fills each slot
@@ -42,7 +42,7 @@ its 1080p and 720p files and both caption files are used as delivered.
 | U3 | What you do: sneak | `uc-schleichen-*`, `usecases/uc-schleichen.jpg` | Crouched in the snow while a hound of smoke trots past |
 | U4 | What you do: fight (shown enlarged 1.25× around its focus) | `uc-kaempfen-*`, `usecases/uc-kaempfen.jpg` | The Schuldbuch's red ring, the roll out of it, the Bannlicht |
 | U5 | What you do: choose | `uc-waehlen-*`, `usecases/uc-waehlen.jpg` | Hanne in the burning ballroom, three things marked on the floor |
-| T1 | Trailer, before playback | `trailer/trailer-poster.jpg` | The Pikeur and the pack coming through the snow (second cut; a full 16:9 picture, no bars) |
+| T1 | Trailer, before playback | `trailer/trailer-poster.jpg` | The Pikeur and the pack coming through the snow (unchanged since the second cut; a full 16:9 picture, no bars) |
 | O1 / O2 | The real place (3:2) | `o1-quelle-heute.jpg`, `o2-quelle-1789.jpg` | The same camera at the spring, today and in 1789 |
 
 Not used: `h1-hero-1440` (the hero uses the loop's own first frame, so the swap to video cannot be

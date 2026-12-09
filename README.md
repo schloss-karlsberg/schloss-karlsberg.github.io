@@ -191,8 +191,8 @@ come to about 5.5 MB there instead of 3.8 MB.
 
 The German and the English page weigh the same within a few KiB. The hero picture is 96 KiB
 (AVIF, 1920 px) on both. No clip's video loads before it nears the screen, and none at all under reduced
-motion or data saving. The trailers (second cut) each run 1:13: the 720p files are about 9 MB,
-the 1080p files 25 MB, and nothing of them loads before play.
+motion or data saving. The trailers (third cut) each run 1:33 (93.5 s): the 720p files are about 11 MB,
+the 1080p files 28 MB, and nothing of them loads before play.
 
 Video and caption file names carry a content hash, so a host may cache them for good. The build
 reuses the tracked media, social cards and icons: a clean checkout rebuilds without the optional

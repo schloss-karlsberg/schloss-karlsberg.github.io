@@ -1,7 +1,8 @@
 // Music and sounds of the trailer, from the export's CREDITS.md (kept as media/CREDITS-export.md).
 // All CC0 1.0. `use` says where in the trailer each one is heard.
 
-// The second cut opens and closes on "The Leviathan" and runs on "Determined Pursuit" in between.
+// The third cut, like the second, opens and closes on "The Leviathan" and runs on "Determined
+// Pursuit" in between; it uses the same sounds.
 export const music = [
   { title: 'The Leviathan', author: 'Eldritch Grim', licence: 'CC0 1.0', url: 'https://opengameart.org/content/the-leviathan' },
   { title: 'Determined Pursuit (epic orchestra loop)', author: 'Emma_MA', licence: 'CC0 1.0', url: 'https://opengameart.org/content/determined-pursuit-epic-orchestra-loop' },
