@@ -95,6 +95,7 @@ of 28 July 1793. Change it, then `node src/build.mjs` and, for the social cards,
 | `scripts/media.mjs` | Cuts the responsive pictures (needs `ffmpeg`, `ffprobe`, `cwebp`) |
 | `scripts/check.mjs` | Checks the built pages: no foreign hosts, no broken links, alt texts, headings |
 | `scripts/serve.mjs` | Local preview server |
+| `scripts/verify-live.sh` | After a deploy: fails unless the live site serves `site/` byte for byte (`bash scripts/verify-live.sh https://schloss-karlsberg.github.io/ 0` checks once) |
 | `scripts/shots.mjs`, `scripts/cards.mjs` | Screenshots for review; social cards and PNG icons (need a Playwright install, see the files) |
 | `media/` | Sources of the pictures and what fills which slot ([`media/README.md`](media/README.md)) |
 | `site.config.json` | Site address, game address, repository, game version, hero loop |
