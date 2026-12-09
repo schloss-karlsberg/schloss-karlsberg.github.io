@@ -6,10 +6,14 @@
 //
 // Needs `ffmpeg` and `ffprobe` (JPEG and AVIF) and `cwebp` (WebP) on the PATH. No npm packages.
 // Output: `site/media/<slot>-<width>.{avif,webp,jpg}` and `src/media.generated.json`.
+//
+// A slot's source is the committed file named in `src/media.mjs`. If `media/masters/` holds a
+// lossless PNG with the same base name, that is encoded instead (better AVIF and WebP from a
+// clean source); the masters are large and not in git.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slots } from '../src/media.mjs';
 
@@ -48,7 +52,7 @@ function cropFor(source, [aw, ah], [fx, fy] = [0.5, 0.5]) {
 const QUALITY = {
   // Placeholders are temporary: smaller files, no AVIF.
   placeholder: { formats: ['webp', 'jpg'], jpg: 5, webp: 72, avif: 36 },
-  final: { formats: ['avif', 'webp', 'jpg'], jpg: 3, webp: 80, avif: 30 },
+  final: { formats: ['avif', 'webp', 'jpg'], jpg: 4, webp: 78, avif: 23 },
 };
 
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
@@ -57,7 +61,8 @@ let total = 0;
 
 for (const [name, slot] of Object.entries(slots)) {
   if (only.length && !only.includes(name)) continue;
-  const srcPath = join(root, slot.src);
+  const master = join(root, 'media/masters', `${basename(slot.src, extname(slot.src))}.png`);
+  const srcPath = existsSync(master) ? master : join(root, slot.src);
   if (!existsSync(srcPath)) {
     console.warn(`! ${name}: source missing (${slot.src}); slot skipped`);
     delete manifest[name];
@@ -71,6 +76,10 @@ for (const [name, slot] of Object.entries(slots)) {
   const cap = Math.min(Math.max(...slot.widths), cw);
   const widths = [...new Set(slot.widths.filter((w) => w <= cap * 0.9).concat(cap))].sort((a, b) => a - b);
   const entry = { aspect: slot.aspect, variants: {} };
+  // drop this slot's old files, so a changed list of widths leaves nothing behind
+  for (const old of readdirSync(outDir)) {
+    if (new RegExp(`^${name}-\\d+\\.(avif|webp|jpg)$`).test(old)) rmSync(join(outDir, old));
+  }
 
   for (const width of widths) {
     const height = Math.round((width * slot.aspect[1]) / slot.aspect[0]);
@@ -102,5 +111,13 @@ for (const [name, slot] of Object.entries(slots)) {
   console.log(`${name.padEnd(18)} ${largest.width}x${largest.height}  ${formats.join(' ')}  widths ${widths.join(', ')}`);
 }
 
+// forget slots that no longer exist, and their files
+for (const name of Object.keys(manifest)) {
+  if (slots[name]) continue;
+  delete manifest[name];
+  for (const old of readdirSync(outDir)) {
+    if (new RegExp(`^${name}-\\d+\\.(avif|webp|jpg)$`).test(old)) rmSync(join(outDir, old));
+  }
+}
 writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`\n${(total / 1024).toFixed(0)} KiB written to site/media/`);

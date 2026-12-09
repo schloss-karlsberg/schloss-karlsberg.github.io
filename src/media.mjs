@@ -1,270 +1,293 @@
 // The media slots of the page: one entry per picture or video the layout shows.
 //
 // `src` is the source file (relative to the project root). `scripts/media.mjs` crops it to the
-// slot's aspect ratio, writes the responsive sizes to `site/media/` and records what it wrote in
-// `src/media.generated.json`; the build reads that file and emits the <picture> markup.
+// slot's aspect ratio around `focus`, writes the responsive sizes to `site/media/` and records
+// what it wrote in `src/media.generated.json`; the build reads that file and emits the <picture>
+// markup. If a lossless master with the same name lies in `media/masters/` (git-ignored), the
+// script encodes from it instead of the JPEG.
 //
-// PHASE 1: every `src` points at a placeholder (a storyboard still from the game repository,
-// 1280 x 720). `placeholder: true` draws a visible tag on the picture. Phase 2 swaps the sources
-// for the exported stills, sets `placeholder: false` and writes the final alt texts.
+// `focus: [x, y]` (0 to 1) is used twice: for the crop to the slot's aspect ratio, and as the
+// CSS `object-position` where the layout cuts the picture further (the era stills on wide
+// screens, the hero everywhere).
+//
+// All pictures are stills captured in the game; what each one shows is in `media/README.md`.
+// `palace: true` marks a picture that shows the palace reconstruction: it needs the attribution
+// line (see `attribution` below), which the page prints in the footer and on the credits page.
 
-const P = 'media/placeholder';
+const S = 'media/stills';
 
-/** Widths are capped at the source width by the media script. */
 const WIDE = [640, 960, 1280, 1920, 2560];
-const MID = [480, 800, 1200, 1600];
-const SMALL = [400, 640, 960];
+const TILE = [480, 800, 1200, 1600];
+const SMALL = [400, 640, 960, 1280];
 
 export const slots = {
-  // --- Hero -------------------------------------------------------------------------------
+  // --- Hero: the first frame of each hero loop, pixel for pixel --------------------------------
   hero: {
     label: 'H1',
     aspect: [16, 9],
     widths: [640, 960, 1280, 1920],
-    src: `${P}/k2-schloss.jpg`,
-    placeholder: true,
+    src: 'media/hero/hero-poster-1080.png',
+    focus: [0.6, 0.42],
+    palace: true,
     alt: {
-      de: 'Platzhalter: Das Schloss in einer Winternacht, alle Fenster erleuchtet; davor eine Gestalt in roter Jacke im Schnee.',
-      en: 'Placeholder: the palace on a winter night, every window lit; a figure in a red jacket stands in the snow before it.',
+      de: 'Schneenacht im Februar 1793: Zwischen den Torhäusern leuchten alle Fenster des Schlosses. Davor steht eine kleine Gestalt in roter Jacke im Schnee.',
+      en: 'A snowy night in February 1793: between the gate houses every window of the palace is lit. A small figure in a red jacket stands in the snow before it.',
     },
   },
-  heroPortrait: {
-    label: 'H2',
-    aspect: [4, 5],
-    widths: [480, 800, 1080],
-    src: `${P}/k2-schloss.jpg`,
-    focus: [0.5, 0.5],
-    placeholder: true,
-    alt: { de: '', en: '' }, // same subject as H1; H1 carries the alt text
+  heroFire: {
+    label: 'H1 (fire)',
+    aspect: [16, 9],
+    widths: [640, 960, 1280, 1920],
+    src: 'media/hero/hero-fire-poster-1080.png',
+    focus: [0.78, 0.42],
+    palace: true,
+    alt: {
+      de: 'Die Brandnacht im Juli 1793: Hinter den Torhäusern steht das Schloss in Flammen, Rauch füllt den Himmel. Davor eine kleine Gestalt in roter Jacke.',
+      en: 'The night of the fire in July 1793: behind the gate houses the palace stands in flames, smoke fills the sky. A small figure in a red jacket stands before it.',
+    },
   },
 
-  // --- The journey: one wide still and one detail per era -----------------------------------
+  // --- The journey: one wide still and one detail per era ---------------------------------------
   eraHeute: {
     label: 'J1',
     aspect: [16, 9],
     widths: WIDE,
-    src: `${P}/t9-quelle-gruppe.jpg`,
-    placeholder: true,
+    src: `${S}/j1-heute-wide.jpg`,
+    focus: [0.5, 0.55],
     alt: {
-      de: 'Platzhalter: Herbstwald im Gegenlicht, die Gruppe der Führung auf dem Weg zur Karlsbergquelle.',
-      en: 'Placeholder: autumn forest against the light, the tour group on the path to the Karlsbergquelle.',
+      de: 'Eine Wandergruppe geht im goldenen Novemberlicht einen Waldweg zwischen Buchen hinauf, von hinten gesehen.',
+      en: 'A group of walkers follows a forest path uphill between beech trees in golden November light, seen from behind.',
     },
   },
   eraHeuteDetail: {
     label: 'J1b',
     aspect: [4, 3],
     widths: SMALL,
-    src: `${P}/t10-bussole.jpg`,
-    placeholder: true,
+    src: `${S}/j1b-heute-trog.jpg`,
+    focus: [0.5, 0.5],
     alt: {
-      de: 'Platzhalter: Der steinerne Trog der Karlsbergquelle mit dem Schild „Karlsbergquelle“.',
-      en: 'Placeholder: the stone trough of the Karlsbergquelle with its name plate.',
+      de: 'Ein steinerner Brunnentrog im Wald mit dem Schild „Karlsbergquelle“. Im Wasser glänzt etwas aus Messing.',
+      en: 'A stone trough in the woods with the sign “Karlsbergquelle”. Something brass glints in the water.',
     },
   },
   era1789: {
     label: 'J2',
     aspect: [16, 9],
     widths: WIDE,
-    src: `${P}/k1-ankunft.jpg`,
-    placeholder: true,
+    src: `${S}/j2-1789-wide.jpg`,
+    focus: [0.5, 0.4],
+    palace: true,
     alt: {
-      de: 'Platzhalter: Das Schlosstor im Sommer 1789, Fahnen an den Pfeilern, dahinter die hellen Flügel des Schlosses.',
-      en: 'Placeholder: the palace gate in the summer of 1789, flags on the pillars, the pale wings of the palace behind.',
+      de: 'Der Ehrenhof von Schloss Karlsberg im Sommer 1789, die helle Front im Abendlicht. Rechts geht eine Gestalt in roter Jacke mit einem Messstab.',
+      en: 'The court of honour of Schloss Karlsberg in the summer of 1789, the pale front in evening light. On the right a figure in a red jacket walks with a surveyor’s staff.',
     },
   },
   era1789Detail: {
     label: 'J2b',
     aspect: [4, 3],
     widths: SMALL,
-    src: `${P}/k1-registratur.jpg`,
-    placeholder: true,
+    src: `${S}/j2b-1789-hanne.jpg`,
+    focus: [0.55, 0.5],
     alt: {
-      de: 'Platzhalter: Die Registratur, Regale voller Akten, am Fenster eine blasse Gestalt.',
-      en: 'Placeholder: the registry, shelves full of files, a pale figure by the window.',
+      de: 'Hanne, die Witwe eines Steinhauers, steht mit einem Korb an einem Baugerüst.',
+      en: 'Hanne, a stonemason’s widow, stands with a basket beside scaffolding.',
     },
   },
   era179302: {
     label: 'J3',
     aspect: [16, 9],
     widths: WIDE,
-    src: `${P}/k2-abfahrt.jpg`,
-    placeholder: true,
+    src: `${S}/j3-1793-02-wide.jpg`,
+    focus: [0.58, 0.42],
+    palace: true,
     alt: {
-      de: 'Platzhalter: Februarnacht 1793, das Schloss über dem verschneiten Hang, alle Fenster erleuchtet.',
-      en: 'Placeholder: a February night in 1793, the palace above the snowy slope, every window lit.',
+      de: 'Das Schloss in einer Schneenacht unter Sternen. In der Mitte leuchten die Fenster des Hauptbaus, davor steht eine kleine Gestalt im Schnee.',
+      en: 'The palace on a snowy night under the stars. In the middle the windows of the main building are lit; a small figure stands in the snow before it.',
     },
   },
   era179302Detail: {
     label: 'J3b',
     aspect: [4, 3],
     widths: SMALL,
-    src: `${P}/c-meute.jpg`,
-    placeholder: true,
+    src: `${S}/j3b-1793-02-meute.jpg`,
+    focus: [0.45, 0.5],
     alt: {
-      de: 'Platzhalter: Die Meute im Schnee, dunkle Hunde zwischen Schlossmauer und Laternenlicht.',
-      en: 'Placeholder: the pack in the snow, dark hounds between the palace wall and the lantern light.',
+      de: 'Hunde aus Rauch mit glühenden Augen stehen dicht im Frostnebel.',
+      en: 'Hounds made of smoke with glowing eyes stand close together in the frost fog.',
     },
   },
   era179307: {
     label: 'J4',
     aspect: [16, 9],
     widths: WIDE,
-    src: `${P}/pl-quelle-1793-07.jpg`,
-    placeholder: true,
+    src: `${S}/j4-1793-07-wide.jpg`,
+    focus: [0.6, 0.42],
+    palace: true,
     alt: {
-      de: 'Platzhalter: Die Quelle in der Nacht des 28. Juli 1793, über dem Hang brennt das Schloss.',
-      en: 'Placeholder: the spring on the night of 28 July 1793; the palace burns above the slope.',
+      de: 'Das Schloss brennt unter schwarzem Himmel. Flammen schlagen aus den Fenstern, Rauchsäulen und Funken steigen auf.',
+      en: 'The palace burns under a black sky. Flames come out of the windows; columns of smoke and sparks rise.',
     },
   },
   era179307Detail: {
     label: 'J4b',
     aspect: [4, 3],
     widths: SMALL,
-    src: `${P}/k3-festsaal.jpg`,
-    placeholder: true,
+    src: `${S}/j4b-1793-07-festsaal.jpg`,
+    focus: [0.5, 0.5],
+    palace: true,
     alt: {
-      de: 'Platzhalter: Der Festsaal im Rauch, ein Kronleuchter, an den Wänden helle Stellen.',
-      en: 'Placeholder: the ballroom in smoke, a chandelier, pale patches on the walls.',
+      de: 'Im Festsaal brennt es vor den hohen Fenstern. An der Decke hängt ein Kronleuchter, am Boden liegt ein zerbrochener.',
+      en: 'Fire burns in front of the tall windows of the ballroom. One chandelier hangs from the ceiling; another lies broken on the floor.',
     },
   },
   era1796: {
     label: 'J5',
     aspect: [16, 9],
     widths: WIDE,
-    src: `${P}/k4-steinbrecher.jpg`,
-    placeholder: true,
+    src: `${S}/j5-1796-wide.jpg`,
+    focus: [0.3, 0.45],
+    palace: true,
     alt: {
-      de: 'Platzhalter: Der Ehrenhof 1796 als Steinplatz, am Rand ein Riese aus Mauerblöcken.',
-      en: 'Placeholder: the court of honour in 1796 as a stone yard, a giant of wall blocks at its edge.',
+      de: 'Der Schlosshof 1796: kahler Boden und Mauerstümpfe im fahlen Licht, links eine kleine Gestalt in roter Jacke.',
+      en: 'The palace court in 1796: bare ground and stumps of walls in pale light, a small figure in a red jacket on the left.',
     },
   },
   era1796Detail: {
     label: 'J5b',
     aspect: [4, 3],
     widths: SMALL,
-    src: `${P}/pl-quelle-1796.jpg`,
-    placeholder: true,
+    src: `${S}/j5b-1796-steinfresser.jpg`,
+    focus: [0.42, 0.55],
     alt: {
-      de: 'Platzhalter: Die Quelle 1796, die Brunnenstube halb abgetragen, Rauch über dem Hang.',
-      en: 'Placeholder: the spring in 1796, the well house half dismantled, smoke over the slope.',
+      de: 'Zwei Wesen aus Steinquadern mit glühenden Fugen stehen in einem roten Ring im Gras.',
+      en: 'Two creatures made of stone blocks with glowing seams stand in a red ring in the grass.',
     },
   },
 
-  // --- What you do ---------------------------------------------------------------------------
+  // --- What you do -------------------------------------------------------------------------------
   doWalk: {
     label: 'D1',
-    aspect: [16, 9],
-    widths: MID,
-    src: `${P}/t7-weiher.jpg`,
-    placeholder: true,
+    aspect: [21, 9],
+    widths: WIDE,
+    src: `${S}/d1-heute-weg.jpg`,
+    focus: [0.5, 0.62],
     alt: {
-      de: 'Platzhalter: Blick durch Kiefern und Farn auf den Karlsbergweiher im Herbst.',
-      en: 'Placeholder: view through pines and ferns to the Karlsbergweiher in autumn.',
-    },
-  },
-  doPhoto: {
-    label: 'D2',
-    aspect: [4, 3],
-    widths: MID,
-    src: `${P}/t6-reh-foto.jpg`,
-    placeholder: true,
-    alt: {
-      de: 'Platzhalter: Ricke und Kitz im Sucher der Handykamera.',
-      en: 'Placeholder: the roe doe and her fawn in the phone camera’s viewfinder.',
+      de: 'Ein Weg führt am Karlsbergweiher entlang durch den Herbstwald. Darauf geht, ganz klein, eine Gestalt in roter Jacke.',
+      en: 'A path runs along the Karlsbergweiher pond through the autumn wood. On it, very small, walks a figure in a red jacket.',
     },
   },
   doSneak: {
     label: 'D3',
     aspect: [4, 3],
-    widths: MID,
-    src: `${P}/k2-pikeur.jpg`,
-    placeholder: true,
+    widths: TILE,
+    src: `${S}/d3-1793-02-schleichen.jpg`,
+    focus: [0.4, 0.5],
     alt: {
-      de: 'Platzhalter: Winternacht, die Laterne in der Hand, am Hang der Pikeur zu Pferd.',
-      en: 'Placeholder: winter night, lantern in hand, the huntsman on horseback on the slope.',
+      de: 'Geduckt im Schnee, den Messstab auf dem Rücken. Wenige Schritte voraus steht ein Hund aus Rauch mit glühenden Augen.',
+      en: 'Crouched in the snow, the surveyor’s staff on the back. A few steps ahead stands a hound of smoke with glowing eyes.',
     },
   },
   doFight: {
     label: 'D4',
     aspect: [16, 9],
-    widths: MID,
-    src: `${P}/c-mahnbriefe.jpg`,
-    placeholder: true,
+    widths: TILE,
+    src: `${S}/d4-kampf-schuldbuch.jpg`,
+    focus: [0.5, 0.5],
     alt: {
-      de: 'Platzhalter: Kampf im Ehrenhof gegen einen Schwarm Mahnbriefe.',
-      en: 'Placeholder: a fight in the court of honour against a swarm of Mahnbriefe.',
+      de: 'Ein riesiges aufgeschlagenes Buch mit Flügeln aus Seiten schwebt in der Dämmerung. Davor steht eine Gestalt in roter Jacke, um die Funken stieben.',
+      en: 'A giant open book with wings of pages hovers at dusk. In front of it stands a figure in a red jacket in a spray of sparks.',
     },
   },
   doChoose: {
     label: 'D5',
-    aspect: [21, 9],
-    widths: WIDE,
-    src: `${P}/e-museum-fest.jpg`,
-    focus: [0.5, 0.42],
-    placeholder: true,
+    aspect: [16, 9],
+    widths: TILE,
+    src: `${S}/d5-1793-07-wahl.jpg`,
+    focus: [0.5, 0.5],
+    palace: true,
     alt: {
-      de: 'Platzhalter: Das Fest auf dem Plateau in der Dämmerung, Lichterketten zwischen den Bäumen, ein gedeckter Tisch.',
-      en: 'Placeholder: the party on the plateau at dusk, fairy lights between the trees, a laid table.',
+      de: 'Im brennenden Festsaal wartet rechts Hanne. Am Boden markieren helle Ringe die Dinge, von denen sich eines retten lässt.',
+      en: 'Hanne waits on the right of the burning ballroom. Bright rings on the floor mark the things of which one can be saved.',
     },
   },
 
-  // --- Trailer poster -------------------------------------------------------------------------
+  // --- Trailer poster (carries the film's 2.39:1 bars, like the trailer itself) ------------------
   trailerPoster: {
     label: 'T1',
     aspect: [16, 9],
     widths: [640, 960, 1280, 1920],
-    src: `${P}/k3-nachmittag.jpg`,
-    placeholder: true,
-    alt: { de: '', en: '' },
+    src: 'media/trailer/trailer-poster.jpg',
+    palace: true,
+    alt: { de: '', en: '' }, // decorative: the play button names the video
   },
 
-  // --- The real place: the same view today and in 1789 ---------------------------------------
+  // --- The real place: the same camera today and in 1789 ----------------------------------------
   placeToday: {
     label: 'O1',
     aspect: [3, 2],
-    widths: MID,
-    src: `${P}/t10-allein.jpg`,
-    placeholder: true,
+    widths: [480, 800, 1200],
+    src: `${S}/o1-quelle-heute.jpg`,
+    focus: [0.5, 0.5],
     alt: {
-      de: 'Platzhalter: Die Karlsbergquelle heute, ein gemauerter Trog am Hang im Herbstwald.',
-      en: 'Placeholder: the Karlsbergquelle today, a walled trough on the slope in the autumn forest.',
+      de: 'Blick von der Karlsbergquelle zum Schlossberg heute: dichter Wald, Stamm an Stamm.',
+      en: 'The view from the Karlsbergquelle towards the palace hill today: dense wood, trunk after trunk.',
     },
   },
   place1789: {
     label: 'O2',
     aspect: [3, 2],
-    widths: MID,
-    src: `${P}/t11-brunnenstube.jpg`,
-    placeholder: true,
+    widths: [480, 800, 1200],
+    src: `${S}/o2-quelle-1789.jpg`,
+    focus: [0.62, 0.5],
+    palace: true,
     alt: {
-      de: 'Platzhalter: Derselbe Hang 1789, eine Brunnenstube an der Quelle, oben auf dem Berg das Schloss.',
-      en: 'Placeholder: the same slope in 1789, a well house at the spring, the palace on the hill above.',
+      de: 'Derselbe Blick 1789: ein offener Hang, oben die hellen Gebäude des Schlosses.',
+      en: 'The same view in 1789: an open slope with the pale palace buildings on top.',
     },
   },
 };
 
-// --- Video --------------------------------------------------------------------------------------
-// Paths are relative to `site/`. An empty list means "not there yet": the hero then stays a
-// still picture and the trailer section shows its poster with a note.
-export const video = {
-  placeholder: true,
-  heroLoop: [
-    // Largest first; `minWidth` is the viewport width from which a source is used.
-    { src: 'media/hero-loop-720.webm', type: 'video/webm', minWidth: 0 },
-    { src: 'media/hero-loop-720.mp4', type: 'video/mp4', minWidth: 0 },
-  ],
-  trailer: {
-    width: 1280,
-    height: 720,
-    de: {
-      sources: [{ src: 'media/trailer-de.mp4', type: 'video/mp4' }],
-      captions: [{ src: 'media/trailer-de.vtt', srclang: 'de', label: 'Deutsch', default: true }],
-      duration: null, // e.g. '1:30' once the trailer exists
-    },
-    en: {
-      sources: [{ src: 'media/trailer-en.mp4', type: 'video/mp4' }],
-      captions: [{ src: 'media/trailer-en.vtt', srclang: 'en', label: 'English', default: true }],
-      duration: null,
-    },
+// --- Video ----------------------------------------------------------------------------------------
+// Paths are relative to `site/`. The files are copied there as delivered (see media/README.md).
+
+/**
+ * The two silent hero loops. Which one the page uses is `heroLoop` in `site.config.json`
+ * ("night" or "fire"). Sources are tried in this order: per size MP4 first (every browser that
+ * plays video plays it, and here it is the smaller file), WebM as the fallback where H.264 is
+ * missing. `minWidth` is the viewport width in CSS pixels from which a source is used.
+ */
+const loop = (name) => [
+  { src: `media/${name}-1080.mp4`, type: 'video/mp4', minWidth: 1024 },
+  { src: `media/${name}-1080.webm`, type: 'video/webm', minWidth: 1024 },
+  { src: `media/${name}-720.mp4`, type: 'video/mp4', minWidth: 0 },
+  { src: `media/${name}-720.webm`, type: 'video/webm', minWidth: 0 },
+];
+export const heroLoops = {
+  night: { poster: 'hero', sources: loop('hero-loop') },
+  fire: { poster: 'heroFire', sources: loop('hero-fire') },
+};
+
+export const trailer = {
+  width: 1920,
+  height: 1080,
+  duration: '1:15',
+  de: {
+    src: 'media/trailer-de.mp4',
+    small: 'media/trailer-de-720.mp4', // used on small screens and with data saver
+    // German sound, German captions: available, not switched on.
+    captions: [{ src: 'media/trailer-de.vtt', srclang: 'de', label: 'Deutsch', default: false }],
   },
+  en: {
+    src: 'media/trailer-en.mp4',
+    small: 'media/trailer-en-720.mp4',
+    // English titles, German voice: the English captions are switched on.
+    captions: [{ src: 'media/trailer-en.vtt', srclang: 'en', label: 'English', default: true }],
+  },
+};
+
+/** The line that must accompany the trailer, the hero loops and every `palace: true` picture. */
+export const attribution = {
+  de: 'Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE',
+  en: 'Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · CC BY-SA 2.0 DE',
+  licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.0/de/',
 };

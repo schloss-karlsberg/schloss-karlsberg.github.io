@@ -1,3 +1,5 @@
 tmp/
 node_modules/
 .DS_Store
+# lossless masters of the stills: large, optional (see media/README.md)
+media/masters/
