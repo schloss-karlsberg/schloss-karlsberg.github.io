@@ -48,24 +48,25 @@ export default {
     heading: 'Was Karlsberg Quest ist',
     sentences: [
       'Karlsberg Quest ist ein Action-Rollenspiel in 3D, das im Browser läuft, kostenlos und quelloffen.',
-      'Du nimmst an einem Novembernachmittag an einer Führung über den Karlsberg teil, berührst an der Karlsbergquelle das Wasser und stehst im Sommer 1789 vor einem Schloss, das es nicht mehr gibt.',
+      'Du gehst an einem Novembernachmittag mit einer Führung über den Karlsberg, berührst an der Karlsbergquelle das Wasser und stehst im Sommer 1789 vor einem Schloss, das es nicht mehr gibt.',
       'Von dort führt die Geschichte durch die Nacht der Flucht und den Tag des Brandes bis in die Ruine von 1796: mit Aufträgen von den Leuten, die du triffst, mit Kämpfen gegen erfundene Spukgestalten und mit einer Meute, die nie abgeblasen wurde.',
     ],
     factsTitle: 'Steckbrief',
     facts: [
-      ['Spielzeit', 'laut Spielkonzept etwa zwei bis drei Stunden'],
+      ['Spielzeit', 'etwa zwei bis drei Stunden'],
       ['Umfang', 'fünf Kapitel, drei Enden'],
-      ['Sprache', 'Texte und Stimmen auf Deutsch'],
+      ['Sprache', 'Deutsch, Text und Stimmen'],
       ['Gespielt wird', 'im Browser, mit Tastatur und Maus oder per Touch im Querformat'],
       ['Preis', 'kostenlos'],
       ['Lizenz', 'Open Source, Code unter MIT'],
-      ['Altersempfehlung', 'ab 16 Jahren laut Inhaltshinweis im Spiel'],
+      ['Alter', 'ab 16, laut Inhaltshinweis im Spiel'],
     ],
   },
 
   journey: {
     heading: 'Fünf Zeiten, ein Berg',
-    lead: 'An der Karlsbergquelle unterhalb des Schlosses beginnt die Zeitreise. In jeder Epoche kehrst du an denselben Ort zurück.',
+    lead: 'Jede Epoche ist derselbe Ort, noch einmal gesehen. Die Zeitreise beginnt an der Karlsbergquelle, unterhalb des Schlosses.',
+    credit: 'Gilt für alle Bilder dieser Seite, die das Schloss zeigen.',
     chapter: 'Kapitel',
     eras: [
       {
@@ -75,7 +76,7 @@ export default {
         wide: 'eraHeute',
         detail: 'eraHeuteDetail',
         body: [
-          'Treffpunkt ist der Wanderparkplatz am Waldrand. Die fünfzehnköpfige Gruppe zieht los: über den Felsenpfad, am Karlsbergweiher entlang, hinauf zur Karlsbergquelle. Unterwegs lernst du, wie du dich bewegst, zuhörst, schleichst und fotografierst. Auf dem Waldspaziergang gibt es keine Kämpfe.',
+          'Treffpunkt ist der Wanderparkplatz am Waldrand. Eine Gruppe von fünfzehn Leuten geht los: über den Felsenpfad, am Karlsbergweiher entlang, hinauf zur Karlsbergquelle. Unterwegs lernst du gehen, zuhören, schleichen und fotografieren. Gekämpft wird hier nicht.',
           'Zwischen den Buchen stehen eine Ricke und ihr Kitz. Zwei Hunde rennen bellend ins Unterholz. Am Weiher leiht dir die Försterin Marlene ihren Messstab. An der Quelle geht die Gruppe voraus, und im Trog liegt eine Bussole aus Messing. Sie spricht.',
         ],
         notes: [
@@ -90,13 +91,13 @@ export default {
         wide: 'era1789',
         detail: 'era1789Detail',
         body: [
-          'Eine Berührung, und der Bach läuft rückwärts. Der Wald weicht einem offenen Berg. Oben steht das Schloss auf seiner Höhe: helle Fassaden, Fahnen am Tor und der Betrieb eines kostspieligen Hofs.',
+          'Eine Berührung, und der Bach läuft rückwärts. Der Wald weicht einem offenen Berg. Oben steht das Schloss auf seiner Höhe: helle Fassaden, Fahnen am Tor und ein Hof, der Millionen kostet.',
           'Du besorgst dir einen Rock, um nicht aufzufallen. Du hörst Hanne zu, der Witwe eines Steinhauers, die auf den Lohn ihres Mannes wartet. In der Dämmerung gehst du in die Karlslust, wo die Menagerie steht, und hörst die Meute zum ersten Mal.',
         ],
         notes: [
-          { label: 'Fakt', text: 'Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Die Einleitung zu Mannlichs Erinnerungen nennt rund 800 000 Gulden Jahreseinnahmen für das Herzogtum.' },
-          { label: 'Fiktion', text: 'Hanne ist erfunden.' },
-          { label: 'Hypothese', text: 'Das Schloss im Spiel ist eine Rekonstruktion.' },
+          { label: 'Fakt', text: 'Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Das Herzogtum nahm im Jahr etwa 800 000 Gulden ein.' },
+          { label: 'Fiktion', text: 'Hanne.' },
+          { label: 'Hypothese', text: 'Das Schloss im Spiel: eine Rekonstruktion.' },
         ],
       },
       {
@@ -137,7 +138,7 @@ export default {
         detail: 'era1796Detail',
         body: [
           'Die Ruine hat kein Dach mehr, im Hof stehen Karren. Homburg holt sich die Steine, so wie sich das Schloss einst die Steine der Hohenburg geholt hat. Während du suchst, lösen sich Mauern auf, und aus dem Schutt erhebt sich etwas Großes.',
-          'Am Ende läufst du nicht mehr weg. Du stellst dich der Meute und entscheidest, was aus der Chronik wird. Du gibst sie ins Museum, verbrennst sie oder behältst sie. Danach wartet die Führung auf dem Plateau, mit Kuchen, Glühwein und Lichterkette.',
+          'Am Ende läufst du nicht mehr weg. Du stellst dich der Meute und entscheidest, was aus der Chronik wird: ins Museum, ins Feuer, oder du behältst sie. Danach wartet die Führung auf dem Plateau, mit Kuchen, Glühwein und Lichterkette.',
         ],
         notes: [
           { label: 'Fakt', text: 'Anfang des 19. Jahrhunderts war das Schloss bis auf die Fundamente abgetragen. Für seinen Bau hatte man Steine aus den Trümmern der Hohenburg geholt.' },
@@ -153,11 +154,11 @@ export default {
       {
         slot: 'doWalk',
         title: 'Gehen',
-        text: 'Das Gelände ist echt: ein Geländemodell aus den offenen Laserscan-Daten des Saarlands, ein Raster von 1 m. Wege, Weiher und Quelle liegen dort, wo du sie auch draußen findest.',
+        text: 'Das Gelände ist echt: ein Geländemodell aus den offenen Laserscan-Daten des Saarlands, ein Messpunkt pro Meter. Wege, Weiher und Quelle liegen dort, wo du sie auch draußen findest.',
       },
       {
         title: 'Fotografieren',
-        text: 'In der Gegenwart hast du ein Handy dabei. Gute Fotos landen im Album und können Karten im Codex freischalten.',
+        text: 'In der Gegenwart hast du dein Handy dabei. Gute Fotos füllen ein Album und schalten Karten im Codex frei. In der Vergangenheit hast du kein Netz.',
       },
       {
         slot: 'doSneak',
@@ -167,7 +168,7 @@ export default {
       {
         slot: 'doFight',
         title: 'Kämpfen',
-        text: 'Du kämpfst mit dem Messstab. Hältst du die Angriffstaste gedrückt, führst du einen Wuchthieb aus. Mit einer Rolle weichst du aus. Das Bannlicht der Laterne macht manche Gegner verwundbar, etwa das riesige Schuldbuch. Auch Nebellinge, Mahnbriefe und Steinfresser sind erfunden.',
+        text: 'Der Messstab schlägt zu; hältst du den Angriff, wird ein Wuchthieb daraus. Mit einer Rolle weichst du aus. Das Bannlicht der Laterne öffnet, was sonst verschlossen bleibt, etwa das Siegel am Schuldbuch, einem Hauptbuch so groß wie eine Tür. Alle Gegner sind erfunden: Nebellinge, Mahnbriefe, Steinfresser.',
       },
       {
         slot: 'doChoose',
@@ -181,12 +182,13 @@ export default {
     heading: 'Der Trailer',
     play: 'Trailer abspielen',
     note: (duration, big, small) =>
-      `Laufzeit ${duration}, mit deutschem Ton und deutschen Untertiteln. Die kleinere Fassung hat ${small} MB, die größere ${big} MB.`,
-    description: 'Eine Wandergruppe zieht durch den Herbstwald zur Karlsbergquelle. Aus dem Brunnentrog spricht Quirin Laub, eine Bussole aus Messing. Das Wasser führt in den Sommer 1789 zum Schloss. Es folgen eine verschneite Nacht mit einer geisterhaften Meute, das brennende Schloss und ein Kampf in der Ruine von 1796. Zum Schluss kehrt der Film zur Quelle zurück. Der Abspann zeigt den Titel des Spiels und lädt zum kostenlosen Spielen im Browser ein.',
+      `${duration} Minuten, mit Ton. Untertitel lassen sich im Player einschalten. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest: ${small} MB, auf großen Bildschirmen ${big} MB.`,
+    describe: 'Was der Trailer zeigt',
+    description: 'Eine Wandergruppe geht durch den Herbstwald zur Karlsbergquelle. Aus dem Brunnentrog spricht Quirin Laub, die Bussole aus Messing. Das Wasser führt in den Sommer 1789, vor das Schloss. Dann eine Schneenacht mit der Meute, das brennende Schloss, ein Kampf in der Ruine von 1796. Am Ende steht wieder die Quelle, darüber der Titel des Spiels.',
     music: 'Musik: „The Leviathan“ von Eldritch Grim, CC0.',
     allCredits: 'Alle Nachweise',
     fallback: 'Dein Browser spielt das Video nicht ab.',
-    download: 'Trailer in 1080p herunterladen (MP4)',
+    download: 'In 1080p herunterladen (MP4)',
     label: 'Trailer zu Karlsberg Quest',
   },
 
@@ -202,7 +204,7 @@ export default {
     legend: [
       {
         label: 'Fakt',
-        text: 'Belegt, mit Quelle. Im Codex des Spiels findest du Karten mit Quellenangaben zu historischen Ereignissen und Orten.',
+        text: 'Belegt, mit Quelle. Im Codex des Spiels stehen 56 Karten, jede mit einem Etikett; was belegt ist, nennt seine Quellen.',
       },
       {
         label: 'Strittig',
@@ -210,7 +212,7 @@ export default {
       },
       {
         label: 'Fiktion',
-        text: 'Erfunden sind der Geometer Quirin Laub und seine Bussole, die Försterin Marlene, Hanne, der Kanzlist Soll, der Hundejunge Jost, die Chronik, die Meute als Spuk und alle Gegner. Historische Personen sprechen überlieferte Zeilen.',
+        text: 'Erfunden sind der Geometer Quirin Laub und seine Bussole, die Försterin Marlene, Hanne, der Kanzlist Soll, der Hundejunge Jost, die Chronik, die Meute als Spuk und alle Gegner. Historische Personen sagen nur, was überliefert ist. Der Herzog ist nie zu sehen.',
       },
       {
         label: 'Hypothese',
@@ -226,7 +228,7 @@ export default {
       { text: 'Wikipedia: Schloss Karlsberg', href: 'https://de.wikipedia.org/wiki/Schloss_Karlsberg' },
       { text: 'J. Schwan, „Schloss Carlsberg bei Homburg-Saar“, Burgen und Schlösser 53 (2012)', href: 'https://journals.ub.uni-heidelberg.de/index.php/bus/article/download/53625/47240' },
     ],
-    sourcesNote: 'Weitere Quellen findest du im Spiel unter „Lizenzen & Quellen“ und in den Codex-Karten.',
+    sourcesNote: 'Mehr Quellen stehen im Spiel, unter „Lizenzen & Quellen“ und auf den Codex-Karten.',
   },
 
   play: {
@@ -246,12 +248,12 @@ export default {
         ['Ausweichen', '<kbd>Leertaste</kbd>'],
         ['Bannlicht', 'rechte Maustaste oder <kbd>G</kbd>'],
         ['Laterne', '<kbd>L</kbd>'],
-        ['Heilen mit Balsam', '<kbd>H</kbd>'],
+        ['Balsam, heilt', '<kbd>H</kbd>'],
         ['Zeitwechsel, halten für die Rückkehr zur Quelle', '<kbd>Q</kbd>'],
         ['Karte', '<kbd>M</kbd>'],
-        ['Pausenmenü öffnen', '<kbd>Esc</kbd>'],
+        ['Pausenmenü', '<kbd>Esc</kbd>'],
       ],
-      note: 'Die Tabelle zeigt die Standardbelegung. Die Kampftasten kommen nach dem ersten Zeitsprung dazu. Du speicherst im Pausenmenü.',
+      note: 'Das ist die Standardbelegung. Die Kampftasten kommen erst mit der Zeitreise dazu. Gespeichert wird im Pausenmenü.',
     },
     touch: {
       heading: 'Touch',
@@ -261,7 +263,7 @@ export default {
       heading: 'Was dein Browser braucht',
       items: [
         'Einen aktuellen Browser mit WebGL 2. Getestet ist Chrome; Edge und Firefox sollten laufen, Safari ist ungetestet.',
-        'Eine dedizierte oder neuere integrierte Grafikkarte wird empfohlen. Auf schwacher Hardware senkt das Spiel die Qualität von selbst.',
+        'Empfohlen ist eine eigene oder eine neuere integrierte Grafikkarte. Auf schwacher Hardware senkt das Spiel die Qualität von selbst.',
         'Etwa 55 MB für das ganze Spiel. Gelände und Modelle laden je Gebiet und Epoche nach.',
         'Der Spielstand liegt im lokalen Speicher deines Browsers. Gamepads werden noch nicht unterstützt.',
       ],
@@ -272,7 +274,7 @@ export default {
     heading: 'Offen für alle, die mitbauen wollen',
     paras: [
       'Karlsberg Quest ist ein freies Projekt. Der Code und die eigenen Texte stehen unter der MIT-Lizenz, die 3D-Modelle und Texturen Dritter sind CC0. Gebaut ist das Spiel mit Vite, TypeScript und three.js.',
-      'Im Repository findest du offene Aufgaben für die Community. Die englische Anleitung erklärt die Einrichtung und wie du einen Pull Request einreichst. Fehler kannst du über das Formular im Repository melden.',
+      'Offene Aufgaben für die Community liegen im Repository. Die Anleitung erklärt Einrichtung, Regeln und den Weg zum Pull Request; sie ist auf Englisch. Fehler meldest du über das Formular im Repository.',
     ],
     links: [
       { text: 'Quellcode ansehen', key: 'repo' },
@@ -291,7 +293,7 @@ export default {
       },
       {
         q: 'Wie lange dauert ein Durchgang?',
-        a: 'Für die fünf Kapitel sind etwa zwei bis drei Stunden vorgesehen. Im Pausenmenü kannst du speichern und später über „Weiter“ fortsetzen.',
+        a: 'Etwa zwei bis drei Stunden für die fünf Kapitel. Im Pausenmenü kannst du speichern und später mit „Weiter“ fortsetzen.',
       },
       {
         q: 'Gibt es das Spiel auch auf Englisch?',
@@ -311,7 +313,7 @@ export default {
       },
       {
         q: 'Für wen ist das Spiel gedacht?',
-        a: 'Für Erwachsene und Jugendliche ab 16 Jahren, laut Inhaltshinweis im Spiel. Vor dem Start steht ein Inhaltshinweis: Es gibt Schreckmomente, Kämpfe gegen erfundene Spukgestalten, eine Verfolgung durch die Meute und eine Szene in einem brennenden Gebäude. Zur Sprache kommen auch Armut, ausstehende Löhne, ein tödlicher Unfall, Plünderung und Zerstörung. Gewalt gegen Menschen wird nur angedeutet, Blut ist nicht zu sehen. In den Einstellungen gibt es einen sanften Modus und die Option „Weniger Bewegung“.',
+        a: 'Für Erwachsene und Jugendliche ab 16; so steht es im Inhaltshinweis vor dem Start. Es gibt Schreckmomente, Kämpfe gegen erfundene Spukgestalten, eine Verfolgung durch die Meute und eine Szene in einem brennenden Gebäude. Zur Sprache kommen auch Armut, unbezahlte Arbeit, ein tödlicher Unfall, Plünderung und Zerstörung. Gewalt gegen Menschen wird nur angedeutet, Blut ist nicht zu sehen. In den Einstellungen gibt es einen sanften Modus und die Option „Weniger Bewegung“.',
       },
       {
         q: 'Wer steckt dahinter?',
@@ -395,7 +397,7 @@ export default {
         heading: 'Trailer: Musik, Stimme, Geräusche',
         music: 'Musik',
         voice: 'Stimme',
-        voiceText: 'Quirin Laub, die sprechende Bussole: Aufnahmen aus dem Spiel. Die mit MOSS-TTS-v1.5 von OpenMOSS erzeugten Aufnahmen stehen unter CC0 1.0. Das Sprachmodell steht unter Apache-2.0.',
+        voiceText: 'Quirin Laub, die sprechende Bussole: Aufnahmen aus dem Spiel. Die Stimme ist synthetisch, keine reale Person (MOSS-TTS-v1.5 von OpenMOSS, das Modell unter Apache-2.0). Die Aufnahmen stehen unter CC0 1.0.',
         sounds: 'Geräusche',
         soundsIntro: 'Alle unter CC0 1.0, von Freesound:',
         gameSounds: 'Jagdhorn, Meute, Zeitwechsel und Einsturz sind aus dem Spiel selbst aufgenommen, das seinen Ton zur Laufzeit erzeugt (MIT, wie der Code des Spiels).',

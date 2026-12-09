@@ -56,19 +56,20 @@ export default {
     ],
     factsTitle: 'At a glance',
     facts: [
-      ['Playtime', 'about two to three hours in the game design'],
+      ['Playtime', 'about two to three hours'],
       ['Length', 'five chapters, three endings'],
-      ['Language', 'German text and voices'],
+      ['Language', 'German, text and voices'],
       ['Played', 'in the browser, with keyboard and mouse, or by touch in landscape'],
       ['Price', 'free'],
       ['Licence', 'open source, code under MIT'],
-      ['Suggested age', '16 and over, according to the game’s content note'],
+      ['Age', '16 and over, by the game’s content note'],
     ],
   },
 
   journey: {
-    heading: 'Five eras on the Karlsberg',
-    lead: 'Time travel starts at the Karlsbergquelle, the spring below the palace. You return to the same place in each era.',
+    heading: 'Five eras, one hill',
+    lead: 'Every era is the same place, seen again. The time travel starts at the Karlsbergquelle, the spring below the palace.',
+    credit: 'Applies to every picture on this page that shows the palace.',
     chapter: 'Chapter',
     eras: [
       {
@@ -79,11 +80,11 @@ export default {
         wide: 'eraHeute',
         detail: 'eraHeuteDetail',
         body: [
-          'The group meets at the hikers’ car park on the edge of the forest. Fifteen people set off: along the Felsenpfad, past the Karlsbergweiher, up to the Karlsbergquelle. On the way you learn to walk, listen, sneak and take photos. There is no combat on the forest walk.',
+          'The group meets at the hikers’ car park on the edge of the forest. Fifteen people set off: along the Felsenpfad, past the Karlsbergweiher, up to the Karlsbergquelle. On the way you learn to walk, listen, sneak and take photos. There is no fighting here.',
           'A roe doe and her fawn stand among the beeches. Two dogs bolt barking into the undergrowth. At the pond Marlene, the forester, lends you her surveyor’s staff. At the spring the group walks on ahead, and in the trough lies a brass compass. It talks.',
         ],
         notes: [
-          { label: 'Fact', text: 'The game places the Felsenpfad, pond, spring and brook where they are on the Karlsberg.' },
+          { label: 'Fact', text: 'The rock path, the pond, the spring and the brook lie in the game where they lie on the hill.' },
           { label: 'Fiction', text: 'The group, the forester, the talking compass.' },
         ],
       },
@@ -95,13 +96,13 @@ export default {
         wide: 'era1789',
         detail: 'era1789Detail',
         body: [
-          'One touch, and the brook runs backwards. The forest gives way to an open hill. At the top stands the palace with its pale façades, flags at the gate and a costly court.',
+          'One touch, and the brook runs backwards. The forest gives way to an open hill. At the top stands the palace at its height: pale façades, flags at the gate, and a court that costs millions.',
           'You find yourself a coat so as not to stand out. You listen to Hanne, a stonemason’s widow still waiting for her husband’s wages. At dusk you walk into the Karlslust, where the menagerie stands, and hear the pack for the first time.',
         ],
         notes: [
-          { label: 'Fact', text: 'According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The introduction to Mannlich’s memoirs puts the duchy’s annual income at about 800,000 gulden.' },
-          { label: 'Fiction', text: 'Hanne is fictional.' },
-          { label: 'Hypothesis', text: 'The palace in the game is a reconstruction.' },
+          { label: 'Fact', text: 'According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The duchy took in about 800,000 Gulden a year.' },
+          { label: 'Fiction', text: 'Hanne.' },
+          { label: 'Hypothesis', text: 'The palace in the game: a reconstruction.' },
         ],
       },
       {
@@ -144,7 +145,7 @@ export default {
         wide: 'era1796',
         detail: 'era1796Detail',
         body: [
-          'The ruin has lost its roof, and carts stand in the yard. People in Homburg haul away the stones, just as the palace’s builders once took stone from the Hohenburg. While you search, walls come apart, and something large gets up out of the rubble.',
+          'The ruin has lost its roof, and carts stand in the yard. Homburg is taking the stones, just as the palace once took the stones of the Hohenburg. While you search, walls come apart, and something large gets up out of the rubble.',
           'In the end you stop running. You face the pack and decide what becomes of the chronicle: the museum, the fire, or your own keeping. Afterwards the tour group is waiting on the plateau, with cake, mulled wine and a string of lights.',
         ],
         notes: [
@@ -161,11 +162,11 @@ export default {
       {
         slot: 'doWalk',
         title: 'Walk',
-        text: 'The ground is real: an elevation model from Saarland’s open laser-scan data, on a 1 m grid. Paths, pond and spring are where you would find them outdoors.',
+        text: 'The ground is real: an elevation model from Saarland’s open laser-scan data, one measured point per metre. Paths, pond and spring are where you would find them outdoors.',
       },
       {
         title: 'Photograph',
-        text: 'In the present day, you carry a phone. Good photos go into an album and can unlock entries in the Codex.',
+        text: 'In the present you carry your phone. Good photos fill an album and unlock cards in the Codex. In the past you have no signal.',
       },
       {
         slot: 'doSneak',
@@ -175,7 +176,7 @@ export default {
       {
         slot: 'doFight',
         title: 'Fight',
-        text: 'Fight with the surveyor’s staff and hold the attack button for a heavy blow. Roll to dodge. The lantern’s Bannlicht can expose some enemies, including the giant Schuldbuch, a ledger of debts. The mist creatures, flying demands for payment and stone eaters are fictional too.',
+        text: 'The surveyor’s staff strikes; hold the attack and it becomes a heavy blow. A roll gets you out of the way. The lantern’s Bannlicht opens what otherwise stays shut, such as the seal on the Schuldbuch, a ledger of debts as big as a door. Every enemy is invented: mist creatures, unpaid decrees on the wing, stone eaters.',
       },
       {
         slot: 'doChoose',
@@ -189,12 +190,13 @@ export default {
     heading: 'The trailer',
     play: 'Play the trailer',
     note: (duration, big, small) =>
-      `Runs ${duration}, with German audio and English captions. The smaller version is ${small} MB and the larger version is ${big} MB.`,
-    description: 'A tour group walks through the autumn woods to the Karlsbergquelle spring. Quirin Laub, a brass compass, speaks from the trough. The water takes the visitor back to the palace in the summer of 1789. A snowy night with ghostly hounds follows, then the palace fire and a fight in the ruins in 1796. The trailer returns to the spring. The end card shows the title and invites you to play for free in your browser.',
+      `${duration} minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: ${small} MB, or ${big} MB on large screens.`,
+    describe: 'What the trailer shows',
+    description: 'A tour group walks through the autumn wood to the Karlsbergquelle. From the trough speaks Quirin Laub, the brass compass. The water leads into the summer of 1789, to the palace. Then a snowy night with the pack, the palace on fire, a fight in the ruin of 1796. At the end the spring again, and over it the title of the game.',
     music: 'Music: “The Leviathan” by Eldritch Grim, CC0.',
     allCredits: 'All credits',
     fallback: 'Your browser cannot play this video.',
-    download: 'Download the 1080p trailer (MP4)',
+    download: 'Download in 1080p (MP4)',
     label: 'Karlsberg Quest trailer',
   },
 
@@ -210,7 +212,7 @@ export default {
     legend: [
       {
         label: 'Fact',
-        text: 'Documented, with a source. The game’s Codex lists sources for historical events and places.',
+        text: 'Documented, with a source. The game’s Codex holds 56 cards, each with a label; what is documented names its sources.',
       },
       {
         label: 'Disputed',
@@ -218,7 +220,7 @@ export default {
       },
       {
         label: 'Fiction',
-        text: 'Invented: the surveyor Quirin Laub and his compass, Marlene the forester, Hanne, the clerk Soll, the kennel boy Jost, the chronicle, the pack as a haunting, and every enemy. Historical figures speak lines preserved in the sources.',
+        text: 'Invented: the surveyor Quirin Laub and his compass, Marlene the forester, Hanne, the clerk Soll, the kennel boy Jost, the chronicle, the pack as a haunting, and every enemy. Historical figures say only what the record hands down. The duke is never seen.',
       },
       {
         label: 'Hypothesis',
@@ -254,12 +256,12 @@ export default {
         ['Dodge', '<kbd>Space</kbd>'],
         ['Bannlicht', 'right mouse button or <kbd>G</kbd>'],
         ['Lantern', '<kbd>L</kbd>'],
-        ['Heal with Balsam', '<kbd>H</kbd>'],
+        ['Balsam, heals', '<kbd>H</kbd>'],
         ['Shift era, hold to return to the spring', '<kbd>Q</kbd>'],
         ['Map', '<kbd>M</kbd>'],
-        ['Open the pause menu', '<kbd>Esc</kbd>'],
+        ['Pause menu', '<kbd>Esc</kbd>'],
       ],
-      note: 'These are the default bindings. Combat controls become available after the first time shift. You can save from the pause menu.',
+      note: 'These are the default keys. The combat keys only arrive with the time travel. You save from the pause menu.',
     },
     touch: {
       heading: 'Touch',
@@ -280,7 +282,7 @@ export default {
     heading: 'Open to anyone who wants to build',
     paras: [
       'Karlsberg Quest is a free project. The code and the project’s own writing are under the MIT licence; third-party 3D models and textures are CC0. The game is built with Vite, TypeScript and three.js.',
-      'The repository lists open tasks for contributors. The English-language guide explains how to set up the project and submit a pull request. Use the repository’s issue forms to report bugs.',
+      'Open community tasks live in the repository. The contributing guide covers setup, rules and the way to a pull request. Bugs go through the repository’s issue form.',
     ],
     links: [
       { text: 'Browse the source', key: 'repo' },
@@ -291,19 +293,19 @@ export default {
   },
 
   faq: {
-    heading: 'Frequently asked questions',
+    heading: 'Questions people ask',
     items: [
+      {
+        q: 'Is there an English version of the game?',
+        a: 'No. The game’s text and voices are German. This page exists in English; the game does not.',
+      },
       {
         q: 'Does it cost anything?',
         a: 'No. There is no shop, no in-game currency and no account. The game is a static website, and everything runs in your browser.',
       },
       {
         q: 'How long does it take?',
-        a: 'The design estimates two to three hours for the five chapters. Save from the pause menu and select “Weiter” (Continue) to pick up where you left off.',
-      },
-      {
-        q: 'Is there an English version of the game?',
-        a: 'No. The game’s text and voices are German. This page exists in English; the game does not.',
+        a: 'About two to three hours for the five chapters. You can save from the pause menu and pick up later with “Weiter” (continue).',
       },
       {
         q: 'Does it run on a phone?',
@@ -319,7 +321,7 @@ export default {
       },
       {
         q: 'Who is it for?',
-        a: 'The game’s content note recommends it for ages 16 and up. A content note comes before the start: it mentions scares, fights against fictional spectres, a chase by the pack and a scene in a burning building. The story also deals with poverty, unpaid wages, a fatal accident, looting and destruction. Violence against people is only implied, and no blood is shown. The settings offer a gentle mode (“Sanfter Modus”) and a reduced-motion option.',
+        a: 'Adults and teenagers from 16; that is what the content note before the start says. There are frights, fights against invented spectres, a chase by the pack and a scene in a burning building. The story also touches on poverty, unpaid work, a fatal accident, plunder and destruction. Violence against people is only implied, and no blood is shown. The settings offer a gentle mode (“Sanfter Modus”) and a reduced-motion option.',
       },
       {
         q: 'Who makes it?',
@@ -403,7 +405,7 @@ export default {
         heading: 'Trailer: music, voice, sounds',
         music: 'Music',
         voice: 'Voice',
-        voiceText: 'Quirin Laub, the talking compass: recordings from the game. The recordings were synthesised with OpenMOSS’s MOSS-TTS-v1.5 and are licensed CC0 1.0. The voice model is licensed Apache-2.0.',
+        voiceText: 'Quirin Laub, the talking compass: recordings from the game. The voice is synthetic, not a real person (MOSS-TTS-v1.5 by OpenMOSS, the model under Apache-2.0). The recordings are CC0 1.0.',
         sounds: 'Sounds',
         soundsIntro: 'All CC0 1.0, from Freesound:',
         gameSounds: 'The hunting horn, the pack, the era shift and the collapse were recorded from the game itself, which synthesises its sound at runtime (MIT, like the game’s code).',

@@ -12,7 +12,8 @@
 //
 // All pictures are stills captured in the game; what each one shows is in `media/README.md`.
 // `palace: true` marks a picture that shows the palace reconstruction: it needs the attribution
-// line (see `attribution` below), which the page prints in beside the picture and on the credits page.
+// line (see `attribution` below), which the page prints under the trailer, once in the journey,
+// in every footer and on the credits pages.
 
 const S = 'media/stills';
 
@@ -183,8 +184,8 @@ export const slots = {
     src: `${S}/d3-1793-02-schleichen.jpg`,
     focus: [0.4, 0.5],
     alt: {
-      de: 'Geduckt im Schnee, den Messstab auf dem Rücken. Wenige Schritte voraus stehen zwei Hunde aus Rauch.',
-      en: 'Crouched in the snow, the surveyor’s staff on the back. A few steps ahead are two hounds made of smoke.',
+      de: 'Geduckt im Schnee, den Messstab auf dem Rücken. Wenige Schritte voraus steht ein Hund aus Rauch mit glühenden Augen.',
+      en: 'Crouched in the snow, the surveyor’s staff on the back. A few steps ahead stands a hound of smoke with glowing eyes.',
     },
   },
   doFight: {
