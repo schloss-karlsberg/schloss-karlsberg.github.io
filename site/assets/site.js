@@ -55,13 +55,14 @@
   // --- 1. top bar ------------------------------------------------------------------------------
   const bar = document.querySelector('.bar:not(.bar--plain)');
   const hero = document.querySelector('.hero');
-  if (bar && hero && hasObserver) {
+  const heroWords = hero && hero.querySelector('.hero__say');
+  if (bar && heroWords && hasObserver) {
+    // solid as soon as the hero's words begin to pass under the bar: they must never show
+    // through it, on a tall screen or a phone on its side, and the legend below them follows
     new IntersectionObserver(
-      ([entry]) => bar.classList.toggle('bar--solid', !entry.isIntersecting),
-      // solid as soon as only the hero's foot is left: its text must not show through the bar,
-      // least of all with the trailer playing right under it
-      { rootMargin: '-30% 0px 0px 0px' },
-    ).observe(hero);
+      ([entry]) => bar.classList.toggle('bar--solid', entry.intersectionRatio < 0.999),
+      { rootMargin: `-${bar.offsetHeight}px 0px 0px 0px`, threshold: [0, 0.999] },
+    ).observe(heroWords);
   }
 
   // --- 2. language switch ----------------------------------------------------------------------
@@ -117,6 +118,12 @@
     // gesture, so the film may play with its sound. The script does the jump itself, so that
     // the focus can stay on the film and its keys work at once (the address and the back
     // button behave as with the plain link). A click that opens a new tab is left alone.
+    // Back from the trailer (to the address the link left) takes the visitor away from the film:
+    // it must not go on playing, with its sound, off screen.
+    const trailerSection = frame.closest('section');
+    window.addEventListener('popstate', () => {
+      if (trailerSection && window.location.hash !== `#${trailerSection.id}` && !film.paused) film.pause();
+    });
     for (const link of document.querySelectorAll('a[data-trailer]')) {
       link.addEventListener('click', (event) => {
         const section = document.getElementById(link.hash.slice(1));
