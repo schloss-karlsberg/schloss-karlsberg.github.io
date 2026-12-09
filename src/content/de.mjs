@@ -66,7 +66,7 @@ export default {
   journey: {
     heading: 'Fünf Zeiten, ein Berg',
     lead: 'Jede Epoche ist derselbe Ort, noch einmal gesehen. Die Zeitreise beginnt an der Karlsbergquelle, unterhalb des Schlosses.',
-    credit: 'Gilt für alle Bilder dieser Seite, die das Schloss zeigen.',
+    credit: 'Gilt für alle Bilder und Clips dieser Seite, die das Schloss zeigen.',
     chapter: 'Kapitel',
     eras: [
       {
@@ -150,30 +150,36 @@ export default {
 
   doing: {
     heading: 'Was du tust',
+    hint: 'Fünf kurze Schleifen aus dem Spiel, ohne Ton.',
+    pauseAll: 'Clips anhalten',
+    playAll: 'Clips abspielen',
+    pauseOne: (title) => `${title}: Clip anhalten`,
+    playOne: (title) => `${title}: Clip abspielen`,
     items: [
       {
-        slot: 'doWalk',
+        clip: 'gehen',
         title: 'Gehen',
         text: 'Das Gelände ist echt: ein Geländemodell aus den offenen Laserscan-Daten des Saarlands, ein Messpunkt pro Meter. Wege, Weiher und Quelle liegen dort, wo du sie auch draußen findest.',
       },
       {
+        clip: 'fotografieren',
         title: 'Fotografieren',
         text: 'In der Gegenwart hast du dein Handy dabei. Gute Fotos füllen ein Album und schalten Karten im Codex frei. In der Vergangenheit hast du kein Netz.',
       },
       {
-        slot: 'doSneak',
+        clip: 'schleichen',
         title: 'Schleichen',
         text: 'Der Meute entkommst du, du besiegst sie nicht: ducken, Hohlwege und Deckung nutzen, die Laterne löschen, durchs Wasser gehen. Das Horn verrät, was sie gerade tut.',
       },
       {
-        slot: 'doFight',
+        clip: 'kaempfen',
         title: 'Kämpfen',
         text: 'Der Messstab schlägt zu; hältst du den Angriff, wird ein Wuchthieb daraus. Mit einer Rolle weichst du aus. Das Bannlicht der Laterne öffnet, was sonst verschlossen bleibt, etwa das Siegel am Schuldbuch, einem Hauptbuch so groß wie eine Tür. Alle Gegner sind erfunden: Nebellinge, Mahnbriefe, Steinfresser.',
       },
       {
-        slot: 'doChoose',
+        clip: 'waehlen',
         title: 'Entscheiden',
-        text: 'Am Ende liegt die Chronik bei dir. Museum, verbrennen oder behalten: Kein Ende ist das richtige, und jedes schließt mit einem Fest.',
+        text: 'Im brennenden Festsaal kannst du genau einen Gegenstand retten. Und am Ende liegt die Chronik bei dir: Museum, verbrennen oder behalten. Kein Ende ist das richtige, und jedes schließt mit einem Fest.',
       },
     ],
   },
@@ -342,7 +348,7 @@ export default {
       'Gelände und historische Karten: © GeoBasis-DE/LVGL-SL (2026), Datenlizenz Deutschland – Namensnennung – Version 2.0; Daten verändert.',
       'Wege, Gewässer und Orte: © OpenStreetMap-Mitwirkende, ODbL 1.0.',
     ],
-    palaceNote: 'Das Schloss von 1789 ist eine Hypothese. Die Zeile gilt für den Trailer, das Video am Seitenanfang und alle Bilder, die das Schloss zeigen.',
+    palaceNote: 'Das Schloss von 1789 ist eine Hypothese. Die Zeile gilt für den Trailer, das Video am Seitenanfang und alle Bilder und Clips, die das Schloss zeigen.',
     fontsHeading: 'Schriften',
     fonts: 'IM Fell English von Igino Marini und Barlow von The Barlow Project Authors, beide unter der SIL Open Font License 1.1 und von dieser Seite selbst ausgeliefert.',
     fontLicences: 'Lizenztexte',
