@@ -21,7 +21,6 @@ export default {
     ogTitle: 'Karlsberg Quest',
     ogDescription:
       'A palace that burned in 1793 and a forest that remembers. A free 3D action RPG for the browser, set on the real terrain of the Karlsberg in Saarland, Germany.',
-    ogImageAlt: 'Karlsberg Quest: the palace on the Karlsberg on a winter night, every window lit.',
   },
 
   nav: {
@@ -46,7 +45,6 @@ export default {
     playNote: 'A 3D action RPG. Runs in your browser: free, no account, no install. The game is in German.',
     trailer: 'Watch the trailer',
     pause: 'Pause background video',
-    resume: 'Play background video',
   },
 
   intro: {
@@ -58,19 +56,19 @@ export default {
     ],
     factsTitle: 'At a glance',
     facts: [
-      ['Playtime', 'about two hours'],
+      ['Playtime', 'about two to three hours in the game design'],
       ['Length', 'five chapters, three endings'],
-      ['Language', 'German, text and voices'],
+      ['Language', 'German text and voices'],
       ['Played', 'in the browser, with keyboard and mouse, or by touch in landscape'],
-      ['Price', 'none'],
+      ['Price', 'free'],
       ['Licence', 'open source, code under MIT'],
-      ['Age', '16 and over, by the game’s own content note'],
+      ['Suggested age', '16 and over, according to the game’s content note'],
     ],
   },
 
   journey: {
-    heading: 'Five times, one hill',
-    lead: 'Every era is the same place, seen again. The journey starts and ends at the Karlsbergquelle, the spring below the palace.',
+    heading: 'Five eras on the Karlsberg',
+    lead: 'Time travel starts at the Karlsbergquelle, the spring below the palace. You return to the same place in each era.',
     chapter: 'Chapter',
     eras: [
       {
@@ -85,7 +83,7 @@ export default {
           'A roe doe and her fawn stand among the beeches. Two dogs bolt barking into the undergrowth. At the pond Marlene, the forester, lends you her surveyor’s staff. At the spring the group walks on ahead, and in the trough lies a brass compass. It talks.',
         ],
         notes: [
-          { label: 'Fact', text: 'The rock path, the pond, the spring and the brook lie in the game where they lie on the ground.' },
+          { label: 'Fact', text: 'The game places the Felsenpfad, pond, spring and brook where they are on the Karlsberg.' },
           { label: 'Fiction', text: 'The group, the forester, the talking compass.' },
         ],
       },
@@ -97,12 +95,13 @@ export default {
         wide: 'era1789',
         detail: 'era1789Detail',
         body: [
-          'One touch, and the brook runs backwards. The forest gives way to an open hill. At the top stands the palace at its height: pale façades, flags at the gate, and a court that costs more than the country earns.',
+          'One touch, and the brook runs backwards. The forest gives way to an open hill. At the top stands the palace with its pale façades, flags at the gate and a costly court.',
           'You find yourself a coat so as not to stand out. You listen to Hanne, a stonemason’s widow still waiting for her husband’s wages. At dusk you walk into the Karlslust, where the menagerie stands, and hear the pack for the first time.',
         ],
         notes: [
-          { label: 'Fact', text: 'According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The duchy took in about 800,000 a year.' },
-          { label: 'Fiction', text: 'Hanne. The palace in the game is a reconstruction, which makes it a hypothesis.' },
+          { label: 'Fact', text: 'According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The introduction to Mannlich’s memoirs puts the duchy’s annual income at about 800,000 gulden.' },
+          { label: 'Fiction', text: 'Hanne is fictional.' },
+          { label: 'Hypothesis', text: 'The palace in the game is a reconstruction.' },
         ],
       },
       {
@@ -133,7 +132,7 @@ export default {
           'Then the fire starts. You climb through the smoke to the ballroom and can save exactly one object. After that you have to get out.',
         ],
         notes: [
-          { label: 'Fact', text: 'On 28 July 1793 withdrawing French troops set fire to the palace. Mannlich had moved the paintings out beforehand; they became part of the founding stock of the Alte Pinakothek in Munich.' },
+          { label: 'Fact', text: 'On 28 July 1793 withdrawing French troops set fire to the palace. Mannlich had moved the paintings out beforehand; they became part of the founding collection of the Alte Pinakothek in Munich.' },
           { label: 'Fiction', text: 'The hidden book, and whatever rises from the straw in the courtyard.' },
         ],
       },
@@ -145,7 +144,7 @@ export default {
         wide: 'era1796',
         detail: 'era1796Detail',
         body: [
-          'The ruin has lost its roof, and carts stand in the yard. Homburg is taking the stones, just as the palace once took the stones of the Hohenburg. While you search, walls come apart, and something large gets up out of the rubble.',
+          'The ruin has lost its roof, and carts stand in the yard. People in Homburg haul away the stones, just as the palace’s builders once took stone from the Hohenburg. While you search, walls come apart, and something large gets up out of the rubble.',
           'In the end you stop running. You face the pack and decide what becomes of the chronicle: the museum, the fire, or your own keeping. Afterwards the tour group is waiting on the plateau, with cake, mulled wine and a string of lights.',
         ],
         notes: [
@@ -162,11 +161,11 @@ export default {
       {
         slot: 'doWalk',
         title: 'Walk',
-        text: 'The ground is real: an elevation model from Saarland’s open laser-scan data, one measured point per metre. Paths, pond and spring are where you would find them outdoors.',
+        text: 'The ground is real: an elevation model from Saarland’s open laser-scan data, on a 1 m grid. Paths, pond and spring are where you would find them outdoors.',
       },
       {
         title: 'Photograph',
-        text: 'In the present you carry your phone. Good photos fill an album and unlock cards in the Codex. In the past you have no signal.',
+        text: 'In the present day, you carry a phone. Good photos go into an album and can unlock entries in the Codex.',
       },
       {
         slot: 'doSneak',
@@ -176,7 +175,7 @@ export default {
       {
         slot: 'doFight',
         title: 'Fight',
-        text: 'The surveyor’s staff strikes; hold the attack and it becomes a heavy blow. A roll gets you out of the way. The lantern’s Bannlicht opens what otherwise stays shut. Every enemy is invented: mist creatures, unpaid decrees on the wing, stone eaters, and four large ones, among them a ledger of debts as big as a door.',
+        text: 'Fight with the surveyor’s staff and hold the attack button for a heavy blow. Roll to dodge. The lantern’s Bannlicht can expose some enemies, including the giant Schuldbuch, a ledger of debts. The mist creatures, flying demands for payment and stone eaters are fictional too.',
       },
       {
         slot: 'doChoose',
@@ -190,11 +189,12 @@ export default {
     heading: 'The trailer',
     play: 'Play the trailer',
     note: (duration, big, small) =>
-      `${duration} minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: ${big} MB, or ${small} MB on small screens.`,
+      `Runs ${duration}, with German audio and English captions. The smaller version is ${small} MB and the larger version is ${big} MB.`,
+    description: 'A tour group walks through the autumn woods to the Karlsbergquelle spring. Quirin Laub, a brass compass, speaks from the trough. The water takes the visitor back to the palace in the summer of 1789. A snowy night with ghostly hounds follows, then the palace fire and a fight in the ruins in 1796. The trailer returns to the spring and shows the game’s title.',
     music: 'Music: “The Leviathan” by Eldritch Grim, CC0.',
     allCredits: 'All credits',
     fallback: 'Your browser cannot play this video.',
-    download: 'Download the trailer (MP4)',
+    download: 'Download the 1080p trailer (MP4)',
     label: 'Karlsberg Quest trailer',
   },
 
@@ -210,7 +210,7 @@ export default {
     legend: [
       {
         label: 'Fact',
-        text: 'Documented, with a source. The game’s Codex holds 48 cards, each with a label and its sources.',
+        text: 'Documented, with a source. The game’s Codex lists sources for historical events and places.',
       },
       {
         label: 'Disputed',
@@ -234,7 +234,7 @@ export default {
       { text: 'Wikipedia: Karlsberg Castle', href: 'https://en.wikipedia.org/wiki/Karlsberg_Castle' },
       { text: 'J. Schwan, “Schloss Carlsberg bei Homburg-Saar”, Burgen und Schlösser 53 (2012)', href: 'https://journals.ub.uni-heidelberg.de/index.php/bus/article/download/53625/47240', lang: 'de' },
     ],
-    sourcesNote: 'The full list is in the game, under „Lizenzen & Quellen“ and on every Codex card. Most sources are in German.',
+    sourcesNote: 'You’ll find more sources in the game under “Lizenzen & Quellen” and in the Codex. Most are in German.',
   },
 
   play: {
@@ -254,22 +254,22 @@ export default {
         ['Dodge', '<kbd>Space</kbd>'],
         ['Bannlicht', 'right mouse button or <kbd>G</kbd>'],
         ['Lantern', '<kbd>L</kbd>'],
-        ['Balsam, heals', '<kbd>H</kbd>'],
+        ['Heal with Balsam', '<kbd>H</kbd>'],
         ['Shift era, hold to return to the spring', '<kbd>Q</kbd>'],
         ['Map', '<kbd>M</kbd>'],
-        ['Pause, save', '<kbd>Esc</kbd>'],
+        ['Open the pause menu', '<kbd>Esc</kbd>'],
       ],
-      note: 'The combat keys only arrive with the time travel. The game explains each key when you need it.',
+      note: 'These are the default bindings. Combat controls become available after the first time shift. You can save from the pause menu.',
     },
     touch: {
       heading: 'Touch',
-      text: 'On phones and tablets you play in landscape: a stick to walk, swipe to look, tap to talk. Stance, phone, era shift and pause have buttons of their own, and the survey tools sit under „Erkunden“.',
+      text: 'On phones and tablets you play in landscape: a stick to walk, swipe to look, tap to talk. Stance, phone, era shift and pause have buttons of their own, and the survey tools sit under “Erkunden”.',
     },
     browser: {
       heading: 'What your browser needs',
       items: [
         'A current browser with WebGL 2. Tested in Chrome; Edge and Firefox should work, Safari is untested.',
-        'A dedicated or a recent integrated GPU. On weak hardware the game lowers its quality by itself.',
+        'A dedicated or recent integrated GPU is recommended. On weak hardware the game lowers its quality by itself.',
         'About 55 MB for the whole game. Terrain and models load per area and era.',
         'Your progress is saved in the browser’s local storage. Gamepads are not supported yet.',
       ],
@@ -280,7 +280,7 @@ export default {
     heading: 'Open to anyone who wants to build',
     paras: [
       'Karlsberg Quest is a free project. The code and the project’s own writing are under the MIT licence; third-party 3D models and textures are CC0. The game is built with Vite, TypeScript and three.js.',
-      'Open community tasks and reported bugs live in the repository as Markdown files. The contributing guide covers setup, rules and the way to a pull request. The guide is in English; everything the player sees in the game is German.',
+      'The repository lists open tasks for contributors. The English-language guide explains how to set up the project and submit a pull request. Use the repository’s issue forms to report bugs.',
     ],
     links: [
       { text: 'Browse the source', key: 'repo' },
@@ -291,19 +291,19 @@ export default {
   },
 
   faq: {
-    heading: 'Questions people ask',
+    heading: 'Frequently asked questions',
     items: [
-      {
-        q: 'Is there an English version of the game?',
-        a: 'No. The game’s text and voices are German. This page exists in English; the game does not.',
-      },
       {
         q: 'Does it cost anything?',
         a: 'No. There is no shop, no in-game currency and no account. The game is a static website, and everything runs in your browser.',
       },
       {
         q: 'How long does it take?',
-        a: 'About two hours for the five chapters. You can save from the pause menu at any time and pick up later with „Weiter“ (continue).',
+        a: 'The design estimates two to three hours for the five chapters. Save from the pause menu and select “Weiter” (Continue) to pick up where you left off.',
+      },
+      {
+        q: 'Is there an English version of the game?',
+        a: 'No. The game’s text and voices are German. This page exists in English; the game does not.',
       },
       {
         q: 'Does it run on a phone?',
@@ -315,11 +315,11 @@ export default {
       },
       {
         q: 'Is this history or fiction?',
-        a: 'Both, and the game always says which is which. What is documented sits in the Codex with its source. What is invented carries the label „Fiktion“. The spectres and the frame story are made up; there is no documented ghost or treasure legend for the Karlsberg.',
+        a: 'Both, and the game always says which is which. What is documented sits in the Codex with its source. What is invented carries the label “Fiktion”. The spectres and the framing story are fictional.',
       },
       {
         q: 'Who is it for?',
-        a: 'Adults and teenagers from 16. A content note comes before the start: there are frights, fights against invented spectres, a chase by the pack and a scene in a burning building. Violence against people is only implied, and no blood is shown. The settings offer a gentle mode („Sanfter Modus“) and a reduced-motion option.',
+        a: 'The game’s content note recommends it for ages 16 and up. A content note comes before the start: there are frights, fights against invented spectres, a chase by the pack and a scene in a burning building. Violence against people is only implied, and no blood is shown. The settings offer a gentle mode (“Sanfter Modus”) and a reduced-motion option.',
       },
       {
         q: 'Who makes it?',
@@ -379,6 +379,7 @@ export default {
     sections: {
       pictures: {
         heading: 'Pictures and videos',
+        icon: 'Lantern icon from the game, © 2026 Karlsberg Quest contributors.',
         paras: [
           'All pictures and videos on this site were captured in the game, on its highest graphics tier. The game’s code and own content are under the MIT licence, © 2026 Karlsberg Quest contributors.',
         ],
@@ -392,16 +393,17 @@ export default {
       data: {
         heading: 'Terrain, maps, paths',
         items: [
-          ['Terrain, vegetation height, point cloud and historic maps', '© GeoBasis-DE/LVGL-SL (2026), data processed', 'Data licence Germany – attribution – version 2.0', 'https://www.govdata.de/dl-de/by-2-0'],
+          ['Terrain, vegetation height and point cloud', '© GeoBasis-DE/LVGL-SL (2026), data processed', 'Data licence Germany – attribution – version 2.0', 'https://www.govdata.de/dl-de/by-2-0'],
+          ['Historic maps', 'Geoportal Saarland, © GeoBasis-DE/LVGL-SL (2026), data processed', 'Data licence Germany – attribution – version 2.0', 'https://www.govdata.de/dl-de/by-2-0'],
           ['Paths, water and places', '© OpenStreetMap contributors', 'ODbL 1.0', 'https://www.openstreetmap.org/copyright'],
-          ['3D models and textures', 'Poly Haven, poly.pizza (Kenney, Quaternius and others), own models', 'CC0 1.0; every file is listed in the game’s LICENSES.json', 'LICENSES'],
+          ['3D models and textures', 'Poly Haven, poly.pizza (Kenney, Quaternius and others)', 'CC0 1.0; every file is listed in the game’s LICENSES.json', 'LICENSES'],
         ],
       },
       trailer: {
         heading: 'Trailer: music, voice, sounds',
         music: 'Music',
         voice: 'Voice',
-        voiceText: 'Quirin Laub, the talking compass: recordings from the game. The voice is synthetic (MOSS-TTS-v1.5), not a real person, and is CC0 1.0.',
+        voiceText: 'Quirin Laub, the talking compass: recordings from the game. The recordings were synthesised with OpenMOSS’s MOSS-TTS-v1.5 and are licensed CC0 1.0. The voice model is licensed Apache-2.0.',
         sounds: 'Sounds',
         soundsIntro: 'All CC0 1.0, from Freesound:',
         gameSounds: 'The hunting horn, the pack, the era shift and the collapse were recorded from the game itself, which synthesises its sound at runtime (MIT, like the game’s code).',
@@ -423,14 +425,14 @@ export default {
       title: 'Legal notice',
       metaTitle: 'Legal notice – Karlsberg Quest',
       intro:
-        'There is no legal notice here yet. Whoever publishes this site has to enter the details below. The list is a reminder, not legal advice; the German page („Impressum“) is the one that counts under German law.',
+        'The site operator will add the provider’s details here.',
       todoHeading: 'For the operator to fill in',
       todo: [
-        'Name and postal address of the provider (section 5 of the German Digital Services Act, DDG). A PO box is not enough.',
+        'Provider’s name and postal address.',
         'A way to make contact quickly by electronic means, usually an e-mail address.',
         'For an association or a company: legal form, authorised representatives, register and registration number.',
-        'If the site carries journalistic or editorial content: the person responsible under section 18(2) of the Interstate Media Treaty (MStV).',
-        'Have it checked whether a private, non-commercial project needs a legal notice at all.',
+        'If applicable, the person responsible for editorial content.',
+        'Confirm which details are required for this site.',
       ],
       knownHeading: 'What is already certain about this site',
       known: [
@@ -446,11 +448,11 @@ export default {
         'There is no privacy policy here yet. Whoever publishes this site has to write one, or have one written. The list below names what belongs in it and what can be said about the site technically.',
       todoHeading: 'For the operator to fill in',
       todo: [
-        'Name and contact details of the controller (Article 13 GDPR).',
+        'Name and contact details of the data controller.',
         'The hosting provider, which access data it logs (such as IP address, time, requested file), on what legal basis and for how long.',
         'Whether a data processing agreement with the hosting provider is in place, and whether data is transferred to a third country.',
         'The rights of data subjects (access, rectification, erasure, restriction, objection, complaint to a supervisory authority).',
-        'A note on the link to the game: it is hosted on another domain by another provider, whose privacy policy applies there.',
+        'Information about the external link to the game.',
       ],
       knownHeading: 'What is technically certain (as of the source code)',
       known: [

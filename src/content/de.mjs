@@ -18,7 +18,6 @@ export default {
     ogTitle: 'Karlsberg Quest',
     ogDescription:
       'Ein Schloss, das 1793 abbrannte, und ein Wald, der sich erinnert. Kostenloses 3D-Action-Rollenspiel im Browser, auf dem echten Gelände des Karlsbergs bei Homburg.',
-    ogImageAlt: 'Karlsberg Quest: das Schloss auf dem Karlsberg in einer Winternacht, alle Fenster erleuchtet.',
   },
 
   nav: {
@@ -43,31 +42,30 @@ export default {
     playNote: 'Ein Action-Rollenspiel in 3D. Läuft direkt im Browser: kostenlos, ohne Konto, ohne Installation.',
     trailer: 'Trailer ansehen',
     pause: 'Hintergrundvideo anhalten',
-    resume: 'Hintergrundvideo abspielen',
   },
 
   intro: {
     heading: 'Was Karlsberg Quest ist',
     sentences: [
       'Karlsberg Quest ist ein Action-Rollenspiel in 3D, das im Browser läuft, kostenlos und quelloffen.',
-      'Du gehst an einem Novembernachmittag mit einer Führung über den Karlsberg, berührst an der Karlsbergquelle das Wasser und stehst im Sommer 1789 vor einem Schloss, das es nicht mehr gibt.',
+      'Du nimmst an einem Novembernachmittag an einer Führung über den Karlsberg teil, berührst an der Karlsbergquelle das Wasser und stehst im Sommer 1789 vor einem Schloss, das es nicht mehr gibt.',
       'Von dort führt die Geschichte durch die Nacht der Flucht und den Tag des Brandes bis in die Ruine von 1796: mit Aufträgen von den Leuten, die du triffst, mit Kämpfen gegen erfundene Spukgestalten und mit einer Meute, die nie abgeblasen wurde.',
     ],
     factsTitle: 'Steckbrief',
     facts: [
-      ['Spielzeit', 'etwa zwei Stunden'],
+      ['Spielzeit', 'laut Spielkonzept etwa zwei bis drei Stunden'],
       ['Umfang', 'fünf Kapitel, drei Enden'],
-      ['Sprache', 'Deutsch, Text und Stimmen'],
+      ['Sprache', 'Texte und Stimmen auf Deutsch'],
       ['Gespielt wird', 'im Browser, mit Tastatur und Maus oder per Touch im Querformat'],
-      ['Preis', 'keiner'],
+      ['Preis', 'kostenlos'],
       ['Lizenz', 'Open Source, Code unter MIT'],
-      ['Ab', '16 Jahren, laut Inhaltshinweis im Spiel'],
+      ['Altersempfehlung', 'ab 16 Jahren laut Inhaltshinweis im Spiel'],
     ],
   },
 
   journey: {
     heading: 'Fünf Zeiten, ein Berg',
-    lead: 'Jede Epoche ist derselbe Ort, noch einmal gesehen. Die Reise beginnt und endet an der Karlsbergquelle.',
+    lead: 'An der Karlsbergquelle unterhalb des Schlosses beginnt die Zeitreise. In jeder Epoche kehrst du an denselben Ort zurück.',
     chapter: 'Kapitel',
     eras: [
       {
@@ -77,7 +75,7 @@ export default {
         wide: 'eraHeute',
         detail: 'eraHeuteDetail',
         body: [
-          'Treffpunkt ist der Wanderparkplatz am Waldrand. Eine Gruppe von fünfzehn Leuten geht los: über den Felsenpfad, am Karlsbergweiher entlang, hinauf zur Karlsbergquelle. Unterwegs lernst du gehen, zuhören, schleichen und fotografieren. Gekämpft wird hier nicht.',
+          'Treffpunkt ist der Wanderparkplatz am Waldrand. Eine Gruppe von fünfzehn Leuten geht los: über den Felsenpfad, am Karlsbergweiher entlang, hinauf zur Karlsbergquelle. Unterwegs lernst du, wie du dich bewegst, zuhörst, schleichst und fotografierst. Gekämpft wird hier nicht.',
           'Zwischen den Buchen stehen eine Ricke und ihr Kitz. Zwei Hunde rennen bellend ins Unterholz. Am Weiher leiht dir die Försterin Marlene ihren Messstab. An der Quelle geht die Gruppe voraus, und im Trog liegt eine Bussole aus Messing. Sie spricht.',
         ],
         notes: [
@@ -92,12 +90,13 @@ export default {
         wide: 'era1789',
         detail: 'era1789Detail',
         body: [
-          'Eine Berührung, und der Bach läuft rückwärts. Der Wald weicht einem offenen Berg. Oben steht das Schloss auf seiner Höhe: helle Fassaden, Fahnen am Tor und ein Hof, der mehr kostet, als das Land einnimmt.',
+          'Eine Berührung, und der Bach läuft rückwärts. Der Wald weicht einem offenen Berg. Oben steht das Schloss auf seiner Höhe: helle Fassaden, Fahnen am Tor und der Betrieb eines kostspieligen Hofs.',
           'Du besorgst dir einen Rock, um nicht aufzufallen. Du hörst Hanne zu, der Witwe eines Steinhauers, die auf den Lohn ihres Mannes wartet. In der Dämmerung gehst du in die Karlslust, wo die Menagerie steht, und hörst die Meute zum ersten Mal.',
         ],
         notes: [
-          { label: 'Fakt', text: 'Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Das Herzogtum nahm im Jahr etwa 800 000 ein.' },
-          { label: 'Fiktion', text: 'Hanne. Das Schloss im Spiel ist eine Rekonstruktion, also eine Hypothese.' },
+          { label: 'Fakt', text: 'Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Die Einleitung zu Mannlichs Erinnerungen nennt rund 800 000 Gulden Jahreseinnahmen für das Herzogtum.' },
+          { label: 'Fiktion', text: 'Hanne ist erfunden.' },
+          { label: 'Hypothese', text: 'Das Schloss im Spiel ist eine Rekonstruktion.' },
         ],
       },
       {
@@ -138,7 +137,7 @@ export default {
         detail: 'era1796Detail',
         body: [
           'Die Ruine hat kein Dach mehr, im Hof stehen Karren. Homburg holt sich die Steine, so wie sich das Schloss einst die Steine der Hohenburg geholt hat. Während du suchst, lösen sich Mauern auf, und aus dem Schutt erhebt sich etwas Großes.',
-          'Am Ende läufst du nicht mehr weg. Du stellst dich der Meute und entscheidest, was aus der Chronik wird: ins Museum, ins Feuer, oder du behältst sie. Danach wartet die Führung auf dem Plateau, mit Kuchen, Glühwein und Lichterkette.',
+          'Am Ende läufst du nicht mehr weg. Du stellst dich der Meute und entscheidest, was aus der Chronik wird. Du gibst sie ins Museum, verbrennst sie oder behältst sie. Danach wartet die Führung auf dem Plateau, mit Kuchen, Glühwein und Lichterkette.',
         ],
         notes: [
           { label: 'Fakt', text: 'Anfang des 19. Jahrhunderts war das Schloss bis auf die Fundamente abgetragen. Für seinen Bau hatte man Steine aus den Trümmern der Hohenburg geholt.' },
@@ -154,11 +153,11 @@ export default {
       {
         slot: 'doWalk',
         title: 'Gehen',
-        text: 'Das Gelände ist echt: ein Geländemodell aus den offenen Laserscan-Daten des Saarlands, ein Messpunkt pro Meter. Wege, Weiher und Quelle liegen dort, wo du sie auch draußen findest.',
+        text: 'Das Gelände ist echt: ein Geländemodell aus den offenen Laserscan-Daten des Saarlands, ein Raster von 1 m. Wege, Weiher und Quelle liegen dort, wo du sie auch draußen findest.',
       },
       {
         title: 'Fotografieren',
-        text: 'Im Heute hast du dein Handy dabei. Gute Fotos füllen ein Album und schalten Karten im Codex frei. In der Vergangenheit hast du kein Netz.',
+        text: 'In der Gegenwart hast du ein Handy dabei. Gute Fotos landen im Album und können Karten im Codex freischalten.',
       },
       {
         slot: 'doSneak',
@@ -168,7 +167,7 @@ export default {
       {
         slot: 'doFight',
         title: 'Kämpfen',
-        text: 'Der Messstab schlägt zu; hältst du den Angriff, wird ein Wuchthieb daraus. Mit einer Rolle weichst du aus. Das Bannlicht der Laterne öffnet, was sonst verschlossen bleibt. Alle Gegner sind erfunden: Nebellinge, Mahnbriefe, Steinfresser und vier große, darunter ein Schuldbuch, groß wie eine Tür.',
+        text: 'Du kämpfst mit dem Messstab. Hältst du die Angriffstaste gedrückt, führst du einen Wuchthieb aus. Mit einer Rolle weichst du aus. Das Bannlicht der Laterne macht manche Gegner verwundbar, etwa das riesige Schuldbuch. Auch Nebellinge, Mahnbriefe und Steinfresser sind erfunden.',
       },
       {
         slot: 'doChoose',
@@ -182,11 +181,12 @@ export default {
     heading: 'Der Trailer',
     play: 'Trailer abspielen',
     note: (duration, big, small) =>
-      `${duration} Minuten, mit Ton. Untertitel lassen sich im Player einschalten. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest: ${big} MB, auf kleinen Bildschirmen ${small} MB.`,
+      `Laufzeit ${duration}, mit deutschem Ton und deutschen Untertiteln. Die kleinere Fassung hat ${small} MB, die größere ${big} MB.`,
+    description: 'Eine Wandergruppe zieht durch den Herbstwald zur Karlsbergquelle. Aus dem Brunnentrog spricht Quirin Laub, eine Bussole aus Messing. Das Wasser führt in den Sommer 1789 zum Schloss. Es folgen eine verschneite Nacht mit einer geisterhaften Meute, das brennende Schloss und ein Kampf in der Ruine von 1796. Zum Schluss kehrt der Film zur Quelle zurück und zeigt den Titel des Spiels.',
     music: 'Musik: „The Leviathan“ von Eldritch Grim, CC0.',
     allCredits: 'Alle Nachweise',
     fallback: 'Dein Browser spielt das Video nicht ab.',
-    download: 'Trailer herunterladen (MP4)',
+    download: 'Trailer in 1080p herunterladen (MP4)',
     label: 'Trailer zu Karlsberg Quest',
   },
 
@@ -202,7 +202,7 @@ export default {
     legend: [
       {
         label: 'Fakt',
-        text: 'Belegt, mit Quelle. Im Codex des Spiels stehen 48 Karten, jede mit Etikett und Quellenangabe.',
+        text: 'Belegt, mit Quelle. Im Codex des Spiels findest du Karten mit Quellenangaben zu historischen Ereignissen und Orten.',
       },
       {
         label: 'Strittig',
@@ -226,7 +226,7 @@ export default {
       { text: 'Wikipedia: Schloss Karlsberg', href: 'https://de.wikipedia.org/wiki/Schloss_Karlsberg' },
       { text: 'J. Schwan, „Schloss Carlsberg bei Homburg-Saar“, Burgen und Schlösser 53 (2012)', href: 'https://journals.ub.uni-heidelberg.de/index.php/bus/article/download/53625/47240' },
     ],
-    sourcesNote: 'Die vollständige Liste steht im Spiel unter „Lizenzen & Quellen“ und an jeder Codex-Karte.',
+    sourcesNote: 'Weitere Quellen findest du im Spiel unter „Lizenzen & Quellen“ und in den Codex-Karten.',
   },
 
   play: {
@@ -241,17 +241,17 @@ export default {
         ['Umsehen', 'Maus'],
         ['Sprechen, benutzen', '<kbd>E</kbd>'],
         ['Schleichen', '<kbd>C</kbd>'],
-        ['Handykamera (im Heute)', '<kbd>N</kbd>'],
+        ['Handykamera (in der Gegenwart)', '<kbd>N</kbd>'],
         ['Angriff, halten für den Wuchthieb', 'linke Maustaste oder <kbd>K</kbd>'],
         ['Ausweichen', '<kbd>Leertaste</kbd>'],
         ['Bannlicht', 'rechte Maustaste oder <kbd>G</kbd>'],
         ['Laterne', '<kbd>L</kbd>'],
-        ['Balsam, heilt', '<kbd>H</kbd>'],
+        ['Heilen mit Balsam', '<kbd>H</kbd>'],
         ['Zeitwechsel, halten für die Rückkehr zur Quelle', '<kbd>Q</kbd>'],
         ['Karte', '<kbd>M</kbd>'],
-        ['Pause, speichern', '<kbd>Esc</kbd>'],
+        ['Pausenmenü öffnen', '<kbd>Esc</kbd>'],
       ],
-      note: 'Die Kampftasten kommen erst mit der Zeitreise dazu. Das Spiel erklärt jede Taste, wenn du sie brauchst.',
+      note: 'Die Tabelle zeigt die Standardbelegung. Die Kampftasten kommen nach dem ersten Zeitsprung dazu. Du speicherst im Pausenmenü.',
     },
     touch: {
       heading: 'Touch',
@@ -261,7 +261,7 @@ export default {
       heading: 'Was dein Browser braucht',
       items: [
         'Einen aktuellen Browser mit WebGL 2. Getestet ist Chrome; Edge und Firefox sollten laufen, Safari ist ungetestet.',
-        'Eine eigene oder eine neuere integrierte Grafikkarte. Auf schwacher Hardware senkt das Spiel die Qualität von selbst.',
+        'Eine dedizierte oder neuere integrierte Grafikkarte wird empfohlen. Auf schwacher Hardware senkt das Spiel die Qualität von selbst.',
         'Etwa 55 MB für das ganze Spiel. Gelände und Modelle laden je Gebiet und Epoche nach.',
         'Der Spielstand liegt im lokalen Speicher deines Browsers. Gamepads werden noch nicht unterstützt.',
       ],
@@ -272,7 +272,7 @@ export default {
     heading: 'Offen für alle, die mitbauen wollen',
     paras: [
       'Karlsberg Quest ist ein freies Projekt. Der Code und die eigenen Texte stehen unter der MIT-Lizenz, die 3D-Modelle und Texturen Dritter sind CC0. Gebaut ist das Spiel mit Vite, TypeScript und three.js.',
-      'Offene Aufgaben für die Community und gemeldete Fehler liegen als Markdown-Dateien im Repository. Die Anleitung erklärt Einrichtung, Regeln und den Weg zum Pull Request. Sie ist auf Englisch; alles, was man im Spiel sieht, ist Deutsch.',
+      'Im Repository findest du offene Aufgaben für die Community. Die englische Anleitung erklärt die Einrichtung und wie du einen Pull Request einreichst. Fehler kannst du über das Formular im Repository melden.',
     ],
     links: [
       { text: 'Quellcode ansehen', key: 'repo' },
@@ -291,7 +291,7 @@ export default {
       },
       {
         q: 'Wie lange dauert ein Durchgang?',
-        a: 'Etwa zwei Stunden für die fünf Kapitel. Du kannst jederzeit über das Pausenmenü speichern und später mit „Weiter“ fortsetzen.',
+        a: 'Für die fünf Kapitel sind etwa zwei bis drei Stunden vorgesehen. Im Pausenmenü kannst du speichern und später über „Weiter“ fortsetzen.',
       },
       {
         q: 'Gibt es das Spiel auch auf Englisch?',
@@ -307,11 +307,11 @@ export default {
       },
       {
         q: 'Ist das Geschichte oder erfunden?',
-        a: 'Beides, und das Spiel sagt immer, was was ist. Belegtes steht mit Quelle im Codex. Erfundenes trägt das Etikett „Fiktion“. Die Spukgestalten und die Rahmenhandlung sind erfunden; eine belegte Geister- oder Schatzsage gibt es für den Karlsberg nicht.',
+        a: 'Beides, und das Spiel sagt immer, was was ist. Belegtes steht mit Quelle im Codex. Erfundenes trägt das Etikett „Fiktion“. Die Spukgestalten und die Rahmenhandlung sind erfunden.',
       },
       {
         q: 'Für wen ist das Spiel gedacht?',
-        a: 'Für Erwachsene und Jugendliche ab 16. Vor dem Start steht ein Inhaltshinweis: Es gibt Schreckmomente, Kämpfe gegen erfundene Spukgestalten, eine Verfolgung durch die Meute und eine Szene in einem brennenden Gebäude. Gewalt gegen Menschen wird nur angedeutet, Blut ist nicht zu sehen. In den Einstellungen gibt es einen sanften Modus und die Option „Weniger Bewegung“.',
+        a: 'Für Erwachsene und Jugendliche ab 16 Jahren, laut Inhaltshinweis im Spiel. Vor dem Start steht ein Inhaltshinweis: Es gibt Schreckmomente, Kämpfe gegen erfundene Spukgestalten, eine Verfolgung durch die Meute und eine Szene in einem brennenden Gebäude. Gewalt gegen Menschen wird nur angedeutet, Blut ist nicht zu sehen. In den Einstellungen gibt es einen sanften Modus und die Option „Weniger Bewegung“.',
       },
       {
         q: 'Wer steckt dahinter?',
@@ -371,6 +371,7 @@ export default {
     sections: {
       pictures: {
         heading: 'Bilder und Videos',
+        icon: 'Laternen-Symbol aus dem Spiel, © 2026 Karlsberg Quest contributors.',
         paras: [
           'Alle Bilder und Videos dieser Seite sind Aufnahmen aus dem Spiel, in seiner höchsten Grafikstufe. Der Code und die eigenen Inhalte des Spiels stehen unter der MIT-Lizenz, © 2026 Karlsberg Quest contributors.',
         ],
@@ -384,16 +385,17 @@ export default {
       data: {
         heading: 'Gelände, Karten, Wege',
         items: [
-          ['Gelände, Vegetationshöhe, Punktwolke und historische Karten', '© GeoBasis-DE/LVGL-SL (2026), Daten verändert', 'Datenlizenz Deutschland – Namensnennung – Version 2.0', 'https://www.govdata.de/dl-de/by-2-0'],
+          ['Gelände, Vegetationshöhe und Punktwolke', '© GeoBasis-DE/LVGL-SL (2026), Daten verändert', 'Datenlizenz Deutschland – Namensnennung – Version 2.0', 'https://www.govdata.de/dl-de/by-2-0'],
+          ['Historische Karten', 'Geoportal Saarland, © GeoBasis-DE/LVGL-SL (2026), Daten verändert', 'Datenlizenz Deutschland – Namensnennung – Version 2.0', 'https://www.govdata.de/dl-de/by-2-0'],
           ['Wege, Gewässer und Orte', '© OpenStreetMap-Mitwirkende', 'ODbL 1.0', 'https://www.openstreetmap.org/copyright'],
-          ['3D-Modelle und Texturen', 'Poly Haven, poly.pizza (Kenney, Quaternius und andere), eigene Modelle', 'CC0 1.0; jede Datei steht in der LICENSES.json des Spiels', 'LICENSES'],
+          ['3D-Modelle und Texturen', 'Poly Haven, poly.pizza (Kenney, Quaternius und andere)', 'CC0 1.0; jede Datei steht in der LICENSES.json des Spiels', 'LICENSES'],
         ],
       },
       trailer: {
         heading: 'Trailer: Musik, Stimme, Geräusche',
         music: 'Musik',
         voice: 'Stimme',
-        voiceText: 'Quirin Laub, die sprechende Bussole: Aufnahmen aus dem Spiel. Die Stimme ist synthetisch erzeugt (MOSS-TTS-v1.5), keine reale Person, und steht unter CC0 1.0.',
+        voiceText: 'Quirin Laub, die sprechende Bussole: Aufnahmen aus dem Spiel. Die mit MOSS-TTS-v1.5 von OpenMOSS erzeugten Aufnahmen stehen unter CC0 1.0. Das Sprachmodell steht unter Apache-2.0.',
         sounds: 'Geräusche',
         soundsIntro: 'Alle unter CC0 1.0, von Freesound:',
         gameSounds: 'Jagdhorn, Meute, Zeitwechsel und Einsturz sind aus dem Spiel selbst aufgenommen, das seinen Ton zur Laufzeit erzeugt (MIT, wie der Code des Spiels).',
@@ -415,14 +417,14 @@ export default {
       title: 'Impressum',
       metaTitle: 'Impressum – Karlsberg Quest',
       intro:
-        'Hier steht noch kein Impressum. Wer diese Seite veröffentlicht, muss die folgenden Angaben selbst eintragen. Die Liste ist eine Gedächtnisstütze und keine Rechtsberatung.',
+        'Der Betreiber ergänzt hier die Angaben zum Anbieter.',
       todoHeading: 'Vom Betreiber einzutragen',
       todo: [
-        'Name und ladungsfähige Anschrift des Anbieters (§ 5 DDG). Ein Postfach genügt nicht.',
+        'Name und Anschrift des Anbieters.',
         'Kontakt für eine schnelle elektronische Kontaktaufnahme, in der Regel eine E-Mail-Adresse.',
         'Bei einem Verein oder einer Gesellschaft: Rechtsform, Vertretungsberechtigte, Register und Registernummer.',
-        'Falls die Seite journalistisch-redaktionelle Inhalte enthält: die verantwortliche Person nach § 18 Abs. 2 MStV.',
-        'Prüfen lassen, ob für ein privates, nicht geschäftsmäßiges Projekt überhaupt eine Impressumspflicht besteht.',
+        'Gegebenenfalls die verantwortliche Person für redaktionelle Inhalte.',
+        'Prüfen, welche Angaben für diese Seite erforderlich sind.',
       ],
       knownHeading: 'Was über diese Seite schon feststeht',
       known: [
@@ -438,11 +440,11 @@ export default {
         'Hier steht noch keine Datenschutzerklärung. Wer diese Seite veröffentlicht, muss sie selbst schreiben oder schreiben lassen. Die Liste unten nennt, was hinein gehört und was sich technisch über diese Seite sagen lässt.',
       todoHeading: 'Vom Betreiber einzutragen',
       todo: [
-        'Name und Kontaktdaten des Verantwortlichen (Art. 13 DSGVO).',
+        'Name und Kontaktdaten des Verantwortlichen.',
         'Der Hosting-Anbieter, welche Zugriffsdaten er protokolliert (etwa IP-Adresse, Zeitpunkt, abgerufene Datei), auf welcher Rechtsgrundlage und wie lange.',
         'Ob mit dem Hosting-Anbieter ein Vertrag zur Auftragsverarbeitung besteht und ob Daten in ein Drittland übermittelt werden.',
         'Die Rechte der Betroffenen (Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Beschwerde bei einer Aufsichtsbehörde).',
-        'Ein Hinweis zum Link auf das Spiel: Es liegt auf einer anderen Domain bei einem anderen Anbieter; dort gilt dessen Datenschutzerklärung.',
+        'Informationen zum externen Link auf das Spiel.',
       ],
       knownHeading: 'Was technisch feststeht (Stand des Quelltexts)',
       known: [
