@@ -151,8 +151,8 @@ to about 29 KiB with gzip):
 
 | | First load, still hero | With the hero loop | "Was du tust", when scrolled through |
 | --- | --- | --- | --- |
-| 1280 px wide, 1× | 480 KiB, 11 requests | + 3.7 MB (1080p) | + 3.8 MB of clips (720p), 140 KiB of first frames |
-| 390 px wide, 3× | 642 KiB, 11 requests | + 1.6 MB (720p) | + 2.8 MB of clips (540p), 314 KiB of first frames |
+| 1280 px wide, 1× | 482 KiB, 11 requests | + 3.7 MB (1080p) | + 3.8 MB of clips (720p), 140 KiB of first frames |
+| 390 px wide, 3× | 644 KiB, 11 requests | + 1.6 MB (720p) | + 2.8 MB of clips (540p), 222 KiB of first frames |
 
 On a dense laptop screen (1280 px wide, 2×) the walking band takes its 1080p file, so the clips
 come to about 5.5 MB there instead of 3.8 MB.
