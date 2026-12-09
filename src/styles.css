@@ -606,6 +606,26 @@ a:hover {
   }
 }
 
+/* Landscape screens between tablet and laptop (1024 px and the like): a narrower legend keeps
+   its place beside the text instead of dropping under it and pushing the hero past the fold. */
+@media (min-aspect-ratio: 4/5) and (min-width: 54rem) and (max-width: 74.99rem) {
+  .hero__text {
+    column-gap: 2rem;
+  }
+  .hero__say {
+    flex-basis: 22rem;
+  }
+  .hero__legend {
+    flex-basis: 21rem;
+  }
+  .hero__facts > div {
+    padding-inline: 0.75rem;
+  }
+  .hero__facts dd {
+    font-size: 1.0625rem;
+  }
+}
+
 /* short landscape screens (a phone on its side): one-line title, tighter text */
 @media (min-aspect-ratio: 4/5) and (max-height: 32rem) {
   .hero h1 {
@@ -1367,6 +1387,25 @@ a:hover {
   .trailer h2,
   .trailer__foot {
     padding-inline: var(--gutter);
+  }
+}
+/* short screens (a phone on its side): less air above the frame and no floor on its width, so
+   the jump from the hero still shows the whole film with its controls */
+@media (max-height: 32rem) and (min-aspect-ratio: 4/3) {
+  .trailer {
+    padding-top: 0.5rem;
+  }
+  .trailer h2 {
+    margin-bottom: 0.6rem;
+  }
+  .trailer__stage {
+    --room: calc(100vh - var(--bar-h) - 5rem);
+    --room: calc(100svh - var(--bar-h) - 5rem);
+    width: min(100% - 2 * var(--gutter), var(--room) * 16 / 9);
+  }
+  .trailer h2,
+  .trailer__foot {
+    padding-inline: 0;
   }
 }
 /* 16:9, like the file. The film letterboxes its scenes in the past by itself; the poster is a
