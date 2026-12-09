@@ -1,106 +1,226 @@
 #!/usr/bin/env node
-// Checks the built pages in `site/` without a browser. No dependencies.
-//
-//   node scripts/check.mjs
-//
-// - nothing is loaded from another host (links to other sites are fine, resources are not)
-// - every local file a page points to exists, and every in-page anchor has a target
-// - every picture has alt, width and height; the hero picture is not lazy, the others are
-// - each page has lang, title, description, canonical and the three hreflang alternates
-// - one h1 per page, no skipped heading levels
-// - no placeholder left on a content page; the palace attribution line where the palace is shown
+// Checks the generated static pages and their local dependencies without a browser.
 
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import de from '../src/content/de.mjs';
+import en from '../src/content/en.mjs';
+import { attribution, heroLoops, slots, trailer } from '../src/media.mjs';
 
-const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
-const pages = [];
-(function walk(dir) {
-  for (const name of readdirSync(dir)) {
-    const file = join(dir, name);
-    if (statSync(file).isDirectory()) walk(file);
-    else if (name.endsWith('.html')) pages.push(file);
-  }
-})(site);
+const root = fileURLToPath(new URL('../', import.meta.url));
+const site = join(root, 'site');
+const cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
+const publicBase = new URL(cfg.siteUrl.replace(/\/$/, '') + '/');
+const previewBase = new URL('https://preview.invalid/project/');
+const pages = new Map([
+  ['', { c: de, other: 'en/' }],
+  ['en/', { c: en, other: '' }],
+  ['404.html', { c: de, noindex: true }],
+]);
+for (const kind of ['credits', 'imprint', 'privacy']) {
+  const deSlug = kind === 'credits' ? de.credits.slug : de.legal[kind].slug;
+  const enSlug = kind === 'credits' ? en.credits.slug : en.legal[kind].slug;
+  pages.set(`${deSlug}/`, { c: de, other: `en/${enSlug}/`, noindex: kind !== 'credits' });
+  pages.set(`en/${enSlug}/`, { c: en, other: `${deSlug}/`, noindex: kind !== 'credits' });
+}
 
 let errors = 0;
 const fail = (page, message) => {
   errors += 1;
-  console.error(`x ${relative(site, page)}: ${message}`);
+  console.error(`x ${page || 'index.html'}: ${message}`);
 };
-const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g)].slice(1).map((m) => [m[1], m[2] ?? m[3] ?? '']));
-const isExternal = (u) => /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(u);
-const localExists = (page, u) => {
-  const clean = u.split(/[?#]/)[0];
-  if (!clean) return true;
-  let target = join(dirname(page), clean);
-  if (clean.endsWith('/')) target = join(target, 'index.html');
-  return existsSync(target);
-};
-
-for (const page of pages) {
-  const html = readFileSync(page, 'utf8');
-  const tags = [...html.matchAll(/<([a-z][a-z0-9]*)\b[^>]*>/gi)].map((m) => ({ name: m[1].toLowerCase(), a: attrs(m[0]), raw: m[0] }));
-  const ids = new Set(tags.map((t) => t.a.id).filter(Boolean));
-
-  if (!/<html lang="(de|en)">/.test(html)) fail(page, 'missing <html lang>');
-  if (!/<title>[^<]{10,}<\/title>/.test(html)) fail(page, 'missing or short <title>');
-  for (const need of ['name="description"', 'rel="canonical"', 'hreflang="de"', 'hreflang="en"', 'hreflang="x-default"', 'name="viewport"']) {
-    if (!html.includes(need)) fail(page, `missing ${need}`);
+if (cfg.gameUrl !== 'https://schloss-karlsberg.github.io/karlsberg-quest/' ||
+    cfg.repoUrl !== 'https://github.com/schloss-karlsberg/karlsberg-quest') {
+  fail('site.config.json', 'incorrect game or repository URL');
+}
+const attr = (raw) => Object.fromEntries([...raw.matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g)]
+  .slice(1).map((m) => [m[1].toLowerCase(), m[2] ?? m[3] ?? '']));
+const decode = (s) => s.replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+const filename = (path) => path.endsWith('/') || path === '' ? `${path}index.html` : path;
+const localFiles = new Map();
+const voidTags = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
+const parse = (html, path) => {
+  const tags = [];
+  const stack = [];
+  for (const [raw, closing, name] of html.matchAll(/<(\/?)([a-z][a-z0-9:-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
+    if (closing) {
+      if (stack.pop() !== name) fail(path, `mismatched closing tag </${name}>`);
+    } else {
+      tags.push({ name, a: attr(raw), raw });
+      if (!voidTags.has(name) && !(raw.endsWith('/>') && stack.includes('svg'))) stack.push(name);
+    }
   }
-  const h1 = tags.filter((t) => t.name === 'h1').length;
-  if (h1 !== 1) fail(page, `${h1} <h1> elements`);
+  if (stack.length) fail(path, `unclosed elements: ${stack.join(', ')}`);
+  const ids = tags.map(({ a }) => a.id).filter(Boolean);
+  if (ids.length !== new Set(ids).size) fail(path, 'duplicate id');
+  return { tags, ids: new Set(ids), html };
+};
+for (const path of pages.keys()) {
+  const file = join(site, filename(path));
+  if (!existsSync(file)) fail(path, 'page missing');
+  else localFiles.set(path, parse(readFileSync(file, 'utf8'), path));
+}
+for (const file of readdirSync(site, { recursive: true }).filter((f) => f.endsWith('.html'))) {
+  const path = file.replace(/(^|\/)index\.html$/, '$1');
+  if (!pages.has(path)) fail(file, 'unexpected page');
+}
+
+function checkLocal(url, path, { link = false, from404 = false } = {}) {
+  if (!url) return fail(path, 'missing URL');
+  if (link && /^(https?:|mailto:|tel:)/i.test(url)) return;
+  if (!link && url.startsWith('data:')) return;
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) return fail(path, `external or unsupported URL: ${url}`);
+  const base = from404 ? publicBase : previewBase;
+  const target = new URL(decode(url), new URL(path, base));
+  if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname)) {
+    return fail(path, `URL escapes the project subpath: ${url}`);
+  }
+  const rel = decodeURIComponent(target.pathname.slice(base.pathname.length));
+  const file = join(site, filename(rel));
+  if (!statSync(file, { throwIfNoEntry: false })?.isFile()) fail(path, `missing file: ${url}`);
+  if (link && target.hash) {
+    const ids = (localFiles.get(rel) ?? localFiles.get(rel.replace(/index\.html$/, '')))?.ids;
+    if (!ids?.has(decodeURIComponent(target.hash.slice(1)))) fail(path, `anchor without target: ${url}`);
+  }
+}
+
+function checkCSS(css, path) {
+  // A quoted data URL can contain parentheses.
+  for (const [, , quoted, bare] of css.matchAll(/url\(\s*(?:(["'])(.*?)\1|([^\s)]+))\s*\)/gis)) {
+    const url = quoted ?? bare;
+    if (!url.startsWith('#') && !url.startsWith('data:')) checkLocal(url, path);
+  }
+  for (const [, , url] of css.matchAll(/@import\s*(["'])(.*?)\1/gi)) checkLocal(url, path);
+}
+
+const srcset = (value) => value.split(',').map((entry) => entry.trim().split(/\s+/)[0]);
+const videoNames = [
+  ...Object.values(heroLoops).flatMap(({ sources }) => sources.map(({ src }) => src)),
+  ...[trailer.de, trailer.en].flatMap(({ src, small, captions }) => [src, small, ...captions.map((t) => t.src)]),
+];
+for (const file of videoNames) {
+  const asset = join(site, file);
+  if (!existsSync(asset)) fail(file, 'missing video or captions');
+  else {
+    const hash = createHash('sha256').update(readFileSync(asset)).digest('hex').slice(0, 12);
+    if (!file.includes(`.${hash}.`)) fail(file, 'filename must contain the first 12 hex digits of its SHA-256');
+  }
+}
+
+for (const [path, { tags, html }] of localFiles) {
+  const { c, other, noindex = false } = pages.get(path);
+  const is404 = path === '404.html';
+  const isHome = path === '' || path === 'en/';
+  const isLegal = noindex && !is404;
+  const find = (name, filters = {}) => tags.filter((t) => t.name === name &&
+    Object.entries(filters).every(([key, value]) => t.a[key] === value));
+  const value = (name, filters, key) => find(name, filters)[0]?.a[key];
+  if (value('html', {}, 'lang') !== c.lang) fail(path, 'incorrect page language');
+  if (!/<title>[^<]{10,}<\/title>/.test(html)) fail(path, 'missing or short title');
+  for (const name of ['description', 'viewport']) {
+    if (!value('meta', { name }, 'content')) fail(path, `missing ${name} meta tag`);
+  }
+  if ((value('meta', { name: 'robots' }, 'content') === 'noindex') !== noindex) fail(path, 'incorrect indexing directive');
+  if (!is404) {
+    const defaultPath = c.lang === 'de' ? path : other;
+    const enPath = c.lang === 'en' ? path : other;
+    if (value('link', { rel: 'canonical' }, 'href') !== new URL(path, publicBase).href) fail(path, 'incorrect canonical URL');
+    for (const [hreflang, alternate] of [['de', defaultPath], ['en', enPath], ['x-default', defaultPath]]) {
+      if (value('link', { rel: 'alternate', hreflang }, 'href') !== new URL(alternate, publicBase).href) {
+        fail(path, `incorrect ${hreflang} alternate`);
+      }
+    }
+    const switchHref = value('a', { hreflang: c.other.lang }, 'href');
+    if (!switchHref || new URL(switchHref, new URL(path, previewBase)).href !== new URL(other, previewBase).href) {
+      fail(path, 'incorrect language switch destination');
+    }
+    if (!find('a', { class: 'skip', href: '#main' }).length) fail(path, 'missing skip link');
+    if (find('a', { href: cfg.gameUrl }).length !== (isHome ? 4 : 2)) fail(path, 'incorrect play destinations');
+    if (!find('a', { href: cfg.repoUrl }).length) fail(path, 'missing repository link');
+  }
+
+  if (find('main').length !== 1 || find('h1').length !== 1) fail(path, 'expected one main landmark and one h1');
   let level = 0;
-  for (const t of tags.filter((x) => /^h[1-6]$/.test(x.name))) {
+  for (const t of tags.filter(({ name }) => /^h[1-6]$/.test(name))) {
     const n = Number(t.name[1]);
-    if (n > level + 1) fail(page, `heading level jumps from h${level} to h${n}`);
+    if (n > level + 1) fail(path, `heading level jumps from h${level} to h${n}`);
     level = n;
   }
-
-  for (const t of tags) {
-    // resources: must be local and must exist
-    const resources = [];
-    if (['img', 'script', 'source', 'video', 'track', 'audio', 'iframe', 'embed', 'object'].includes(t.name)) {
-      for (const key of ['src', 'poster', 'data']) if (t.a[key]) resources.push(t.a[key]);
-      if (t.a.srcset) resources.push(...t.a.srcset.split(',').map((s) => s.trim().split(/\s+/)[0]));
-      if (t.a['data-loop']) resources.push(...JSON.parse(t.a['data-loop'].replace(/&quot;/g, '"')).map((s) => s.src));
+  for (const { name, a } of tags) {
+    for (const key of ['src', 'poster', 'data-large', 'imagesrcset', 'srcset']) {
+      if (a[key]) for (const url of key.endsWith('srcset') ? srcset(a[key]) : [a[key]]) checkLocal(url, path);
     }
-    if (t.name === 'link' && ['stylesheet', 'icon', 'apple-touch-icon', 'preload', 'manifest'].includes(t.a.rel)) resources.push(t.a.href);
-    for (const u of resources) {
-      if (isExternal(u)) fail(page, `resource from another host: ${u}`);
-      else if (!u.startsWith('data:') && !localExists(page, u)) fail(page, `missing file: ${u}`);
+    if (a['data-loop']) {
+      for (const { src } of JSON.parse(decode(a['data-loop']))) checkLocal(src, path);
     }
-    if (['iframe', 'embed', 'object'].includes(t.name)) fail(page, `<${t.name}> is not allowed`);
-
-    if (t.name === 'a' && t.a.href !== undefined) {
-      const u = t.a.href;
-      if (u.startsWith('#')) {
-        if (u.length > 1 && !ids.has(u.slice(1))) fail(page, `anchor without target: ${u}`);
-      } else if (!isExternal(u) && !/^(mailto|tel):/.test(u) && !localExists(page, u)) fail(page, `broken local link: ${u}`);
+    if (name === 'link' && !['canonical', 'alternate', 'license'].includes(a.rel)) checkLocal(a.href, path);
+    if (name === 'a') checkLocal(a.href, path, { link: true, from404: is404 });
+    if (name === 'meta' && 'http-equiv' in a) fail(path, 'unexpected HTTP-equivalent metadata');
+    if (['iframe', 'embed', 'object', 'base'].includes(name) || a.ping) fail(path, `unexpected <${name}> or ping attribute`);
+    if (name === 'script' && (!a.src || !('defer' in a))) fail(path, 'script must be external to the document and deferred');
+    if (name === 'img' || name === 'video') {
+      if (!(Number(a.width) > 0 && Number(a.height) > 0)) fail(path, `<${name}> missing width or height`);
     }
-    if (t.name === 'img') {
-      if (t.a.alt === undefined) fail(page, `img without alt: ${t.a.src}`);
-      if (!t.a.width || !t.a.height) fail(page, `img without width/height: ${t.a.src}`);
-      const hero = t.a.fetchpriority === 'high';
-      if (!hero && t.a.loading !== 'lazy') fail(page, `img below the fold is not lazy: ${t.a.src}`);
-      if (hero && t.a.loading === 'lazy') fail(page, 'hero img is lazy');
+    if (name === 'img' && (a.alt === undefined || a.fetchpriority !== 'high' && a.loading !== 'lazy')) {
+      fail(path, `image needs alt text and non-hero images need lazy loading: ${a.src}`);
     }
   }
-  for (const m of html.matchAll(/url\((['"]?)(https?:)?\/\/[^)]+\)/g)) fail(page, `external url() in inline style: ${m[0]}`);
-  // no placeholder may be left on a page (the legal pages are placeholders by design)
-  if (/shot__tag|Platzhalter|[Pp]laceholder/.test(html) && !/class="legal__banner"/.test(html)) fail(page, 'a placeholder is left on this page');
-  // a page that shows the palace reconstruction must carry its attribution line
-  if (/class="hero"|trailer__video/.test(html) && !/schloss-carlsberg\.de · <a href="https:\/\/creativecommons\.org\/licenses\/by-sa\/2\.0\/de\/"/.test(html)) fail(page, 'the palace attribution line is missing');
+  if (find('img', { fetchpriority: 'high' }).length !== (isHome ? 1 : 0)) fail(path, 'expected only the hero image to use high fetch priority');
+  checkCSS(html, path);
+  if (/shot__tag|shot__missing/.test(html) || isLegal !== html.includes('class="legal__banner"')) fail(path, 'unexpected or missing placeholder');
+
+  if (isHome) {
+    const switchData = value('a', { hreflang: c.other.lang }, 'data-alternates');
+    const map = JSON.parse(decode(switchData || '{}'));
+    for (const [from, to] of Object.entries(map)) {
+      if (!localFiles.get(path).ids.has(from) || !localFiles.get(other)?.ids.has(to)) {
+        fail(path, `language switch has an invalid section mapping: ${from} → ${to}`);
+      }
+    }
+    if (!Object.values(c.ids).every((id) => map[id])) fail(path, 'language switch is missing a section mapping');
+    for (const [property, content] of Object.entries({
+      'og:locale': c.ogLocale, 'og:url': new URL(path, publicBase).href,
+      'og:image': new URL(`assets/og-${c.lang}.jpg`, publicBase).href,
+      'og:image:alt': slots[heroLoops[cfg.heroLoop].poster].alt[c.lang],
+      'og:description': c.meta.ogDescription,
+    })) {
+      if (decode(value('meta', { property }, 'content') || '') !== content) fail(path, `incorrect ${property}`);
+    }
+    checkLocal(`${c.dir ? '../' : ''}assets/og-${c.lang}.jpg`, path);
+    const loop = find('video', { class: 'hero__loop' })[0]?.a;
+    const film = find('video', { class: 'trailer__video' })[0]?.a;
+    const track = trailer[c.lang].captions[0];
+    if (!loop || loop.src || !['muted', 'loop', 'playsinline'].every((key) => key in loop)) fail(path, 'hero must start as a still with the muted loop configured');
+    if (!film || !('controls' in film) || film.preload !== 'none' || !film['aria-describedby'] ||
+      !find('track', { kind: 'captions', label: track.label, srclang: track.srclang }).some(({ a }) => a.src.endsWith(track.src))) {
+      fail(path, 'incorrect trailer controls, description or captions');
+    }
+    const licenceToken = ` · <a href="${attribution.licenceUrl}" rel="license">CC BY-SA 2.0 DE</a>`;
+    if (!/<div class="hero__credits">\s*<p class="media-credit">/.test(html) ||
+      !html.includes('<p class="trailer__credit media-credit">') ||
+      [...html.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)].some(([, figure]) =>
+        Object.keys(slots).some((key) => slots[key].palace && figure.includes(`media/${key}-`)) &&
+        !figure.includes(licenceToken))) fail(path, 'missing palace attribution next to media');
+    const palaceStills = Object.values(slots).filter(({ palace }) => palace).length - 3; // two hero posters and the trailer poster
+    if (html.split(licenceToken).length - 1 !== palaceStills + 3) fail(path, 'incorrect number of palace attributions');
+  }
 }
 
-const css = readFileSync(join(site, 'assets/styles.css'), 'utf8');
-for (const m of css.matchAll(/url\((['"]?)([^)'"]+)\1\)/g)) {
-  const u = m[2];
-  if (u.startsWith('data:') || u.startsWith('#') || u.startsWith('%23')) continue; // data URIs and filter references
-  if (isExternal(u)) { errors += 1; console.error(`x styles.css: external url ${u}`); }
-  else if (!existsSync(join(site, 'assets', u))) { errors += 1; console.error(`x styles.css: missing ${u}`); }
+checkCSS(readFileSync(join(site, 'assets/styles.css'), 'utf8'), 'assets/styles.css');
+const js = readFileSync(join(site, 'assets/site.js'), 'utf8');
+if (/(https?:\/\/|\blocalStorage\b|\bsessionStorage\b|\bdocument\.cookie\b|\bfetch\s*\(|\bXMLHttpRequest\b)/.test(js)) {
+  fail('assets/site.js', 'unexpected network or storage API');
 }
+const robots = readFileSync(join(site, 'robots.txt'), 'utf8');
+const sitemap = readFileSync(join(site, 'sitemap.xml'), 'utf8');
+if (!robots.includes(`Allow: ${publicBase.pathname}\n`) || !robots.includes(`Sitemap: ${new URL('sitemap.xml', publicBase)}\n`)) {
+  fail('robots.txt', 'incorrect scope or sitemap URL');
+}
+const indexed = [...pages].filter(([, p]) => !p.noindex).map(([path]) => new URL(path, publicBase).href).sort();
+const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url).sort();
+if (JSON.stringify(indexed) !== JSON.stringify(listed)) fail('sitemap.xml', 'incorrect set of indexed URLs');
 
-console.log(errors ? `\n${errors} problem(s) in ${pages.length} pages` : `ok: ${pages.length} pages checked, nothing loads from another host`);
-process.exit(errors ? 1 : 0);
+console.log(errors ? `\n${errors} problem(s) in ${localFiles.size} pages` : `ok: ${localFiles.size} pages checked`);
+process.exitCode = errors ? 1 : 0;

@@ -1,16 +1,12 @@
 #!/usr/bin/env node
-// A tiny static file server for previewing `site/`. No dependencies.
-//
-//   node scripts/serve.mjs [port]      default port 4173
-//
-// It serves byte ranges (video seeking needs them) and nothing outside `site/`.
+// Local, dependency-free preview with HTTP byte ranges for video.
 
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { dirname, extname, join, normalize, sep } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
+const root = fileURLToPath(new URL('../site', import.meta.url));
 const port = Number(process.argv[2] || process.env.PORT || 4173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -20,28 +16,56 @@ const TYPES = {
   '.xml': 'application/xml', '.ico': 'image/x-icon',
 };
 
+function byteRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header);
+  if (!match || (!match[1] && !match[2]) || size === 0) return null;
+  const [, first, last] = match;
+  const start = first ? Number(first) : Math.max(0, size - Number(last));
+  const end = first && last ? Math.min(Number(last), size - 1) : size - 1;
+  return start <= end ? { start, end } : null;
+}
+
 createServer((req, res) => {
-  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (path.endsWith('/')) path += 'index.html';
-  let file = normalize(join(root, path));
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.writeHead(405, { Allow: 'GET, HEAD' }).end();
+
+  let url, path;
+  try {
+    url = new URL(req.url, 'http://localhost');
+    path = decodeURIComponent(url.pathname);
+  } catch {
+    return res.writeHead(400).end();
+  }
+  if (path.includes('\0')) return res.writeHead(400).end();
+
+  let file = resolve(root, `.${path}`);
   if (file !== root && !file.startsWith(root + sep)) return res.writeHead(403).end();
-  if (existsSync(file) && statSync(file).isDirectory()) {
-    res.writeHead(301, { Location: `${path}/` });
-    return res.end();
+  let stat = statSync(file, { throwIfNoEntry: false });
+  if (stat?.isDirectory()) {
+    if (!path.endsWith('/')) return res.writeHead(301, { Location: `${url.pathname}/${url.search}` }).end();
+    file = resolve(file, 'index.html');
+    stat = statSync(file, { throwIfNoEntry: false });
   }
-  if (!existsSync(file)) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('404');
+
+  let status = 200;
+  if (!stat?.isFile()) {
+    status = 404;
+    file = resolve(root, '404.html');
+    stat = statSync(file, { throwIfNoEntry: false });
+    if (!stat?.isFile()) return res.writeHead(404).end();
   }
-  const { size } = statSync(file);
+  const { size } = stat;
   const headers = { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Accept-Ranges': 'bytes' };
-  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  const range = status === 200 && req.headers.range ? byteRange(req.headers.range, size) : undefined;
+  if (range === null) return res.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` }).end();
   if (range) {
-    const start = range[1] ? Number(range[1]) : 0;
-    const end = range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
-    res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
-    return createReadStream(file, { start, end }).pipe(res);
+    status = 206;
+    headers['Content-Range'] = `bytes ${range.start}-${range.end}/${size}`;
   }
-  res.writeHead(200, { ...headers, 'Content-Length': size });
-  createReadStream(file).pipe(res);
-}).listen(port, '127.0.0.1', () => console.log(`Karlsberg Quest landing page: http://localhost:${port}/  (English: /en/)`));
+  headers['Content-Length'] = range ? range.end - range.start + 1 : size;
+  res.writeHead(status, headers);
+  if (req.method === 'HEAD') return res.end();
+  const stream = createReadStream(file, range);
+  stream.on('error', () => res.destroy());
+  res.on('close', () => stream.destroy());
+  stream.pipe(res);
+}).listen(port, '127.0.0.1', () => console.log(`Karlsberg Quest landing page at http://localhost:${port}/ (English at /en/)`));

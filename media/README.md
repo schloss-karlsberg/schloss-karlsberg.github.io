@@ -12,9 +12,10 @@ swap a picture or a video. The slot map in code is [`src/media.mjs`](../src/medi
 | `trailer/` | The trailer poster | yes |
 | `CREDITS-export.md`, `stills-export.json`, `manifest-export.json` | The delivery's own credits and descriptions, kept as the record | yes |
 
-The videos and captions are not processed: they lie in `site/media/` as delivered
-(`hero-loop-*`, `hero-fire-*`, `trailer-de.mp4`, `trailer-en.mp4`, `trailer-*.vtt`). The two
-`trailer-*-720.mp4` files were encoded here from the delivered trailers, for small screens:
+The delivered videos and captions are in `site/media/`. Their filenames carry the first 12
+hex digits of their SHA-256 digest before the extension. When replacing a file, recompute its
+digest and update its path in `src/media.mjs`. The two 720p trailers were encoded locally from the
+delivered 1080p trailers:
 
 ```sh
 ffmpeg -i trailer-de.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -profile:v high -pix_fmt yuv420p \
@@ -80,7 +81,7 @@ reconstruction, which is CC BY-SA 2.0 DE. This line has to stay wherever they ar
 
 > Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE
 
-The page prints it under the trailer, in the footer of every page, on the credits pages
-(`/nachweise/`, `/en/credits/`) and on the social cards. `scripts/check.mjs` fails if a page with
-the hero or the trailer lacks it. The music and sound credits of the trailer are in
+The page prints the linked credit beside the hero, below the trailer and in the caption of
+each palace still. The footer and credits pages also carry it. The social cards carry it as
+part of the image. `scripts/check.mjs` checks the linked credit in the generated pages. The music and sound credits of the trailer are in
 `src/credits.mjs`, taken from `CREDITS-export.md`.

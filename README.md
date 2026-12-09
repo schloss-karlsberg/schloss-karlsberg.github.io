@@ -8,7 +8,7 @@ A static site: hand-written HTML, CSS and a little vanilla JavaScript. No framew
 dependencies, no third-party requests. The built pages are committed in [`site/`](site/); that
 folder can be served as it is.
 
-> **Status: ready except for the legal pages and the address.** Pictures, hero loop and trailer
+> **Status: local preview.** Pictures, hero loop and trailer
 > are the real ones, captured in the game. Impressum and Datenschutz are still placeholders, and
 > the site address in `site.config.json` is one too: see
 > [Before this goes online](#before-this-goes-online). Nothing here is deployed.
@@ -58,7 +58,7 @@ of 28 July 1793. Change it, then `node src/build.mjs` and, for the social cards,
 
 | Path | What |
 | --- | --- |
-| `site/` | The built site (committed). `index.html`, `en/index.html`, the credits pages, the legal placeholders, `assets/`, `media/` (about 175 MB, almost all of it video) |
+| `site/` | The built site (committed). `index.html`, `en/index.html`, the credits pages, the legal placeholders, `404.html`, `assets/` and `media/` |
 | `src/content/de.mjs`, `src/content/en.mjs` | All copy, written natively per language |
 | `src/template.mjs` | The page templates (plain functions returning HTML) |
 | `src/styles.css`, `src/site.js` | The stylesheet and the script, copied to `site/assets/` |
@@ -91,33 +91,27 @@ way: no invented quotes, reviews, numbers or features. The game version on the p
 ## What the page guarantees
 
 - No requests to other hosts: fonts, pictures and videos are served from the site itself; no CDN,
-  no analytics, no cookies, no embeds. `scripts/check.mjs` fails the build output if that changes.
+  no analytics, no cookies, no storage writes and no embeds. `scripts/check.mjs` checks the generated resource URLs.
 - It reads, and the play link works, without JavaScript. The script only upgrades the hero
-  poster to the silent loop and keeps the top bar in view.
-- The hero loop never starts under `prefers-reduced-motion`, with data saver on, or when the
-  browser refuses autoplay; the poster stays. It loads after the page's `load` event and pauses
+  poster to the silent loop, keeps the top bar in view where space allows, preserves the current section when switching language, and enhances the trailer controls.
+- The hero loop never starts under `prefers-reduced-motion`, with data saver reported by the browser, or when the
+  browser refuses autoplay. The poster stays visible until playback begins. It loads after the page's `load` event and pauses
   off screen. A button pauses it. Small screens get the 720p file, large ones the 1080p; MP4 is
   tried first, WebM where H.264 is missing, and if neither plays the poster stays. The poster is
   the loop's first frame.
-- The trailer is click to play: `preload="none"`, so nothing of it is fetched before the visitor
-  starts it. It is a plain `<video controls>` with a captions track; with JavaScript it gets one
-  large play button, and small screens get a 720p file (18 MB instead of 49 MB).
+- The trailer has native controls, a captions track and a description of its scenes. The player
+  uses `preload="none"` and defaults to 720p. On wide screens with a fine pointer, JavaScript
+  selects 1080p on play if the browser reports no data-saving preference. Both pages link to the
+  1080p download.
 - Pictures come as AVIF, WebP and JPEG in several widths, with width and height set and lazy
   loading below the first screen.
 
-## Weight
+## Media size
 
-Measured on the built page, uncompressed as stored (HTML, CSS and JS shrink from 91 KiB to about
-24 KiB with gzip):
-
-| | First load, still hero | With the hero loop | Whole page scrolled, no video |
-| --- | --- | --- | --- |
-| 1280 px wide, 1× | 419 KiB, 11 requests | + 3.7 MB (1080p) | 801 KiB |
-| 390 px wide, 3× | 598 KiB, 11 requests | + 1.6 MB (720p) | 1.4 MB |
-
-The German and the English page weigh the same within a few KiB. The hero picture is 48 KiB at
-1280 px and 99 KiB at 1920 px (AVIF). The trailer is 49 MB (1080p) or 18 MB (720p) and only
-loads on play.
+The German and English trailers each run 1:15. The 720p files are about 18 MB, and the 1080p
+files are 49–50 MB. The default night loop adds about 1.7 MB at 720p or 3.8 MB at 1080p in MP4.
+Video and caption filenames include a content hash. The build reuses the tracked media,
+social cards and icons, so a clean checkout can rebuild without the optional media tools.
 
 ## Before this goes online
 
@@ -127,8 +121,8 @@ loads on play.
 2. **The address.** `siteUrl` in `site.config.json` is a placeholder (`karlsberg-quest.example`).
    Canonical links, `hreflang`, the social card address, `robots.txt` and `sitemap.xml` use it.
    Set it, set `siteUrlIsPlaceholder` to `false`, build.
-3. **Where it is hosted.** `site/` is about 175 MB because of the videos. Any static host
-   serves it; it must answer byte-range requests (video seeking) and should compress text.
+3. **Hosting.** Serve `site/` from the address and path in the config. Serve `404.html` with a
+   404 status for missing pages and support HTTP byte ranges for video seeking.
 4. **A licence for this repository**, if it is to be public. The game is MIT; this project has no
    licence file yet. The pictures and videos that show the palace are bound by CC BY-SA 2.0 DE.
 
