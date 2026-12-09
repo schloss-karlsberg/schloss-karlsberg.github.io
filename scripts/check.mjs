@@ -247,7 +247,10 @@ for (const [path, { tags, html }] of localFiles) {
     const order = find('section').map(({ a }) => a.id).filter((id) => Object.values(c.ids).includes(id));
     const expected = ['trailer', 'doing', 'journey', 'place', 'play', 'open', 'faq'].map((key) => c.ids[key]);
     if (JSON.stringify(order) !== JSON.stringify(expected)) fail(path, `sections out of order: ${order.join(', ')}`);
-    if (!new RegExp(`<section class="hero"[\\s\\S]*?</section>\\s*<section class="trailer" id="${c.ids.trailer}"`).test(html)) {
+    // (the next <section> after the hero's must be the trailer's: a lazy regex across the hero
+    // would also match with another section in between)
+    const afterHero = html.slice(html.indexOf('<section class="hero"') + 1).match(/<section class="([^"]*)" id="([^"]*)"/);
+    if (!afterHero || afterHero[1] !== 'trailer' || afterHero[2] !== c.ids.trailer) {
       fail(path, 'the trailer must follow the hero directly');
     }
     // The hero's second action goes to the trailer and names the length the manifest records.
