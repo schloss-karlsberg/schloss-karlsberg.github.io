@@ -279,7 +279,7 @@ a:hover {
   gap: 1.5rem;
   height: var(--bar-h);
   padding-inline: var(--gutter);
-  background: rgba(13, 18, 30, 0.88);
+  background: linear-gradient(rgba(9, 12, 20, 0.8), rgba(9, 12, 20, 0));
 }
 .js .bar {
   position: fixed;
@@ -485,31 +485,22 @@ a:hover {
   color: var(--hell);
   font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
 }
-.hero__credits {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 0.8rem;
-  background: var(--tinte);
-  padding: 0.25rem 0.65rem;
-}
-.hero__credits p {
-  margin: 0;
-}
 .hero__pause {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
   display: grid;
   place-items: center;
   width: max(44px, 2.75rem);
   height: max(44px, 2.75rem);
   border: 1px solid rgba(239, 231, 212, 0.55);
   border-radius: 50%;
-  background: var(--tinte-tief);
+  background: rgba(13, 18, 30, 0.7);
   color: var(--hell);
   cursor: pointer;
 }
 .hero__pause[hidden] {
-  visibility: hidden;
+  display: none;
 }
 .hero__pause:hover {
   border-color: var(--laterne);
@@ -567,7 +558,8 @@ a:hover {
   }
 }
 
-/* Portrait crops keep the same framing as the loop, with the headline below the picture. */
+/* Portrait screens: the picture on top in 4:5 (cut from the same frame around the focus
+   point, like the loop), the headline over its lower edge. */
 @media (max-aspect-ratio: 4/5) {
   .hero {
     display: block;
@@ -584,9 +576,13 @@ a:hover {
     background: linear-gradient(to top, var(--tinte) 0%, rgba(19, 26, 42, 0.75) 22%, rgba(19, 26, 42, 0) 58%, rgba(9, 12, 20, 0.4) 100%);
   }
   .hero__text {
-    margin-top: 0;
+    margin-top: -5.5rem;
     padding-top: 0;
     padding-bottom: 2rem;
+  }
+  .hero__pause {
+    top: calc(min(125vw, 62svh) - 9.5rem);
+    bottom: auto;
   }
 }
 
@@ -692,7 +688,7 @@ a:hover {
 }
 .slip dl > div {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: 0.75rem;
   padding-block: 0.4rem;
   border-bottom: 1px solid rgba(36, 26, 16, 0.22);
@@ -923,16 +919,16 @@ a:hover {
   margin: -0.62em var(--gutter) 1.5rem 0;
   font-size: clamp(2.75rem, 1.5rem + 5.6vw, 6.5rem);
 }
-.era__inner:has(.shot--wide figcaption) h3 {
-  margin-top: 0.7rem;
-}
+/* the attribution line of the palace reconstruction: small, quiet, never missing */
 .media-credit {
   display: block;
+  max-width: 56em;
+  color: var(--gedaempft);
   font-size: var(--fs-small);
   overflow-wrap: anywhere;
 }
-figcaption:has(.media-credit) {
-  padding-inline-end: 1rem;
+.journey__head .media-credit {
+  margin: 0;
 }
 .era__title {
   display: block;
@@ -1275,23 +1271,53 @@ figcaption:has(.media-credit) {
   align-self: end;
   font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
   line-height: 1;
-  background: var(--tinte-tief);
-  padding-inline: 0.35em;
+  text-shadow: 0 2px 1rem rgba(9, 12, 20, 0.95), 0 0 0.25rem rgba(9, 12, 20, 0.8);
 }
 .trailer__play-time {
   align-self: start;
+  justify-self: start;
   font-family: var(--sans);
   font-size: var(--fs-small);
   font-weight: 600;
-  justify-self: start;
-  background: var(--tinte-tief);
-  padding-inline: 0.35em;
+  text-shadow: 0 1px 0.6rem rgba(9, 12, 20, 0.95), 0 0 0.2rem rgba(9, 12, 20, 0.8);
 }
 .trailer__play:focus-visible {
   outline-offset: -6px;
 }
-.trailer__description {
+/* what the trailer shows, in words: there for those who need it, folded away for the rest */
+.trailer__about {
   max-width: 56em;
+  margin-top: 0.5rem;
+  color: var(--gedaempft);
+  font-size: var(--fs-small);
+}
+.trailer__about summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hell);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  list-style: none;
+}
+.trailer__about summary::-webkit-details-marker {
+  display: none;
+}
+.trailer__about summary::before {
+  content: '+';
+  width: 1.1em;
+  color: var(--messing);
+  font-weight: 600;
+}
+.trailer__about[open] summary::before {
+  content: '–';
+}
+.trailer__about p {
+  margin: 0 0 0.6rem;
+  color: var(--hell);
 }
 .trailer__note,
 .trailer__credit {
@@ -1380,7 +1406,7 @@ figcaption:has(.media-credit) {
 }
 .legend > div {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
 }
@@ -1735,10 +1761,10 @@ kbd {
 }
 
 @media (any-pointer: coarse) {
-  .foot a,
-  .sheet a,
-  .media-credit a,
-  .trailer__note a {
+  /* stand-alone links get a full touch target; links inside a sentence keep their line */
+  .foot ul a,
+  .sources a,
+  .credit-list a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

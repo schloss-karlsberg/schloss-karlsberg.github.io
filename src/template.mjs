@@ -60,12 +60,11 @@ export function createHelpers(ctx) {
   function shot(name, { sizes, cls = '', caption = '', position = false }) {
     const slot = slots[name];
     // A slot still marked as a placeholder shows a tag with its label (scripts/check.mjs fails on it).
-    const credit = slot.palace ? `<span class="media-credit">${palaceLine()}</span>` : '';
     const tag = slot.placeholder ? `\n      <span class="shot__tag">${esc(slot.label)}, ${slot.aspect.join(':')}</span>` : '';
     return `<figure class="shot ${cls}" style="--ar:${slot.aspect[0]}/${slot.aspect[1]}">
       <picture>
         ${img(name, { sizes, position })}
-      </picture>${tag}${caption || credit ? `\n      <figcaption>${caption ? `<span>${esc(caption)}</span>` : ''}${credit}</figcaption>` : ''}
+      </picture>${tag}${caption ? `\n      <figcaption>${esc(caption)}</figcaption>` : ''}
     </figure>`;
   }
 
@@ -214,7 +213,7 @@ export function homePage(ctx, other) {
   const hero = `<section class="hero" aria-labelledby="titel">
   <div class="hero__media" style="--pos:${Math.round(hx * 100)}% ${Math.round(hy * 100)}%">
     <picture>
-        ${h.img(heroLoop.poster, { sizes: '(max-aspect-ratio: 4/5) max(100vw, min(222vw, 110svh)), max(100vw, 178svh)', eager: true })}
+        ${h.img(heroLoop.poster, { sizes: '(max-aspect-ratio: 4/5) max(100vw, min(222vw, 110vh)), max(100vw, 178vh)', eager: true })}
     </picture>
     ${loop}
   </div>
@@ -226,11 +225,8 @@ export function homePage(ctx, other) {
       <a class="link-quiet" href="#${c.ids.trailer}">${esc(c.hero.trailer)}</a>
     </div>
     <p class="hero__note">${esc(c.hero.playNote)}</p>
-    <div class="hero__credits">
-      <p class="media-credit">${h.palaceLine()}</p>
-      <button class="hero__pause" type="button" hidden aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">${esc(c.hero.pause)}</span></button>
-    </div>
   </div>
+  <button class="hero__pause" type="button" hidden aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">${esc(c.hero.pause)}</span></button>
 </section>`;
 
   // --- what it is ------------------------------------------------------------------------------
@@ -278,6 +274,7 @@ export function homePage(ctx, other) {
   <div class="wrap journey__head">
     <h2 id="journey-h">${esc(c.journey.heading)}</h2>
     <p class="lead">${esc(c.journey.lead)}</p>
+    <p class="media-credit">${h.palaceLine()}. ${esc(c.journey.credit)}</p>
   </div>
   <div class="journey__track">
     <div class="staff" aria-hidden="true"><span class="staff__light">${lantern('staff__lantern')}</span></div>
@@ -345,8 +342,11 @@ export function homePage(ctx, other) {
       </video>
       <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">${esc(c.trailer.play)}</span> <span class="trailer__play-time">${esc(ctx.trailer.duration)}</span></button>
     </div>
-    <p class="trailer__description" id="trailer-description">${esc(c.trailer.description)}</p>
     <p class="trailer__note">${esc(c.trailer.note(ctx.trailer.duration, mb(t.src), mb(t.small)))} <a href="${h.url(t.src)}" download>${esc(c.trailer.download)}</a></p>
+    <details class="trailer__about">
+      <summary>${esc(c.trailer.describe)}</summary>
+      <p id="trailer-description">${esc(c.trailer.description)}</p>
+    </details>
     <p class="trailer__credit media-credit">${h.palaceLine()}. ${esc(c.trailer.music)} <a href="${c.credits.slug}/">${esc(c.trailer.allCredits)}</a></p>
   </div>
 </section>`;
@@ -563,7 +563,13 @@ ${footer(ctx, { imprintHref: `../${c.legal.imprint.slug}/`, privacyHref: `../${c
 `;
 }
 
+/**
+ * The 404 page: both languages on one page and fully self-contained (inline styles, system
+ * fonts, no files of its own), because the host serves it for any missing address at any depth.
+ * Only its two links point at the site root.
+ */
 export function notFoundPage(sitePath) {
+  const root = esc(sitePath);
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -571,20 +577,29 @@ export function notFoundPage(sitePath) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="Diese Seite wurde nicht gefunden. Page not found.">
+<meta name="color-scheme" content="dark">
 <title>Seite nicht gefunden – Karlsberg Quest</title>
 <style>
-  body { max-width: 40rem; margin: 3rem auto; padding: 1rem; font: 1.125rem/1.5 system-ui; background: #131a2a; color: #efe7d4; }
-  a { display: inline-flex; min-height: 44px; align-items: center; color: #f2c14e; }
+  html { background: #131a2a; color: #efe7d4; }
+  body { max-width: 38rem; margin: 0 auto; padding: clamp(2.5rem, 12vh, 7rem) 1.25rem 3rem; font: 1.125rem/1.55 'Avenir Next', 'Segoe UI', system-ui, sans-serif; }
+  h1, h2 { margin: 0 0 0.4em; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 400; line-height: 1.05; }
+  h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); }
+  h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+  p { margin: 0 0 0.6rem; }
+  section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(201, 160, 90, 0.4); }
+  a { display: inline-flex; min-height: 44px; align-items: center; color: #f2c14e; text-underline-offset: 0.18em; }
   a:focus-visible { outline: 3px solid #f2c14e; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main>
-<h1>Seite nicht gefunden</h1>
-<p><a href="${esc(sitePath)}">Zur deutschen Startseite</a></p>
+<h1>Diesen Weg gibt es nicht</h1>
+<p>Die Seite wurde nicht gefunden. Vielleicht gab es sie 1789.</p>
+<p><a href="${root}">Zur Startseite von Karlsberg Quest</a></p>
 <section lang="en">
-<h2>Page not found</h2>
-<p><a href="${esc(sitePath)}en/">Go to the English home page</a></p>
+<h2>This path does not exist</h2>
+<p>The page was not found. Perhaps it existed in 1789.</p>
+<p><a href="${root}en/">To the Karlsberg Quest home page</a></p>
 </section>
 </main>
 </body>
