@@ -8,7 +8,7 @@ A static site: hand-written HTML, CSS and a little vanilla JavaScript. No framew
 dependencies, no third-party requests. The built pages are committed in [`site/`](site/); that
 folder can be served as it is.
 
-> **Status: local preview.** Pictures, hero loop and trailer
+> **Status: ready except for the legal pages and the address.** Pictures, hero loop and trailer
 > are the real ones, captured in the game. Impressum and Datenschutz are still placeholders, and
 > the site address in `site.config.json` is one too: see
 > [Before this goes online](#before-this-goes-online). Nothing here is deployed.
@@ -106,12 +106,33 @@ way: no invented quotes, reviews, numbers or features. The game version on the p
 - Pictures come as AVIF, WebP and JPEG in several widths, with width and height set and lazy
   loading below the first screen.
 
-## Media size
+## Weight
 
-The German and English trailers each run 1:15. The 720p files are about 18 MB, and the 1080p
-files are 49–50 MB. The default night loop adds about 1.7 MB at 720p or 3.8 MB at 1080p in MP4.
-Video and caption filenames include a content hash. The build reuses the tracked media,
-social cards and icons, so a clean checkout can rebuild without the optional media tools.
+Measured on the built page, uncompressed as stored (HTML, CSS and JS shrink from about 95 KiB to
+about 25 KiB with gzip):
+
+| | First load, still hero | With the hero loop | Whole page scrolled, no video |
+| --- | --- | --- | --- |
+| 1280 px wide, 1× | 462 KiB, 11 requests | + 3.7 MB (1080p) | 826 KiB |
+| 390 px wide, 3× | 624 KiB, 11 requests | + 1.6 MB (720p) | 1.5 MB |
+
+The German and the English page weigh the same within a few KiB. The hero picture is 96 KiB
+(AVIF, 1920 px) on both. The trailers each run 1:15: the 720p files are about 18 MB, the 1080p
+files 49–50 MB, and nothing of them loads before play.
+
+Video and caption file names carry a content hash, so a host may cache them for good. The build
+reuses the tracked media, social cards and icons: a clean checkout rebuilds without the optional
+media tools.
+
+## Where the palace credit stands
+
+The palace reconstruction is CC BY-SA 2.0 DE, and its attribution line has to be on every page
+that shows it. The page prints the line, with the licence linked, in four places and nowhere
+else: once at the head of the journey (for its stills and every other picture of the palace on
+the page), under the trailer, in the footer of every page, and on the credits pages. The social
+cards carry it in the picture. It does not sit under each still: there the chapter titles stand
+on the pictures, and a caption per picture would break that. `scripts/check.mjs` fails if one of
+the places loses the line.
 
 ## Before this goes online
 

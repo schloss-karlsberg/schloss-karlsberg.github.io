@@ -13,8 +13,9 @@ swap a picture or a video. The slot map in code is [`src/media.mjs`](../src/medi
 | `CREDITS-export.md`, `stills-export.json`, `manifest-export.json` | The delivery's own credits and descriptions, kept as the record | yes |
 
 The delivered videos and captions are in `site/media/`. Their filenames carry the first 12
-hex digits of their SHA-256 digest before the extension. When replacing a file, recompute its
-digest and update its path in `src/media.mjs`. The two 720p trailers were encoded locally from the
+hex digits of their SHA-256 digest before the extension (`shasum -a 256 <file> | cut -c1-12`).
+When replacing a file, recompute its digest, rename the file and update its path in
+`src/media.mjs`; `scripts/check.mjs` fails if name and content disagree. The two 720p trailers were encoded locally from the
 delivered 1080p trailers:
 
 ```sh
@@ -81,7 +82,8 @@ reconstruction, which is CC BY-SA 2.0 DE. This line has to stay wherever they ar
 
 > Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE
 
-The page prints the linked credit beside the hero, below the trailer and in the caption of
-each palace still. The footer and credits pages also carry it. The social cards carry it as
-part of the image. `scripts/check.mjs` checks the linked credit in the generated pages. The music and sound credits of the trailer are in
+The page prints the linked credit once at the head of the journey (it says there that it applies
+to every picture of the palace on the page), below the trailer, in the footer of every page and
+on the credits pages. The social cards carry it as part of the image. `scripts/check.mjs` fails
+if one of these places loses it. The music and sound credits of the trailer are in
 `src/credits.mjs`, taken from `CREDITS-export.md`.
