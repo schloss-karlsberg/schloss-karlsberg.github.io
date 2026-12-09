@@ -84,6 +84,10 @@
   const film = fromNoscript(frame);
   const playButton = frame?.querySelector('.trailer__play');
   if (film && playButton) {
+    // A default captions track loads its file as soon as the video is in the page: keep the
+    // tracks aside until the visitor starts the film, so nothing of it is fetched before.
+    const tracks = [...film.querySelectorAll('track')];
+    for (const track of tracks) track.remove();
     const showFilm = () => {
       frame.classList.remove('is-armed');
       frame.classList.add('is-playing');
@@ -94,6 +98,7 @@
       if (!savesData() && window.matchMedia('(min-width: 80rem) and (pointer: fine)').matches) {
         film.src = film.dataset.large;
       }
+      film.append(...tracks);
       showFilm();
       film.focus({ preventScroll: true });
       film.play().catch(() => {}); // The native controls and download link remain available.
