@@ -3,7 +3,8 @@
 // It does five things:
 //   1. keeps the top bar in view and gives it a solid ground once the hero is gone,
 //   2. lets the language switch land on the section the visitor is reading,
-//   3. gives the trailer one large play button and, on large screens, the 1080p file,
+//   3. gives the trailer one large play button and, on large screens, the 1080p file, and lets
+//      the hero's trailer link start it,
 //   4. turns the hero poster into the silent loop,
 //   5. plays the five clips of "What you do" while they are in view,
 // and one small thing: the lantern on the staff takes the light of the era it is in.
@@ -57,7 +58,9 @@
   if (bar && hero && hasObserver) {
     new IntersectionObserver(
       ([entry]) => bar.classList.toggle('bar--solid', !entry.isIntersecting),
-      { rootMargin: '-64px 0px 0px 0px' },
+      // solid as soon as only the hero's foot is left: its text must not show through the bar,
+      // least of all with the trailer playing right under it
+      { rootMargin: '-30% 0px 0px 0px' },
     ).observe(hero);
   }
 
@@ -94,16 +97,36 @@
     };
     frame.classList.add('is-armed');
     playButton.hidden = false;
-    playButton.addEventListener('click', () => {
-      if (!savesData() && window.matchMedia('(min-width: 80rem) and (pointer: fine)').matches) {
-        film.src = film.dataset.large;
+    let started = false;
+    const start = () => {
+      if (!started) {
+        started = true;
+        if (!savesData() && window.matchMedia('(min-width: 80rem) and (pointer: fine)').matches) {
+          film.src = film.dataset.large;
+        }
+        film.append(...tracks.map((track) => track.cloneNode())); // fresh elements load and pick the default
       }
-      film.append(...tracks.map((track) => track.cloneNode())); // fresh elements load and pick the default
       showFilm();
       film.focus({ preventScroll: true });
       film.play().catch(() => {}); // The native controls and download link remain available.
-    }, { once: true });
+    };
+    playButton.addEventListener('click', start);
     film.addEventListener('play', showFilm);
+    // The hero's "watch the trailer" link goes to the film's section, as it does without the
+    // script. With it, the same click also starts the film: a click is the visitor's own
+    // gesture, so the film may play with its sound. The script does the jump itself, so that
+    // the focus can stay on the film and its keys work at once (the address and the back
+    // button behave as with the plain link). A click that opens a new tab is left alone.
+    for (const link of document.querySelectorAll('a[data-trailer]')) {
+      link.addEventListener('click', (event) => {
+        const section = document.getElementById(link.hash.slice(1));
+        if (!section || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (window.location.hash !== link.hash) window.history.pushState(null, '', link.hash);
+        section.scrollIntoView(); // smooth or not: as the stylesheet says for this visitor
+        start();
+      });
+    }
   }
 
   // --- 4. hero loop ----------------------------------------------------------------------------

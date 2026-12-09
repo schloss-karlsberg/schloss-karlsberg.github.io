@@ -28,8 +28,9 @@ export default {
     home: 'Karlsberg Quest, back to top',
     label: 'Sections',
     items: [
-      { href: '#journey', text: 'The journey' },
       { href: '#trailer', text: 'Trailer' },
+      { href: '#game', text: 'The game' },
+      { href: '#journey', text: 'The journey' },
       { href: '#place', text: 'The place' },
       { href: '#controls', text: 'Controls' },
       { href: '#contribute', text: 'Contribute' },
@@ -45,29 +46,22 @@ export default {
     playNote: 'A 3D action RPG. Runs in your browser: free, no account, no install. The game is in German.',
     trailer: 'Watch the trailer',
     pause: 'Pause background video',
-  },
-
-  intro: {
-    heading: 'What Karlsberg Quest is',
-    sentences: [
-      'Karlsberg Quest is a 3D action RPG that runs in the browser, free and open source.',
-      'You join a guided tour of the Karlsberg one November afternoon, touch the water at the Karlsbergquelle, and find yourself in the summer of 1789, in front of a palace that no longer exists.',
-      'From there the story runs through the night the duke fled and the day the palace burned, to the ruin of 1796: you take on errands for the people you meet, fight invented spectres, and stay out of the way of a pack of hounds that nobody ever called off.',
-    ],
-    factsTitle: 'At a glance',
+    minutes: 'minutes',
+    factsHeading: 'At a glance',
     facts: [
       ['Playtime', 'about two to three hours'],
       ['Length', 'five chapters, three endings'],
       ['Language', 'German, text and voices'],
-      ['Played', 'in the browser, with keyboard and mouse, or by touch in landscape'],
-      ['Price', 'free'],
-      ['Licence', 'open source, code under MIT'],
       ['Age', '16 and over, by the game’s content note'],
     ],
   },
 
   journey: {
     heading: 'Five eras, one hill',
+    story: [
+      'You join a guided tour of the Karlsberg one November afternoon, touch the water at the Karlsbergquelle, and find yourself in the summer of 1789, in front of a palace that no longer exists.',
+      'From there the story runs through the night the duke fled and the day the palace burned, to the ruin of 1796: you take on errands for the people you meet, fight invented spectres, and stay out of the way of a pack of hounds that nobody ever called off.',
+    ],
     lead: 'Every era is the same place, seen again. The time travel starts at the Karlsbergquelle, the spring below the palace.',
     credit: 'Applies to every picture and clip on this page that shows the palace.',
     chapter: 'Chapter',

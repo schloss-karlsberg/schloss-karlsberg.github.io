@@ -156,6 +156,20 @@ function footer(ctx, { imprintHref, privacyHref, creditsHref }) {
   const h = createHelpers(ctx);
   return `<footer class="foot" id="footer">
   <h2 class="vh">${esc(f.heading)}</h2>
+  <div class="foot__top">
+    <p class="foot__mark">${lantern('foot__lantern')}<span>Karlsberg Quest</span></p>
+    <nav aria-label="${esc(f.linksHeading)}">
+      <ul>
+        <li><a href="${cfg.gameUrl}">${esc(f.links.play)}</a></li>
+        <li><a href="${cfg.repoUrl}">${esc(f.links.repo)}</a></li>
+        <li><a href="${cfg.repoUrl}/blob/main/public/assets/LICENSES.json">${esc(f.links.licences)}</a></li>
+        <li><a href="${cfg.newsUrl}"${c.lang === 'en' ? ' hreflang="de"' : ''}>${esc(f.links.news)}</a></li>
+        <li><a href="${creditsHref}">${esc(f.links.credits)}</a></li>
+        <li><a href="${imprintHref}">${esc(f.links.imprint)}</a></li>
+        <li><a href="${privacyHref}">${esc(f.links.privacy)}</a></li>
+      </ul>
+    </nav>
+  </div>
   <div class="foot__grid">
     <section>
       <h3>${esc(f.licenceHeading)}</h3>
@@ -171,18 +185,6 @@ function footer(ctx, { imprintHref, privacyHref, creditsHref }) {
       <p>${esc(f.fonts)}</p>
       <p>${esc(f.fontLicences)}: <a href="${base}assets/fonts/OFL-IMFell.txt">IM Fell English</a>, <a href="${base}assets/fonts/OFL-Barlow.txt">Barlow</a></p>
     </section>
-    <nav aria-label="${esc(f.linksHeading)}">
-      <h3>${esc(f.linksHeading)}</h3>
-      <ul>
-        <li><a href="${cfg.gameUrl}">${esc(f.links.play)}</a></li>
-        <li><a href="${cfg.repoUrl}">${esc(f.links.repo)}</a></li>
-        <li><a href="${cfg.repoUrl}/blob/main/public/assets/LICENSES.json">${esc(f.links.licences)}</a></li>
-        <li><a href="${cfg.newsUrl}"${c.lang === 'en' ? ' hreflang="de"' : ''}>${esc(f.links.news)}</a></li>
-        <li><a href="${creditsHref}">${esc(f.links.credits)}</a></li>
-        <li><a href="${imprintHref}">${esc(f.links.imprint)}</a></li>
-        <li><a href="${privacyHref}">${esc(f.links.privacy)}</a></li>
-      </ul>
-    </nav>
   </div>
   <div class="foot__base">
     <p>${esc(f.version(cfg.gameVersion, f.versionDate))} ${esc(f.privacyLine)}</p>
@@ -197,7 +199,7 @@ export function homePage(ctx, other) {
   const otherHref = c.lang === 'de' ? 'en/' : '../';
   const path = c.dir;
   const otherPath = other.dir;
-  const anchors = { top: 'top', main: 'main', intro: 'intro', closing: 'closing', footer: 'footer' };
+  const anchors = { top: 'top', main: 'main', closing: 'closing', footer: 'footer' };
   for (const [section, id] of Object.entries(c.ids)) anchors[id] = other.ids[section];
   c.journey.eras.forEach((era, i) => { anchors[era.id] = other.journey.eras[i].id; });
 
@@ -218,31 +220,23 @@ export function homePage(ctx, other) {
     ${loop}
   </div>
   <div class="hero__text">
-    <h1 id="titel">${esc(c.hero.title)}</h1>
-    <p class="hero__lead">${esc(c.hero.lead)}</p>
-    <div class="hero__cta">
-      <a class="btn" href="${cfg.gameUrl}">${esc(c.hero.play)}</a>
-      <a class="link-quiet" href="#${c.ids.trailer}">${esc(c.hero.trailer)}</a>
+    <div class="hero__say">
+      <h1 id="titel">${esc(c.hero.title)}</h1>
+      <p class="hero__lead">${esc(c.hero.lead)}</p>
+      <div class="hero__cta">
+        <a class="btn" href="${cfg.gameUrl}">${esc(c.hero.play)}</a>
+        <a class="watch" href="#${c.ids.trailer}" data-trailer><span class="watch__icon" aria-hidden="true"></span><span class="watch__label">${esc(c.hero.trailer)}</span> <span class="watch__time">${esc(ctx.trailer.duration)}<span class="vh"> ${esc(c.hero.minutes)}</span></span></a>
+      </div>
+      <p class="hero__note">${esc(c.hero.playNote)}</p>
     </div>
-    <p class="hero__note">${esc(c.hero.playNote)}</p>
+    <div class="hero__legend">
+      <h2 class="vh">${esc(c.hero.factsHeading)}</h2>
+      <dl class="hero__facts">
+        ${c.hero.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
+      </dl>
+    </div>
   </div>
   <button class="hero__pause" type="button" hidden aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">${esc(c.hero.pause)}</span></button>
-</section>`;
-
-  // --- what it is ------------------------------------------------------------------------------
-  const intro = `<section class="intro" id="intro" aria-labelledby="intro-h">
-  <div class="wrap intro__grid">
-    <div class="intro__text">
-      <h2 id="intro-h" class="vh">${esc(c.intro.heading)}</h2>
-      ${c.intro.sentences.map((s, i) => `<p${i === 0 ? ' class="intro__first"' : ''}>${esc(s)}</p>`).join('\n      ')}
-    </div>
-    <aside class="slip" aria-labelledby="slip-h">
-      <h3 id="slip-h">${esc(c.intro.factsTitle)}</h3>
-      <dl>
-        ${c.intro.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
-      </dl>
-    </aside>
-  </div>
 </section>`;
 
   // --- the journey -----------------------------------------------------------------------------
@@ -258,13 +252,11 @@ export function homePage(ctx, other) {
         ${h.shot(era.wide, { sizes: '(min-width: 48rem) 92vw, 125vw', cls: 'shot--wide', position: true })}
         <div class="era__body">
           ${era.body.map((p) => `<p>${esc(p)}</p>`).join('\n          ')}
-        </div>
-        <div class="era__aside">
-          ${h.shot(era.detail, { sizes: '(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))', cls: 'shot--detail' })}
           <dl class="notes">
             ${era.notes.map((n) => `<div><dt>${stamp(n.label)}</dt><dd>${esc(n.text)}</dd></div>`).join('\n            ')}
           </dl>
         </div>
+        ${h.shot(era.detail, { sizes: '(min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)', cls: 'shot--detail' })}
       </div>
     </li>`;
     })
@@ -273,6 +265,9 @@ export function homePage(ctx, other) {
   const journey = `<section class="journey" id="${c.ids.journey}" aria-labelledby="journey-h">
   <div class="wrap journey__head">
     <h2 id="journey-h">${esc(c.journey.heading)}</h2>
+    <div class="journey__story">
+      ${c.journey.story.map((x) => `<p>${esc(x)}</p>`).join('\n      ')}
+    </div>
     <p class="lead">${esc(c.journey.lead)}</p>
     <p class="media-credit">${h.palaceLine()}. ${esc(c.journey.credit)}</p>
   </div>
@@ -349,11 +344,11 @@ export function homePage(ctx, other) {
   const t = ctx.trailer[c.lang];
   const mb = (file) => Math.round(ctx.bytes(file) / 1e6);
   const trailer = `<section class="trailer" id="${c.ids.trailer}" aria-labelledby="trailer-h">
-  <div class="wrap">
-    <h2 id="trailer-h">${esc(c.trailer.heading)}</h2>
+  <div class="trailer__stage">
+    <h2 id="trailer-h"><span class="plate">${esc(c.trailer.heading)}</span></h2>
     <div class="trailer__frame">
       <picture class="trailer__poster">
-        ${h.img('trailerPoster', { sizes: '(min-width: 80rem) 76rem, 100vw' })}
+        ${h.img('trailerPoster', { sizes: '(min-width: 48rem) min(100vw - 4rem, 160vh), 100vw' })}
       </picture>
       <noscript><video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" poster="${h.url(posterFor('trailerPoster'))}" width="${ctx.trailer.width}" height="${ctx.trailer.height}" aria-label="${esc(c.trailer.label)}" data-large="${h.url(t.src)}">
         <source src="${h.url(t.small)}" type="video/mp4">
@@ -364,12 +359,16 @@ export function homePage(ctx, other) {
       </video></noscript>
       <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">${esc(c.trailer.play)}</span> <span class="trailer__play-time">${esc(ctx.trailer.duration)}</span></button>
     </div>
-    <p class="trailer__note">${esc(c.trailer.note(ctx.trailer.duration, mb(t.src), mb(t.small)))} <a href="${h.url(t.src)}" download>${esc(c.trailer.download)}</a></p>
-    <details class="trailer__about">
-      <summary>${esc(c.trailer.describe)}</summary>
-      <p id="trailer-description">${esc(c.trailer.description)}</p>
-    </details>
-    <p class="trailer__credit media-credit">${h.palaceLine()}. ${esc(c.trailer.music)} <a href="${c.credits.slug}/">${esc(c.trailer.allCredits)}</a></p>
+    <div class="trailer__foot">
+      <div class="trailer__words">
+        <p class="trailer__note">${esc(c.trailer.note(ctx.trailer.duration, mb(t.src), mb(t.small)))} <a href="${h.url(t.src)}" download>${esc(c.trailer.download)}</a></p>
+        <details class="trailer__about">
+          <summary>${esc(c.trailer.describe)}</summary>
+          <p id="trailer-description">${esc(c.trailer.description)}</p>
+        </details>
+      </div>
+      <p class="trailer__credit media-credit">${h.palaceLine()}. ${esc(c.trailer.music)} <a href="${c.credits.slug}/">${esc(c.trailer.allCredits)}</a></p>
+    </div>
   </div>
 </section>`;
 
@@ -476,10 +475,9 @@ export function homePage(ctx, other) {
 ${bar(ctx, { homeHref: '#top', otherHref, anchors })}
 <main id="main" tabindex="-1">
 ${hero}
-${intro}
-${journey}
-${doing}
 ${trailer}
+${doing}
+${journey}
 ${place}
 ${play}
 ${open}
@@ -603,18 +601,23 @@ export function notFoundPage(sitePath) {
 <title>Seite nicht gefunden – Karlsberg Quest</title>
 <style>
   html { background: #131a2a; color: #efe7d4; }
-  body { max-width: 38rem; margin: 0 auto; padding: clamp(2.5rem, 12vh, 7rem) 1.25rem 3rem; font: 1.125rem/1.55 'Avenir Next', 'Segoe UI', system-ui, sans-serif; }
-  h1, h2 { margin: 0 0 0.4em; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 400; line-height: 1.05; }
+  body { position: relative; max-width: 40rem; margin: 0 auto; padding: clamp(2.5rem, 12vh, 7rem) 1.25rem 4rem 3.25rem; font: 1.125rem/1.55 'Avenir Next', 'Segoe UI', system-ui, sans-serif; }
+  /* the surveyor's staff of the home page: banded red and white, a brass shoe at its foot */
+  body::before { content: ''; position: absolute; left: 1.25rem; top: clamp(2.5rem, 12vh, 7rem); bottom: 3rem; width: 0.5rem; border-radius: 0.25rem 0.25rem 0 0; background: linear-gradient(#c9a05a, #c9a05a) bottom / 100% 1.5rem no-repeat, repeating-linear-gradient(to bottom, #b3202a 0 3.5rem, #ece5d3 3.5rem 7rem); }
+  svg { display: block; width: 3rem; height: 3rem; margin-bottom: 1.25rem; color: #c9a05a; }
+  h1, h2 { margin: 0 0 0.4em; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 400; line-height: 1.05; text-wrap: balance; }
   h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); }
-  h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+  h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); font-style: italic; }
   p { margin: 0 0 0.6rem; }
   section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(201, 160, 90, 0.4); }
-  a { display: inline-flex; min-height: 44px; align-items: center; color: #f2c14e; text-underline-offset: 0.18em; }
+  a { display: inline-flex; min-height: 44px; align-items: center; color: #f2c14e; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
   a:focus-visible { outline: 3px solid #f2c14e; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main>
+${lantern().replace('class="lantern__glass"', 'fill="#f2c14e"').replace('class="lantern__flame"', 'fill="#fff4d0"')}
 <h1>Diesen Weg gibt es nicht</h1>
 <p>Die Seite wurde nicht gefunden. Vielleicht gab es sie 1789.</p>
 <p><a href="${root}">Zur Startseite von Karlsberg Quest</a></p>
