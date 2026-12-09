@@ -98,7 +98,7 @@
       if (!savesData() && window.matchMedia('(min-width: 80rem) and (pointer: fine)').matches) {
         film.src = film.dataset.large;
       }
-      film.append(...tracks);
+      film.append(...tracks.map((track) => track.cloneNode())); // fresh elements load and pick the default
       showFilm();
       film.focus({ preventScroll: true });
       film.play().catch(() => {}); // The native controls and download link remain available.
