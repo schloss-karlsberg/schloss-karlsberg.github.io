@@ -117,6 +117,26 @@ const used = new Set([
   ...[trailer.de, trailer.en].flatMap(({ src, small, captions }) => [src, small, ...captions.map((t) => t.src)]),
 ]);
 for (const file of used) if (!videoNames.includes(file)) fail(file, 'used on the page but not in src/video.json');
+// The length the page prints (hero link, play button, note) must be the files' own: read it from
+// each trailer file's movie header, so a new cut cannot keep the old length by mistake.
+const mp4Seconds = (file) => {
+  const bytes = readFileSync(file);
+  const at = bytes.indexOf('mvhd');
+  if (at < 0) return null;
+  const v1 = bytes[at + 4] === 1;
+  const scale = bytes.readUInt32BE(at + (v1 ? 24 : 16));
+  const length = v1 ? Number(bytes.readBigUInt64BE(at + 28)) : bytes.readUInt32BE(at + 20);
+  return scale ? length / scale : null;
+};
+const [minutes, seconds] = trailer.duration.split(':').map(Number);
+for (const { src, small } of [trailer.de, trailer.en]) {
+  for (const file of [src, small]) {
+    const actual = existsSync(join(site, file)) ? mp4Seconds(join(site, file)) : null;
+    if (actual === null || Math.abs(actual - (minutes * 60 + seconds)) > 1) {
+      fail(file, `trailer.duration in src/media.mjs says ${trailer.duration}, the file runs ${actual?.toFixed(1)} s`);
+    }
+  }
+}
 // a clip file that nothing plays is dead weight on every deploy (the two hero loops stay: one
 // line in site.config.json switches between them)
 for (const [name, { file }] of Object.entries(videoManifest)) {
