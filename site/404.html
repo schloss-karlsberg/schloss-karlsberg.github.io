@@ -9,18 +9,29 @@
 <title>Seite nicht gefunden – Karlsberg Quest</title>
 <style>
   html { background: #131a2a; color: #efe7d4; }
-  body { max-width: 38rem; margin: 0 auto; padding: clamp(2.5rem, 12vh, 7rem) 1.25rem 3rem; font: 1.125rem/1.55 'Avenir Next', 'Segoe UI', system-ui, sans-serif; }
-  h1, h2 { margin: 0 0 0.4em; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 400; line-height: 1.05; }
+  body { position: relative; max-width: 40rem; margin: 0 auto; padding: clamp(2.5rem, 12vh, 7rem) 1.25rem 4rem 3.25rem; font: 1.125rem/1.55 'Avenir Next', 'Segoe UI', system-ui, sans-serif; }
+  /* the surveyor's staff of the home page: banded red and white, a brass shoe at its foot */
+  body::before { content: ''; position: absolute; left: 1.25rem; top: clamp(2.5rem, 12vh, 7rem); bottom: 3rem; width: 0.5rem; border-radius: 0.25rem 0.25rem 0 0; background: linear-gradient(#c9a05a, #c9a05a) bottom / 100% 1.5rem no-repeat, repeating-linear-gradient(to bottom, #b3202a 0 3.5rem, #ece5d3 3.5rem 7rem); }
+  svg { display: block; width: 3rem; height: 3rem; margin-bottom: 1.25rem; color: #c9a05a; }
+  h1, h2 { margin: 0 0 0.4em; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 400; line-height: 1.05; text-wrap: balance; }
   h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); }
-  h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+  h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); font-style: italic; }
   p { margin: 0 0 0.6rem; }
   section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(201, 160, 90, 0.4); }
-  a { display: inline-flex; min-height: 44px; align-items: center; color: #f2c14e; text-underline-offset: 0.18em; }
+  a { display: inline-flex; min-height: 44px; align-items: center; color: #f2c14e; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
   a:focus-visible { outline: 3px solid #f2c14e; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main>
+<svg class="" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" fill="#f2c14e" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" fill="#fff4d0"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg>
 <h1>Diesen Weg gibt es nicht</h1>
 <p>Die Seite wurde nicht gefunden. Vielleicht gab es sie 1789.</p>
 <p><a href="/">Zur Startseite von Karlsberg Quest</a></p>
