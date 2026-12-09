@@ -67,6 +67,27 @@ Any static file server pointed at `site/` works as well.
 5. Only opacity, colour and transform change, never layout: nothing on the page moves another
    thing out of its place.
 
+## The page, top to bottom
+
+1. **Hero:** the name, one sentence, two actions ("Jetzt spielen" and "Trailer ansehen" with the
+   trailer's length) and, in the lower right corner like the title block of a survey sheet, four
+   plain facts (playtime, length, language, age).
+2. **Trailer:** the second screen. The frame is as large as the screen under the bar allows, so
+   the whole film is in view; its size note, description, captions and the palace credit stand
+   under it. The hero's trailer link jumps here and starts the film.
+3. **Was du tust:** the walking band and four clips.
+4. **The journey:** the story in two sentences, then the five eras along the staff, each with one
+   wide still, its text with the Fakt/Fiktion notes as footnotes, and one large detail still.
+5. **The real place** (the paper sheet), **how to play**, **open source**, **questions**, the
+   closing line and the footer.
+
+`scripts/check.mjs` fails if the sections leave this order or the trailer no longer follows the
+hero.
+
+Type sizes are tokens at the top of `src/styles.css` (`--fs-era`, `--fs-h2`, `--fs-h3`,
+`--fs-lead`, `--fs-serif`, `--fs-sans`, `--fs-ui`, `--fs-small`, `--fs-label`); sections share one
+vertical rhythm (`--section`). Use them instead of new one-off sizes.
+
 ## The hero: night or fire
 
 Two silent loops are built in, the same camera on two nights. One line in `site.config.json`
@@ -131,8 +152,12 @@ way: no invented quotes, reviews, numbers or features. The game version on the p
 - The trailer has native controls, a captions track and a description of its scenes. The player
   uses `preload="none"` and defaults to 720p. On wide screens with a fine pointer, JavaScript
   selects 1080p on play if the browser reports no data-saving preference. Both pages link to the
-  1080p download. A new cut is a small swap: `node scripts/video.mjs` with the new files (same
-  names), the duration in `src/media.mjs`, a build.
+  1080p download. The hero's "Trailer ansehen" link is a plain link to the trailer's section; with
+  JavaScript the same click also starts the film with sound and puts the keyboard focus on it.
+  A new cut is a small swap: `node scripts/video.mjs` with the new files (same names), the
+  duration and poster in `src/media.mjs`, the description in `src/content/*.mjs` (`trailer`), a
+  build. The length on the hero's link, on the play button and in the note all come from that
+  one `duration`.
 - The five clips of "Was du tust" are each a lazy picture (the clip's first frame) with a video
   over it. A clip gets a file and plays only while it is in view; phones get 540p and at most two
   clips at once, tablets and desktops 720p (WebM where it is clearly smaller and the browser
@@ -142,23 +167,28 @@ way: no invented quotes, reviews, numbers or features. The game version on the p
   Under reduced motion and data saving no clip loads until it is asked for. Without JavaScript
   each clip is a plain player with native controls.
 - Pictures come as AVIF, WebP and JPEG in several widths, with width and height set and lazy
-  loading below the first screen.
+  loading below the first screen. The first frames of the five clips are encoded a step softer
+  (`quality: 'frame'` in `src/media.mjs`): they come out of a compressed video and give way to it.
 
 ## Weight
 
-Measured on the built page, uncompressed as stored (HTML, CSS and JS shrink from about 116 KiB
-to about 29 KiB with gzip):
+Measured on the built page, uncompressed as stored (HTML, CSS and JS shrink from about 121 KiB
+to about 31 KiB with gzip):
 
 | | First load, still hero | With the hero loop | "Was du tust", when scrolled through |
 | --- | --- | --- | --- |
-| 1280 px wide, 1× | 482 KiB, 11 requests | + 3.7 MB (1080p) | + 3.8 MB of clips (720p), 140 KiB of first frames |
-| 390 px wide, 3× | 644 KiB, 11 requests | + 1.6 MB (720p) | + 2.8 MB of clips (540p), 222 KiB of first frames |
+| 1280 px wide, 1× | 480 KiB, 14 requests | + 3.7 MB (1080p) | + 3.8 MB of clips (720p) |
+| 390 px wide, 3× | 530 KiB, 14 requests | + 1.6 MB (720p) | + 2.8 MB of clips (540p) |
+
+The first load now includes the trailer's poster (34 KiB) and the first frames of the five clips
+(about 110 KiB at 1280 px, 190 KiB at 390 px), because both stand right under the hero and the
+browser's lazy loading fetches them ahead.
 
 On a dense laptop screen (1280 px wide, 2×) the walking band takes its 1080p file, so the clips
 come to about 5.5 MB there instead of 3.8 MB.
 
 The German and the English page weigh the same within a few KiB. The hero picture is 96 KiB
-(AVIF, 1920 px) on both. No clip loads before it nears the screen, and none at all under reduced
+(AVIF, 1920 px) on both. No clip's video loads before it nears the screen, and none at all under reduced
 motion or data saving. The trailers (second cut) each run 1:13: the 720p files are about 9 MB,
 the 1080p files 25 MB, and nothing of them loads before play.
 
