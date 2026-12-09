@@ -69,7 +69,7 @@ export default {
   journey: {
     heading: 'Five eras, one hill',
     lead: 'Every era is the same place, seen again. The time travel starts at the Karlsbergquelle, the spring below the palace.',
-    credit: 'Applies to every picture on this page that shows the palace.',
+    credit: 'Applies to every picture and clip on this page that shows the palace.',
     chapter: 'Chapter',
     eras: [
       {
@@ -158,30 +158,36 @@ export default {
 
   doing: {
     heading: 'What you do',
+    hint: 'Five short loops from the game, no sound.',
+    pauseAll: 'Pause the clips',
+    playAll: 'Play the clips',
+    pauseOne: (title) => `${title}: pause the clip`,
+    playOne: (title) => `${title}: play the clip`,
     items: [
       {
-        slot: 'doWalk',
+        clip: 'gehen',
         title: 'Walk',
         text: 'The ground is real: an elevation model from Saarland’s open laser-scan data, one measured point per metre. Paths, pond and spring are where you would find them outdoors.',
       },
       {
+        clip: 'fotografieren',
         title: 'Photograph',
         text: 'In the present you carry your phone. Good photos fill an album and unlock cards in the Codex. In the past you have no signal.',
       },
       {
-        slot: 'doSneak',
+        clip: 'schleichen',
         title: 'Sneak',
         text: 'You escape the pack; you do not beat it. Crouch, keep to hollow ways and cover, put out the lantern, cross water. The horn tells you what the hounds are doing.',
       },
       {
-        slot: 'doFight',
+        clip: 'kaempfen',
         title: 'Fight',
         text: 'The surveyor’s staff strikes; hold the attack and it becomes a heavy blow. A roll gets you out of the way. The lantern’s Bannlicht opens what otherwise stays shut, such as the seal on the Schuldbuch, a ledger of debts as big as a door. Every enemy is invented: mist creatures, unpaid decrees on the wing, stone eaters.',
       },
       {
-        slot: 'doChoose',
+        clip: 'waehlen',
         title: 'Choose',
-        text: 'In the end the chronicle is in your hands. The museum, the fire, or keep it: no ending is the right one, and each closes with a party.',
+        text: 'In the burning ballroom you can save exactly one object. And in the end the chronicle is in your hands: the museum, the fire, or keep it. No ending is the right one, and each closes with a party.',
       },
     ],
   },
@@ -350,7 +356,7 @@ export default {
       'Terrain and historic maps: © GeoBasis-DE/LVGL-SL (2026), Data licence Germany – attribution – version 2.0; data processed.',
       'Paths, water and places: © OpenStreetMap contributors, ODbL 1.0.',
     ],
-    palaceNote: 'The palace of 1789 is a hypothesis. The line applies to the trailer, the video at the top of the page and every picture that shows the palace.',
+    palaceNote: 'The palace of 1789 is a hypothesis. The line applies to the trailer, the video at the top of the page and every picture and clip that shows the palace.',
     fontsHeading: 'Typefaces',
     fonts: 'IM Fell English by Igino Marini and Barlow by The Barlow Project Authors, both under the SIL Open Font License 1.1 and served from this site.',
     fontLicences: 'Licence texts',

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Headless screenshots of the built page, for looking at the work: 390, 768, 1280 and 1920 px,
-// both languages, the first screen and the full page. Writes PNGs to `tmp/shots/` (git-ignored).
+// both languages: the first screen, the full page and the use-case section. Writes PNGs to `tmp/shots/` (git-ignored).
 //
 //   node scripts/serve.mjs 4173 &            # in another shell
 //   PLAYWRIGHT=/path/to/node_modules/playwright-core node scripts/shots.mjs [http://localhost:4173] [name-filter]
@@ -44,6 +44,12 @@ for (const [name, path] of pages) {
     });
     await page.waitForLoadState('networkidle');
     await page.screenshot({ path: join(outDir, `${id}-full.png`), fullPage: true });
+    // the use-case section on its own (home pages only)
+    const section = await page.$('.doing');
+    if (section) {
+      await page.addStyleTag({ content: '.bar { visibility: hidden }' }); // the fixed bar would lie across the picture
+      await section.screenshot({ path: join(outDir, `${id}-usecases.png`) });
+    }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     console.log(`${id}: page height ${await page.evaluate(() => document.body.scrollHeight)}px${overflow > 0 ? `, HORIZONTAL OVERFLOW ${overflow}px` : ''}${external.length ? `, THIRD-PARTY REQUESTS: ${external.join(' ')}` : ''}`);
     await context.close();

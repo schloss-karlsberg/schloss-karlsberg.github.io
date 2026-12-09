@@ -78,6 +78,12 @@
   --fs-small: 0.9375rem;
   --fs-h2: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
 
+  /* motion: one easing, three durations (see "motion" at the end of this file) */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 150ms; /* an answer to pointer or focus */
+  --t-state: 300ms; /* a change of state: the bar's ground, a clip starting, the lantern's colour */
+  --t-swap: 1200ms; /* the hero's swap from picture to video */
+
   --gutter: clamp(1rem, 4vw, 3rem);
   --wrap: 76rem;
   --bar-h: 4rem;
@@ -288,11 +294,6 @@ a:hover {
   background: rgba(13, 18, 30, 0.95);
   box-shadow: 0 1px 0 rgba(201, 160, 90, 0.28);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .bar {
-    transition: background-color 0.3s ease;
-  }
-}
 .bar--plain,
 .js .bar--plain {
   position: static;
@@ -429,11 +430,6 @@ a:hover {
 }
 .hero__loop.is-playing {
   opacity: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero__loop {
-    transition: opacity 1.2s ease;
-  }
 }
 /* the scrim keeps the headline readable on any frame of the loop */
 .hero__media::after {
@@ -747,6 +743,7 @@ a:hover {
   clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%);
 }
 .staff__light {
+  --glow: #f2c14e;
   position: sticky;
   top: 42vh;
   display: grid;
@@ -754,12 +751,32 @@ a:hover {
   width: 2.5rem;
   height: 2.5rem;
   margin-left: calc((var(--staff-w) - 2.5rem) / 2);
+}
+/* the glow: its own layer, so it can change colour and swell without repainting the page */
+.staff__light::before {
+  content: '';
+  position: absolute;
+  inset: -2.4rem;
+  z-index: -2;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 62%, transparent) 0,
+    color-mix(in srgb, var(--glow) 26%, transparent) 42%,
+    transparent 100%
+  );
+  opacity: 0.8;
+  pointer-events: none;
+}
+/* the disc the lantern sits on */
+.staff__light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   border-radius: 50%;
   background: var(--tinte-tief);
-  box-shadow:
-    0 0 0 2px var(--messing),
-    0 0 1.6rem 0.5rem rgba(242, 193, 78, 0.5),
-    0 0 5rem 1.5rem rgba(242, 193, 78, 0.22);
+  box-shadow: 0 0 0 2px var(--messing);
 }
 .staff__lantern {
   width: 1.75rem;
@@ -772,41 +789,12 @@ a:hover {
     height: 3.25rem;
     margin-left: calc((var(--staff-w) - 3.25rem) / 2);
   }
+  .staff__light::before {
+    inset: -3rem;
+  }
   .staff__lantern {
     width: 2.25rem;
     height: 2.25rem;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .staff__light {
-    animation: flicker 5.5s ease-in-out infinite;
-  }
-}
-@keyframes flicker {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 2px var(--messing),
-      0 0 1.6rem 0.5rem rgba(242, 193, 78, 0.5),
-      0 0 5rem 1.5rem rgba(242, 193, 78, 0.22);
-  }
-  38% {
-    box-shadow:
-      0 0 0 2px var(--messing),
-      0 0 1.3rem 0.35rem rgba(242, 193, 78, 0.4),
-      0 0 4.2rem 1.1rem rgba(242, 193, 78, 0.15);
-  }
-  46% {
-    box-shadow:
-      0 0 0 2px var(--messing),
-      0 0 1.9rem 0.6rem rgba(242, 193, 78, 0.56),
-      0 0 5.6rem 1.8rem rgba(242, 193, 78, 0.26);
-  }
-  71% {
-    box-shadow:
-      0 0 0 2px var(--messing),
-      0 0 1.45rem 0.42rem rgba(242, 193, 78, 0.44),
-      0 0 4.6rem 1.3rem rgba(242, 193, 78, 0.18);
   }
 }
 
@@ -899,9 +887,6 @@ a:hover {
   /* small screens: a taller cut of the same still, around its focus point */
   .shot--wide picture {
     aspect-ratio: 4 / 3;
-  }
-  .deed--lead .shot picture {
-    aspect-ratio: 16 / 9;
   }
 }
 /* the picture sinks into the era's ground, so the title can stand on it */
@@ -1075,19 +1060,222 @@ a:hover {
   --stamp: #37407a;
 }
 
-/* ---------- what you do ---------- */
+/* ---------- what you do: five looping clips ---------- */
 .doing {
-  padding-block: clamp(5rem, 11vw, 9rem) clamp(4rem, 9vw, 7.5rem);
-  background: linear-gradient(to bottom, var(--ruine) 0, var(--tinte) 16rem);
+  padding-block: clamp(4rem, 9vw, 7rem) clamp(4rem, 9vw, 7.5rem);
+  background: linear-gradient(to bottom, var(--ruine) 0, var(--tinte) 12rem);
 }
-.doing h2 {
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+
+/* A clip: its first frame as a lazy picture, the video over it. Both are cut the same way, so
+   the picture turns into the video without a step. */
+.clip {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--tinte-tief);
+  outline: 1px solid rgba(201, 160, 90, 0.4);
+  outline-offset: -1px;
 }
+.clip picture {
+  position: absolute;
+  inset: 0;
+}
+.clip img,
+.clip__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+}
+/* a clip whose figure is small is shown enlarged around its focus point (not without the script:
+   the native controls would be enlarged with it) */
+.js .clip img,
+.js .clip__video {
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--pos, 50% 50%);
+}
+/* with the script the video stays invisible until it really plays; without it, it is a plain
+   player with native controls and its first frame as the poster */
+.js .clip__video {
+  opacity: 0;
+}
+.js .clip.is-live .clip__video {
+  opacity: 1;
+}
+/* the whole clip is its own pause and play button; the badge says which */
+.clip__toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hell);
+  cursor: pointer;
+}
+.clip__toggle[hidden] {
+  display: none;
+}
+.clip__toggle:focus-visible {
+  outline-offset: -5px;
+}
+.clip__toggle .badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(239, 231, 212, 0.55);
+  border-radius: 50%;
+  background: rgba(13, 18, 30, 0.72);
+}
+/* while a clip plays, and while it waits to start by itself, its badge steps back until the
+   pointer or the keyboard asks for it; it shows when the clip needs the visitor to start it */
+.clip[data-state='playing'] .clip__toggle .badge,
+.clip.is-waiting .clip__toggle .badge {
+  opacity: 0;
+}
+.clip[data-state='playing'] .clip__toggle:hover .badge,
+.clip[data-state='playing'] .clip__toggle:focus-visible .badge,
+.clip.is-waiting .clip__toggle:hover .badge,
+.clip.is-waiting .clip__toggle:focus-visible .badge {
+  opacity: 1;
+}
+.clip__toggle:hover .badge {
+  border-color: var(--laterne);
+  color: var(--laterne);
+}
+/* pause bars; a triangle wherever something is waiting to be played */
+.glyph {
+  display: block;
+  width: 0.75rem;
+  height: 0.85rem;
+  border-inline: 0.25rem solid currentColor;
+}
+.clip:not([data-state='playing']) .glyph,
+.motion[data-state='paused'] .glyph {
+  width: 0;
+  height: 0;
+  margin-left: 0.18rem;
+  border-block: 0.45rem solid transparent;
+  border-left: 0.75rem solid currentColor;
+  border-right: 0;
+}
+
+/* the band: "walk" across the page, the section's title standing on it */
+.doing__band {
+  position: relative;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+.doing__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1.25rem;
+}
+.doing__head h2 {
+  margin: 0;
+}
+.doing__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+.doing__hint {
+  color: var(--gedaempft);
+  font-size: var(--fs-small);
+}
+.motion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.45rem 1.05rem 0.5rem 0.95rem;
+  border: 1px solid rgba(239, 231, 212, 0.55);
+  border-radius: 999px;
+  background: rgba(13, 18, 30, 0.72);
+  color: var(--hell);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.motion[hidden] {
+  display: none;
+}
+.motion:hover {
+  border-color: var(--laterne);
+  color: var(--laterne);
+}
+.motion .badge {
+  display: grid;
+  place-items: center;
+  width: 0.9rem;
+}
+.clip--band {
+  outline: 0;
+}
+@media (min-width: 48rem) {
+  .clip--band {
+    aspect-ratio: 21 / 9;
+    width: 100%;
+    max-height: 64vh;
+  }
+  /* the band comes out of the page's ground at its upper edge instead of starting with a cut */
+  .js .clip--band {
+    background: none;
+  }
+  .js .clip--band img,
+  .js .clip--band .clip__video {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+  }
+  /* the picture sinks into the page's ground, so the title can stand on it */
+  .js .clip--band::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, var(--tinte) 0, rgba(19, 26, 42, 0.6) 17%, rgba(19, 26, 42, 0) 44%);
+    pointer-events: none;
+  }
+  /* with the script the title stands on the band; without it the band is a plain player and
+     keeps its lower edge free for the native controls */
+  .js .doing__head {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 3;
+    margin-bottom: 0;
+    padding-bottom: clamp(0.4rem, 1.2vw, 1rem);
+    pointer-events: none; /* the clip under it stays clickable */
+  }
+  .js .doing__head > * {
+    pointer-events: auto;
+  }
+  .js .doing__head h2 {
+    margin-bottom: -0.12em;
+    font-size: clamp(2.75rem, 1.5rem + 4.6vw, 5.5rem);
+    text-shadow: 0 2px 1.5rem var(--tinte);
+  }
+}
+
 .deeds {
   --gap: clamp(1.25rem, 2.5vw, 2.25rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.25rem, 5vw, 4rem) var(--gap);
+  gap: clamp(2.25rem, 5vw, 3.75rem) var(--gap);
   list-style: none;
 }
 .deed {
@@ -1103,83 +1291,16 @@ a:hover {
   margin: 0;
   color: var(--hell);
 }
-.deed--text {
-  margin-top: -1rem; /* it belongs to the picture above it */
-}
-.deed--text h3 {
+.deed--lead h3 {
   margin-top: 0;
 }
 @media (min-width: 48rem) {
-  /* Seven columns: a 16:9 picture over four of them and a 4:3 picture over three come out at
-     (almost) the same height. */
   .deeds {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* Row 1: one picture across, two texts under it. The second text is its own list item, laid
-     into the right-hand columns of the same row and pushed down by the picture's height:
-     the picture is as wide as the grid, the item three columns, hence the sum below. */
   .deed--lead {
     grid-column: 1 / -1;
-    grid-row: 1;
-  }
-  .deed--lead > h3,
-  .deed--lead > p {
-    max-width: calc((100% - 6 * var(--gap)) * 4 / 7 + 3 * var(--gap));
-    padding-right: 1rem;
-  }
-  .deed--text {
-    grid-column: 5 / -1;
-    grid-row: 1;
-    margin-top: calc((100% * 7 / 3 + var(--gap) * 4 / 3) * 9 / 21);
-  }
-  .deed--text h3 {
-    margin-top: 1.1rem;
-  }
-  /* Row 2: the two pictures share the row; subgrid keeps picture, heading and text in line */
-  .deed--tile {
-    grid-row: 2 / span 3;
-    display: grid;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-  }
-  .deed--tile .shot,
-  .deed--tile .shot picture {
-    height: 100%;
-  }
-  .deed--tile .shot picture {
-    aspect-ratio: auto;
-  }
-  .deed--narrow {
-    grid-column: 1 / span 3;
-  }
-  .deed--broad {
-    grid-column: 4 / -1;
-  }
-  @supports not (grid-template-rows: subgrid) {
-    .deed--tile {
-      display: block;
-    }
-    .deed--tile .shot picture {
-      aspect-ratio: var(--ar);
-    }
-  }
-  /* Row 3: picture left, text beside it */
-  .deed--side {
-    grid-column: 1 / -1;
-    grid-row: 5;
-    display: grid;
-    grid-template-columns: subgrid;
-    align-items: end;
-  }
-  .deed--side .shot {
-    grid-column: 1 / span 4;
-  }
-  .deed--side .deed__text {
-    grid-column: 5 / -1;
-    padding-bottom: 0.4rem;
-  }
-  .deed--side h3 {
-    margin-top: 0;
+    max-width: 40rem;
   }
 }
 
@@ -1805,6 +1926,67 @@ kbd {
   }
 }
 
+/* ---------- motion ----------
+ * Three things move by themselves: the hero loop, the five clips, and the lantern's glow when it
+ * enters an era. Everything else only answers the pointer or the keyboard. One easing, three
+ * durations (the tokens at the top). Only opacity, colour and transform change, never layout.
+ * Under prefers-reduced-motion none of this applies: no loop starts, nothing eases, nothing swells.
+ */
+@property --glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f2c14e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  .btn::before,
+  .hero__pause,
+  .motion,
+  .clip__toggle .badge,
+  .trailer__play-icon,
+  .lang a,
+  .bar__nav a,
+  .faq summary {
+    transition:
+      color var(--t-fast) var(--ease),
+      background-color var(--t-fast) var(--ease),
+      border-color var(--t-fast) var(--ease),
+      opacity var(--t-fast) var(--ease);
+  }
+  .faq summary::after {
+    transition: transform var(--t-fast) var(--ease);
+  }
+  .bar {
+    transition: background-color var(--t-state) var(--ease);
+  }
+  .clip__video {
+    transition: opacity var(--t-state) var(--ease);
+  }
+  .staff__light {
+    transition: --glow var(--t-state) var(--ease);
+  }
+  .staff__light.is-entering::before {
+    animation: lantern-swell 900ms var(--ease) 1;
+  }
+  .hero__loop {
+    transition: opacity var(--t-swap) var(--ease);
+  }
+}
+@keyframes lantern-swell {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
 /* ---------- print ---------- */
 @media print {
   :root {
@@ -1838,6 +2020,9 @@ kbd {
   .hero__media::after,
   .trailer__video,
   .trailer__play,
+  .clip__video,
+  .clip__toggle,
+  .doing__control,
   .shot__tag,
   .closing__lantern,
   .era__date::before {

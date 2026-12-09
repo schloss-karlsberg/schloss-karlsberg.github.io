@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import de from './content/de.mjs';
 import en from './content/en.mjs';
 import * as credits from './credits.mjs';
-import { attribution, heroLoops, slots, trailer } from './media.mjs';
+import { attribution, clips, heroLoops, slots, trailer } from './media.mjs';
 import { creditsPage, homePage, legalPage, notFoundPage } from './template.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,7 +43,7 @@ cpSync(join(src, 'LICENSE-lantern.txt'), join(out, 'assets/LICENSE-lantern.txt')
 // --- pages ---------------------------------------------------------------------------------------
 const pages = [];
 const bytes = (file) => statSync(join(out, file)).size;
-const ctx = (c, base) => ({ c, cfg, media, slots, heroLoops, trailer, attribution, credits, bytes, base, assetVersion });
+const ctx = (c, base) => ({ c, cfg, media, slots, heroLoops, clips, trailer, attribution, credits, bytes, base, assetVersion });
 if (!heroLoops[cfg.heroLoop]) throw new Error(`site.config.json: heroLoop must be one of ${Object.keys(heroLoops).join(', ')}`);
 
 pages.push(write('index.html', homePage(ctx(de, ''), en)));

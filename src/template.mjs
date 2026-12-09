@@ -24,8 +24,8 @@ const stamp = (label) => `<span class="stamp stamp--${LABEL_KIND[label] ?? 'fact
 const ERA_KEYS = ['today', 'summer', 'winter', 'fire', 'ruin'];
 
 /**
- * @param {object} ctx  { c: content, cfg: site config, media: generated manifest, slots, heroLoops, trailer,
- *                        attribution, credits, bytes(file), base, assetVersion }
+ * @param {object} ctx  { c: content, cfg: site config, media: generated manifest, slots, heroLoops, clips,
+ *                        trailer, attribution, credits, bytes(file), base, assetVersion }
  */
 export function createHelpers(ctx) {
   const { c, media, slots, base } = ctx;
@@ -285,45 +285,67 @@ export function homePage(ctx, other) {
 </section>`;
 
   // --- what you do -----------------------------------------------------------------------------
-  // Five things, four pictures. The first picture runs full width and carries two texts: walking
-  // and photographing both belong to the present-day wood it shows.
+  // Five things, five short looping clips: the page's one section that is alive after the hero.
+  // Each clip is a lazy picture: its first frame. The video itself waits in a <noscript>: without
+  // JavaScript it is a plain player with native controls and that frame as its poster; with it,
+  // `site.js` takes the markup out of the <noscript>, drops controls and poster, and plays the
+  // clip only while it is in view (see there). Either way nothing of a clip loads unasked.
+  const pauseGlyph = '<span class="badge" aria-hidden="true"><span class="glyph"></span></span>';
+  /** The JPEG a <video poster> shows to visitors without JavaScript (the attribute takes one file). */
+  const posterFor = (name) => (ctx.media[name].variants.jpg.find((v) => v.width >= 1280) ?? ctx.media[name].variants.jpg.at(-1)).file;
+  const clipFigure = (item, { sizes, cls = '' }) => {
+    const clip = ctx.clips[item.clip];
+    const slot = slots[clip.poster];
+    const [fx, fy] = slot.focus;
+    const data = { mp4: Object.fromEntries(Object.entries(clip.mp4).map(([k, v]) => [k, h.url(v)])), webm: clip.webm ? h.url(clip.webm) : null };
+    return `<figure class="clip ${cls}" style="--pos:${Math.round(fx * 100)}% ${Math.round(fy * 100)}%${clip.zoom ? `;--zoom:${clip.zoom}` : ''}" data-clip='${JSON.stringify(data)}'>
+          <picture>
+        ${h.img(clip.poster, { sizes })}
+          </picture>
+          <noscript><video class="clip__video" muted loop playsinline preload="none" controls poster="${h.url(posterFor(clip.poster))}" width="1280" height="720" aria-label="${esc(slot.alt[c.lang])}">
+            <source src="${h.url(clip.mp4[720])}" type="video/mp4">
+          </video></noscript>
+          <button class="clip__toggle" type="button" hidden data-pause="${esc(c.doing.pauseOne(item.title))}" data-play="${esc(c.doing.playOne(item.title))}" aria-label="${esc(c.doing.playOne(item.title))}">${pauseGlyph}</button>
+        </figure>`;
+  };
   const d = c.doing.items;
   const deedText = (item) => `<h3>${esc(item.title)}</h3>
         <p>${esc(item.text)}</p>`;
+  const tileSizes = '(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw';
   const doing = `<section class="doing" id="${c.ids.doing}" aria-labelledby="doing-h">
+  <div class="doing__band">
+    <div class="wrap doing__head">
+      <h2 id="doing-h">${esc(c.doing.heading)}</h2>
+      <p class="doing__control">
+        <button class="motion" type="button" hidden data-pause="${esc(c.doing.pauseAll)}" data-play="${esc(c.doing.playAll)}">${pauseGlyph}<span class="motion__label">${esc(c.doing.pauseAll)}</span></button>
+        <span class="doing__hint">${esc(c.doing.hint)}</span>
+      </p>
+    </div>
+    ${clipFigure(d[0], { sizes: '100vw', cls: 'clip--band' })}
+  </div>
   <div class="wrap">
-    <h2 id="doing-h">${esc(c.doing.heading)}</h2>
     <ul class="deeds">
       <li class="deed deed--lead">
-        ${h.shot(d[0].slot, { sizes: '(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw', position: true })}
         ${deedText(d[0])}
       </li>
-      <li class="deed deed--text">
-        ${deedText(d[1])}
-      </li>
-      <li class="deed deed--tile deed--narrow">
-        ${h.shot(d[2].slot, { sizes: '(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw' })}
-        ${deedText(d[2])}
-      </li>
-      <li class="deed deed--tile deed--broad">
-        ${h.shot(d[3].slot, { sizes: '(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw' })}
-        ${deedText(d[3])}
-      </li>
-      <li class="deed deed--side">
-        ${h.shot(d[4].slot, { sizes: '(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw' })}
-        <div class="deed__text">
-        ${deedText(d[4])}
-        </div>
-      </li>
+      ${d
+        .slice(1)
+        .map((item) => `<li class="deed">
+        ${clipFigure(item, { sizes: tileSizes })}
+        ${deedText(item)}
+      </li>`)
+        .join('\n      ')}
     </ul>
   </div>
 </section>`;
 
   // --- trailer ---------------------------------------------------------------------------------
   // Click to play: `preload="none"`, so no byte of the film is fetched before the visitor starts
-  // it. The poster is a lazy picture under the video, not the `poster` attribute: browsers fetch
-  // that attribute's file at once, however far down the page the video is. With JavaScript a
-  // large play button lies over the poster, and small screens get a 720p file by default.
+  // it. With JavaScript the frame shows a lazy picture with one large play button, and the video
+  // (taken out of the <noscript> by `site.js`, without its poster) appears when it plays; large
+  // screens then get the 1080p file. Without JavaScript the <noscript> holds a plain player with
+  // native controls, the 720p file and a poster. The `poster` attribute is kept out of the
+  // scripted page because browsers fetch that file at once, however far down the video is.
   const t = ctx.trailer[c.lang];
   const mb = (file) => Math.round(ctx.bytes(file) / 1e6);
   const trailer = `<section class="trailer" id="${c.ids.trailer}" aria-labelledby="trailer-h">
@@ -333,13 +355,13 @@ export function homePage(ctx, other) {
       <picture class="trailer__poster">
         ${h.img('trailerPoster', { sizes: '(min-width: 80rem) 76rem, 100vw', alt: '' })}
       </picture>
-      <video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" width="${ctx.trailer.width}" height="${ctx.trailer.height}" aria-label="${esc(c.trailer.label)}" data-large="${h.url(t.src)}">
+      <noscript><video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" poster="${h.url(posterFor('trailerPoster'))}" width="${ctx.trailer.width}" height="${ctx.trailer.height}" aria-label="${esc(c.trailer.label)}" data-large="${h.url(t.src)}">
         <source src="${h.url(t.small)}" type="video/mp4">
         ${t.captions
           .map((k) => `<track kind="captions" src="${h.url(k.src)}" srclang="${k.srclang}" label="${esc(k.label)}"${k.default ? ' default' : ''}>`)
           .join('\n        ')}
         <p>${esc(c.trailer.fallback)} <a href="${h.url(t.src)}">${esc(c.trailer.download)}</a></p>
-      </video>
+      </video></noscript>
       <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">${esc(c.trailer.play)}</span> <span class="trailer__play-time">${esc(ctx.trailer.duration)}</span></button>
     </div>
     <p class="trailer__note">${esc(c.trailer.note(ctx.trailer.duration, mb(t.src), mb(t.small)))} <a href="${h.url(t.src)}" download>${esc(c.trailer.download)}</a></p>

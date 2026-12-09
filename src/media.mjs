@@ -15,6 +15,8 @@
 // line (see `attribution` below), which the page prints under the trailer, once in the journey,
 // in every footer and on the credits pages.
 
+import { readFileSync } from 'node:fs';
+
 const S = 'media/stills';
 
 const WIDE = [640, 960, 1280, 1920, 2560];
@@ -165,50 +167,64 @@ export const slots = {
     },
   },
 
-  // --- What you do -------------------------------------------------------------------------------
-  doWalk: {
-    label: 'D1',
-    aspect: [21, 9],
-    widths: WIDE,
-    src: `${S}/d1-heute-weg.jpg`,
-    focus: [0.5, 0.62],
-    alt: {
-      de: 'Ein Weg führt am Karlsbergweiher entlang durch den Herbstwald. Darauf geht, ganz klein, eine Gestalt in roter Jacke.',
-      en: 'A path runs along the Karlsbergweiher pond through the autumn wood. On it, very small, walks a figure in a red jacket.',
-    },
-  },
-  doSneak: {
-    label: 'D3',
-    aspect: [4, 3],
-    widths: TILE,
-    src: `${S}/d3-1793-02-schleichen.jpg`,
-    focus: [0.4, 0.5],
-    alt: {
-      de: 'Geduckt im Schnee, den Messstab auf dem Rücken. Wenige Schritte voraus steht ein Hund aus Rauch mit glühenden Augen.',
-      en: 'Crouched in the snow, the surveyor’s staff on the back. A few steps ahead stands a hound of smoke with glowing eyes.',
-    },
-  },
-  doFight: {
-    label: 'D4',
+  // --- What you do: the first frame of each looping clip, pixel for pixel ----------------------
+  // Extracted from the 1080p file (`ffmpeg -i <clip>-1080.mp4 -frames:v 1`), so picture and video
+  // show the same frame and the start of a clip cannot be seen.
+  ucGehen: {
+    label: 'U1',
     aspect: [16, 9],
-    widths: TILE,
-    src: `${S}/d4-kampf-schuldbuch.jpg`,
+    widths: [640, 960, 1280, 1920],
+    src: 'media/usecases/uc-gehen.jpg',
+    focus: [0.5, 0.56],
+    alt: {
+      de: 'Eine Gestalt in roter Jacke geht auf einem Waldweg durch das Novemberlicht, zwischen hohen Stämmen.',
+      en: 'A figure in a red jacket walks along a forest path through November light, between tall trunks.',
+    },
+  },
+  ucFotografieren: {
+    label: 'U2',
+    aspect: [16, 9],
+    widths: [480, 800, 1280],
+    src: 'media/usecases/uc-fotografieren.jpg',
     focus: [0.5, 0.5],
     alt: {
-      de: 'Ein riesiges aufgeschlagenes Buch mit Flügeln aus Seiten schwebt in der Dämmerung. Davor steht eine Gestalt in roter Jacke, um die Funken stieben.',
-      en: 'A giant open book with wings of pages hovers at dusk. In front of it stands a figure in a red jacket in a spray of sparks.',
+      de: 'Im Sucher der Handykamera äsen eine Ricke und ihr Kitz zwischen den Bäumen. Eines hebt den Kopf.',
+      en: 'In the phone camera’s viewfinder a roe doe and her fawn graze between the trees. One lifts its head.',
     },
   },
-  doChoose: {
-    label: 'D5',
+  ucSchleichen: {
+    label: 'U3',
     aspect: [16, 9],
-    widths: TILE,
-    src: `${S}/d5-1793-07-wahl.jpg`,
-    focus: [0.5, 0.5],
+    widths: [480, 800, 1280],
+    src: 'media/usecases/uc-schleichen.jpg',
+    focus: [0.55, 0.52],
+    alt: {
+      de: 'Schneenacht: eine geduckte Gestalt mit gelöschter Laterne. Wenige Meter vor ihr trabt ein Hund aus Rauch mit glühenden Augen vorbei.',
+      en: 'A snowy night: a crouched figure with a dark lantern. A few metres ahead a hound of smoke with glowing eyes trots past.',
+    },
+  },
+  ucKaempfen: {
+    label: 'U4',
+    aspect: [16, 9],
+    widths: [480, 800, 1280, 1600],
+    src: 'media/usecases/uc-kaempfen.jpg',
+    focus: [0.42, 0.45],
     palace: true,
     alt: {
-      de: 'Im brennenden Festsaal wartet rechts Hanne. Am Boden markieren helle Ringe drei Gegenstände, von denen sich einer retten lässt.',
-      en: 'Hanne waits on the right of the burning ballroom. Bright rings mark three objects on the floor. You can save one of them.',
+      de: 'Unter einem riesigen aufgeschlagenen Buch füllt sich ein roter Ring. Eine kleine Gestalt rollt hinaus und antwortet mit einem Lichtkegel.',
+      en: 'A red ring fills under a giant open book. A small figure rolls out of it and answers with a cone of light.',
+    },
+  },
+  ucWaehlen: {
+    label: 'U5',
+    aspect: [16, 9],
+    widths: [480, 800, 1280],
+    src: 'media/usecases/uc-waehlen.jpg',
+    focus: [0.55, 0.55],
+    palace: true,
+    alt: {
+      de: 'Im brennenden Festsaal wartet Hanne. Helle Ringe am Boden markieren drei Dinge, Funken steigen auf.',
+      en: 'Hanne waits in the burning ballroom. Bright rings on the floor mark three things; sparks rise.',
     },
   },
 
@@ -249,7 +265,16 @@ export const slots = {
 };
 
 // --- Video ----------------------------------------------------------------------------------------
-// Paths are relative to `site/`. The files are copied there as delivered (see media/README.md).
+// Every video and captions file lies in `site/media/` under a content-hashed name. The manifest
+// `src/video.json` maps the logical name (`trailer-de.mp4`) to the stored one; `scripts/video.mjs`
+// writes both. To swap a file (a new cut of the trailer, say): run that script, then build.
+
+const manifest = JSON.parse(readFileSync(new URL('./video.json', import.meta.url), 'utf8'));
+const stored = (name) => {
+  if (!manifest[name]) throw new Error(`src/video.json has no entry for ${name} (run scripts/video.mjs)`);
+  return manifest[name].file;
+};
+const bytes = (name) => manifest[name]?.bytes ?? Infinity;
 
 /**
  * The two silent hero loops. Which one the page uses is `heroLoop` in `site.config.json`
@@ -257,43 +282,71 @@ export const slots = {
  * plays video plays it, and here it is the smaller file), WebM as the fallback where H.264 is
  * missing. `minWidth` is the viewport width in CSS pixels from which a source is used.
  */
-const loop = (files) => files.map((file) => ({
-  src: `media/${file}`,
-  type: file.endsWith('.mp4') ? 'video/mp4' : 'video/webm',
-  minWidth: file.includes('-1080.') ? 1024 : 0,
-}));
+const loop = (name) => [
+  { src: stored(`${name}-1080.mp4`), type: 'video/mp4', minWidth: 1024 },
+  { src: stored(`${name}-1080.webm`), type: 'video/webm', minWidth: 1024 },
+  { src: stored(`${name}-720.mp4`), type: 'video/mp4', minWidth: 0 },
+  { src: stored(`${name}-720.webm`), type: 'video/webm', minWidth: 0 },
+];
 export const heroLoops = {
-  night: { poster: 'hero', sources: loop([
-    'hero-loop-1080.71cca1223ce1.mp4',
-    'hero-loop-1080.9405d68f0399.webm',
-    'hero-loop-720.32ccc31a5a8f.mp4',
-    'hero-loop-720.73ff290cb606.webm',
-  ]) },
-  fire: { poster: 'heroFire', sources: loop([
-    'hero-fire-1080.115e05bd5a31.mp4',
-    'hero-fire-1080.ba982af21f03.webm',
-    'hero-fire-720.e45ed75a2aa1.mp4',
-    'hero-fire-720.f08a9e50434f.webm',
-  ]) },
+  night: { poster: 'hero', sources: loop('hero-loop') },
+  fire: { poster: 'heroFire', sources: loop('hero-fire') },
 };
 
+/**
+ * The five looping clips of "What you do": 16:9, about six seconds, seamless, no audio track.
+ * `mp4` holds the renditions by height; the page picks 540p on small screens, 720p from tablet
+ * width up and 1080p only where the clip is shown wide (wider than 1280 CSS pixels, or from
+ * 900 CSS pixels on a dense screen, which is the walking band on a laptop). `webm` (720p,
+ * VP9) is offered only where it is clearly smaller than the 720p MP4; the script uses it when
+ * the browser says it plays VP9 and falls back to the MP4 if it then does not.
+ * `zoom` shows a clip enlarged around its focus point (the fight's figure is small).
+ */
+const clip = (name, poster, extra = {}) => {
+  const key = (suffix) => `uc-${name}-${suffix}`;
+  const webmIsWorthIt = bytes(key('720.webm')) < 0.85 * bytes(key('720.mp4'));
+  return {
+    poster,
+    mp4: { 540: stored(key('540.mp4')), 720: stored(key('720.mp4')), 1080: stored(key('1080.mp4')) },
+    webm: webmIsWorthIt ? stored(key('720.webm')) : null,
+    bytes: { 540: bytes(key('540.mp4')), 720: bytes(key('720.mp4')), 1080: bytes(key('1080.mp4')), webm: bytes(key('720.webm')) },
+    ...extra,
+  };
+};
+export const clips = {
+  gehen: clip('gehen', 'ucGehen'),
+  fotografieren: clip('fotografieren', 'ucFotografieren'),
+  schleichen: clip('schleichen', 'ucSchleichen'),
+  kaempfen: clip('kaempfen', 'ucKaempfen', { zoom: 1.25 }),
+  waehlen: clip('waehlen', 'ucWaehlen'),
+};
+
+/**
+ * The trailer, one file per language. `small` is the 720p rendition (the default without
+ * JavaScript and on small screens), `src` the 1080p one. A new cut is a matter of
+ * `node scripts/video.mjs trailer-de.mp4 trailer-de-720.mp4 trailer-de.vtt ...`, the duration
+ * below, and a build.
+ */
 export const trailer = {
   width: 1920,
   height: 1080,
   duration: '1:15',
   de: {
-    src: 'media/trailer-de.2ae5a364694e.mp4',
-    small: 'media/trailer-de-720.8d0089eb6987.mp4', // native default; wide desktops can request 1080p
+    src: stored('trailer-de.mp4'),
+    small: stored('trailer-de-720.mp4'),
     // German sound, German captions: available, not switched on.
-    captions: [{ src: 'media/trailer-de.98d2c646cb6c.vtt', srclang: 'de', label: 'Deutsch', default: false }],
+    captions: [{ src: stored('trailer-de.vtt'), srclang: 'de', label: 'Deutsch', default: false }],
   },
   en: {
-    src: 'media/trailer-en.8416c4acc42f.mp4',
-    small: 'media/trailer-en-720.22889360099c.mp4',
+    src: stored('trailer-en.mp4'),
+    small: stored('trailer-en-720.mp4'),
     // English titles, German voice: the English captions are switched on.
-    captions: [{ src: 'media/trailer-en.6a00f5663bd3.vtt', srclang: 'en', label: 'English', default: true }],
+    captions: [{ src: stored('trailer-en.vtt'), srclang: 'en', label: 'English', default: true }],
   },
 };
+
+/** Every stored video and captions file, for `scripts/check.mjs`. */
+export const videoManifest = manifest;
 
 /** The line that must accompany the trailer, the hero loops and every `palace: true` picture. */
 export const attribution = {

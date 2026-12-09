@@ -4,13 +4,16 @@
   "version": "0.1.0",
   "description": "Landing page for Karlsberg Quest, German and English. A static site without runtime dependencies.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node src/build.mjs",
     "media": "node scripts/media.mjs",
     "serve": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
     "shots": "node scripts/shots.mjs",
-    "cards": "node scripts/cards.mjs"
+    "cards": "node scripts/cards.mjs",
+    "video": "node scripts/video.mjs"
   }
 }

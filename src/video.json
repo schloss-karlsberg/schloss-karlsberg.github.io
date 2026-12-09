@@ -1,0 +1,130 @@
+{
+  "hero-fire-1080.mp4": {
+    "file": "media/hero-fire-1080.115e05bd5a31.mp4",
+    "bytes": 5083327
+  },
+  "hero-fire-1080.webm": {
+    "file": "media/hero-fire-1080.ba982af21f03.webm",
+    "bytes": 5651941
+  },
+  "hero-fire-720.mp4": {
+    "file": "media/hero-fire-720.e45ed75a2aa1.mp4",
+    "bytes": 1972981
+  },
+  "hero-fire-720.webm": {
+    "file": "media/hero-fire-720.f08a9e50434f.webm",
+    "bytes": 2250493
+  },
+  "hero-loop-1080.mp4": {
+    "file": "media/hero-loop-1080.71cca1223ce1.mp4",
+    "bytes": 3801216
+  },
+  "hero-loop-1080.webm": {
+    "file": "media/hero-loop-1080.9405d68f0399.webm",
+    "bytes": 5428324
+  },
+  "hero-loop-720.mp4": {
+    "file": "media/hero-loop-720.32ccc31a5a8f.mp4",
+    "bytes": 1677473
+  },
+  "hero-loop-720.webm": {
+    "file": "media/hero-loop-720.73ff290cb606.webm",
+    "bytes": 2052732
+  },
+  "trailer-de-720.mp4": {
+    "file": "media/trailer-de-720.8d0089eb6987.mp4",
+    "bytes": 17572458
+  },
+  "trailer-de.mp4": {
+    "file": "media/trailer-de.2ae5a364694e.mp4",
+    "bytes": 49487367
+  },
+  "trailer-de.vtt": {
+    "file": "media/trailer-de.98d2c646cb6c.vtt",
+    "bytes": 1066
+  },
+  "trailer-en-720.mp4": {
+    "file": "media/trailer-en-720.22889360099c.mp4",
+    "bytes": 17556003
+  },
+  "trailer-en.mp4": {
+    "file": "media/trailer-en.8416c4acc42f.mp4",
+    "bytes": 49586060
+  },
+  "trailer-en.vtt": {
+    "file": "media/trailer-en.6a00f5663bd3.vtt",
+    "bytes": 1044
+  },
+  "uc-fotografieren-1080.mp4": {
+    "file": "media/uc-fotografieren-1080.166d461dd9cc.mp4",
+    "bytes": 1007905
+  },
+  "uc-fotografieren-540.mp4": {
+    "file": "media/uc-fotografieren-540.3678b808a45f.mp4",
+    "bytes": 332172
+  },
+  "uc-fotografieren-720.mp4": {
+    "file": "media/uc-fotografieren-720.570dcba5ef12.mp4",
+    "bytes": 521993
+  },
+  "uc-fotografieren-720.webm": {
+    "file": "media/uc-fotografieren-720.43b5f3075dc6.webm",
+    "bytes": 266614
+  },
+  "uc-gehen-1080.mp4": {
+    "file": "media/uc-gehen-1080.ff93a74e67e0.mp4",
+    "bytes": 2534509
+  },
+  "uc-gehen-540.mp4": {
+    "file": "media/uc-gehen-540.c90c7b45cca4.mp4",
+    "bytes": 667037
+  },
+  "uc-gehen-720.mp4": {
+    "file": "media/uc-gehen-720.f4a83b6f5e60.mp4",
+    "bytes": 1168159
+  },
+  "uc-gehen-720.webm": {
+    "file": "media/uc-gehen-720.ffeafe5d1664.webm",
+    "bytes": 874351
+  },
+  "uc-kaempfen-1080.mp4": {
+    "file": "media/uc-kaempfen-1080.aa32a8798498.mp4",
+    "bytes": 2597479
+  },
+  "uc-kaempfen-540.mp4": {
+    "file": "media/uc-kaempfen-540.f0956da68a02.mp4",
+    "bytes": 693361
+  },
+  "uc-kaempfen-720.mp4": {
+    "file": "media/uc-kaempfen-720.9e91dcb7fb14.mp4",
+    "bytes": 1153289
+  },
+  "uc-schleichen-1080.mp4": {
+    "file": "media/uc-schleichen-1080.16d4d2bdae3a.mp4",
+    "bytes": 2299157
+  },
+  "uc-schleichen-540.mp4": {
+    "file": "media/uc-schleichen-540.3385012b53bd.mp4",
+    "bytes": 656302
+  },
+  "uc-schleichen-720.mp4": {
+    "file": "media/uc-schleichen-720.1f1af71450ab.mp4",
+    "bytes": 1087176
+  },
+  "uc-waehlen-1080.mp4": {
+    "file": "media/uc-waehlen-1080.8ceabf62f0bf.mp4",
+    "bytes": 1825440
+  },
+  "uc-waehlen-540.mp4": {
+    "file": "media/uc-waehlen-540.48840ef2e42e.mp4",
+    "bytes": 487361
+  },
+  "uc-waehlen-720.mp4": {
+    "file": "media/uc-waehlen-720.186a8cd74923.mp4",
+    "bytes": 811754
+  },
+  "uc-waehlen-720.webm": {
+    "file": "media/uc-waehlen-720.62741f2fcb7e.webm",
+    "bytes": 469080
+  }
+}

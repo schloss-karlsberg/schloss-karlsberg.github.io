@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import de from '../src/content/de.mjs';
 import en from '../src/content/en.mjs';
-import { attribution, heroLoops, slots, trailer } from '../src/media.mjs';
+import { attribution, clips, heroLoops, slots, trailer, videoManifest } from '../src/media.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const site = join(root, 'site');
@@ -96,17 +96,31 @@ function checkCSS(css, path) {
 }
 
 const srcset = (value) => value.split(',').map((entry) => entry.trim().split(/\s+/)[0]);
-const videoNames = [
-  ...Object.values(heroLoops).flatMap(({ sources }) => sources.map(({ src }) => src)),
-  ...[trailer.de, trailer.en].flatMap(({ src, small, captions }) => [src, small, ...captions.map((t) => t.src)]),
-];
-for (const file of videoNames) {
+// Videos and captions: every file the manifest names is there under its content hash, with the
+// recorded size, and site/media holds no video the manifest does not know.
+const videoNames = Object.values(videoManifest).map(({ file }) => file);
+for (const [name, { file, bytes }] of Object.entries(videoManifest)) {
   const asset = join(site, file);
   if (!existsSync(asset)) fail(file, 'missing video or captions');
   else {
     const hash = createHash('sha256').update(readFileSync(asset)).digest('hex').slice(0, 12);
     if (!file.includes(`.${hash}.`)) fail(file, 'filename must contain the first 12 hex digits of its SHA-256');
+    if (statSync(asset).size !== bytes) fail(file, `src/video.json records another size for ${name}`);
   }
+}
+for (const file of readdirSync(join(site, 'media')).filter((f) => /\.(mp4|webm|vtt)$/.test(f))) {
+  if (!videoNames.includes(`media/${file}`)) fail(`media/${file}`, 'video or captions file that src/video.json does not name');
+}
+const used = new Set([
+  ...Object.values(heroLoops).flatMap(({ sources }) => sources.map(({ src }) => src)),
+  ...Object.values(clips).flatMap(({ mp4, webm }) => [...Object.values(mp4), ...(webm ? [webm] : [])]),
+  ...[trailer.de, trailer.en].flatMap(({ src, small, captions }) => [src, small, ...captions.map((t) => t.src)]),
+]);
+for (const file of used) if (!videoNames.includes(file)) fail(file, 'used on the page but not in src/video.json');
+// a clip file that nothing plays is dead weight on every deploy (the two hero loops stay: one
+// line in site.config.json switches between them)
+for (const [name, { file }] of Object.entries(videoManifest)) {
+  if (name.startsWith('uc-') && !used.has(file)) fail(file, `src/video.json names ${name}, but no clip plays it`);
 }
 
 for (const [path, { tags, html }] of localFiles) {
@@ -152,6 +166,10 @@ for (const [path, { tags, html }] of localFiles) {
     for (const key of ['src', 'poster', 'data-large', 'imagesrcset', 'srcset']) {
       if (a[key]) for (const url of key.endsWith('srcset') ? srcset(a[key]) : [a[key]]) checkLocal(url, path);
     }
+    if (a['data-clip']) {
+      const { mp4, webm } = JSON.parse(decode(a['data-clip']));
+      for (const src of [...Object.values(mp4), ...(webm ? [webm] : [])]) checkLocal(src, path);
+    }
     if (a['data-loop']) {
       for (const { src } of JSON.parse(decode(a['data-loop']))) checkLocal(src, path);
     }
@@ -193,6 +211,14 @@ for (const [path, { tags, html }] of localFiles) {
     const film = find('video', { class: 'trailer__video' })[0]?.a;
     const track = trailer[c.lang].captions[0];
     if (!loop || loop.src || !['muted', 'loop', 'playsinline'].every((key) => key in loop)) fail(path, 'hero must start as a still with the muted loop configured');
+    // the five clips: a still first, nothing preloaded, native controls for visitors without the script
+    const clipVideos = find('video', { class: 'clip__video' }).map(({ a }) => a);
+    if (clipVideos.length !== Object.keys(clips).length ||
+      clipVideos.some((v) => v.preload !== 'none' || 'autoplay' in v || !('controls' in v) ||
+        !['muted', 'loop', 'playsinline', 'poster', 'width', 'height', 'aria-label'].every((key) => key in v)) ||
+      (html.match(/<noscript><video class="clip__video"/g) ?? []).length !== clipVideos.length ||
+      !html.includes('<noscript><video class="trailer__video"') ||
+      !find('button', { class: 'motion' }).length) fail(path, 'the use-case clips must be five still-first looping videos with a pause control');
     if (!film || !('controls' in film) || film.preload !== 'none' || !film['aria-describedby'] ||
       !find('track', { kind: 'captions', label: track.label, srclang: track.srclang }).some(({ a }) => a.src.endsWith(track.src))) {
       fail(path, 'incorrect trailer controls, description or captions');

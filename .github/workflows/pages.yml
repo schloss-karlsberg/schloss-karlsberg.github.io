@@ -36,3 +36,13 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      # The guard: the run only passes if the live address really serves THIS build. A deployment can
+      # report success while something else answers (it happened: GitHub's automatic Jekyll build
+      # served the rendered README for two hours, with status 200 all the way). The script compares
+      # the live pages, stylesheet and script byte for byte with site/ and retries for up to 12
+      # minutes, longer than the CDN may keep the old files; on failure it prints what it saw.
+      - name: Verify the live pages
+        timeout-minutes: 15
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: bash scripts/verify-live.sh "$PAGE_URL" 12

@@ -32,8 +32,8 @@
 <link rel="icon" href="../assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=2395c7a7">
-<script src="../assets/site.js?v=2395c7a7" defer></script>
+<link rel="stylesheet" href="../assets/styles.css?v=f34e4a2e">
+<script src="../assets/site.js?v=f34e4a2e" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -109,7 +109,7 @@
   <div class="wrap journey__head">
     <h2 id="journey-h">Five eras, one hill</h2>
     <p class="lead">Every era is the same place, seen again. The time travel starts at the Karlsbergquelle, the spring below the palace.</p>
-    <p class="media-credit">Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Applies to every picture on this page that shows the palace.</p>
+    <p class="media-credit">Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Applies to every picture and clip on this page that shows the palace.</p>
   </div>
   <div class="journey__track">
     <div class="staff" aria-hidden="true"><span class="staff__light"><svg class="staff__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -275,58 +275,91 @@
   </div>
 </section>
 <section class="doing" id="game" aria-labelledby="doing-h">
+  <div class="doing__band">
+    <div class="wrap doing__head">
+      <h2 id="doing-h">What you do</h2>
+      <p class="doing__control">
+        <button class="motion" type="button" hidden data-pause="Pause the clips" data-play="Play the clips"><span class="badge" aria-hidden="true"><span class="glyph"></span></span><span class="motion__label">Pause the clips</span></button>
+        <span class="doing__hint">Five short loops from the game, no sound.</span>
+      </p>
+    </div>
+    <figure class="clip clip--band" style="--pos:50% 56%" data-clip='{"mp4":{"540":"../media/uc-gehen-540.c90c7b45cca4.mp4","720":"../media/uc-gehen-720.f4a83b6f5e60.mp4","1080":"../media/uc-gehen-1080.ff93a74e67e0.mp4"},"webm":"../media/uc-gehen-720.ffeafe5d1664.webm"}'>
+          <picture>
+        <source type="image/avif" srcset="../media/ucGehen-640.avif 640w, ../media/ucGehen-960.avif 960w, ../media/ucGehen-1280.avif 1280w, ../media/ucGehen-1920.avif 1920w" sizes="100vw">
+        <source type="image/webp" srcset="../media/ucGehen-640.webp 640w, ../media/ucGehen-960.webp 960w, ../media/ucGehen-1280.webp 1280w, ../media/ucGehen-1920.webp 1920w" sizes="100vw">
+        <img src="../media/ucGehen-960.jpg" srcset="../media/ucGehen-640.jpg 640w, ../media/ucGehen-960.jpg 960w, ../media/ucGehen-1280.jpg 1280w, ../media/ucGehen-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="A figure in a red jacket walks along a forest path through November light, between tall trunks." loading="lazy" decoding="async">
+          </picture>
+          <noscript><video class="clip__video" muted loop playsinline preload="none" controls poster="../media/ucGehen-1280.jpg" width="1280" height="720" aria-label="A figure in a red jacket walks along a forest path through November light, between tall trunks.">
+            <source src="../media/uc-gehen-720.f4a83b6f5e60.mp4" type="video/mp4">
+          </video></noscript>
+          <button class="clip__toggle" type="button" hidden data-pause="Walk: pause the clip" data-play="Walk: play the clip" aria-label="Walk: play the clip"><span class="badge" aria-hidden="true"><span class="glyph"></span></span></button>
+        </figure>
+  </div>
   <div class="wrap">
-    <h2 id="doing-h">What you do</h2>
     <ul class="deeds">
       <li class="deed deed--lead">
-        <figure class="shot " style="--ar:21/9">
-      <picture>
-        <source type="image/avif" srcset="../media/doWalk-640.avif 640w, ../media/doWalk-960.avif 960w, ../media/doWalk-1280.avif 1280w, ../media/doWalk-1920.avif 1920w, ../media/doWalk-2560.avif 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw">
-        <source type="image/webp" srcset="../media/doWalk-640.webp 640w, ../media/doWalk-960.webp 960w, ../media/doWalk-1280.webp 1280w, ../media/doWalk-1920.webp 1920w, ../media/doWalk-2560.webp 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw">
-        <img src="../media/doWalk-960.jpg" srcset="../media/doWalk-640.jpg 640w, ../media/doWalk-960.jpg 960w, ../media/doWalk-1280.jpg 1280w, ../media/doWalk-1920.jpg 1920w, ../media/doWalk-2560.jpg 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw" width="2560" height="1097" alt="A path runs along the Karlsbergweiher pond through the autumn wood. On it, very small, walks a figure in a red jacket." style="object-position:50% 62%" loading="lazy" decoding="async">
-      </picture>
-    </figure>
         <h3>Walk</h3>
         <p>The ground is real: an elevation model from Saarland’s open laser-scan data, one measured point per metre. Paths, pond and spring are where you would find them outdoors.</p>
       </li>
-      <li class="deed deed--text">
+      <li class="deed">
+        <figure class="clip " style="--pos:50% 50%" data-clip='{"mp4":{"540":"../media/uc-fotografieren-540.3678b808a45f.mp4","720":"../media/uc-fotografieren-720.570dcba5ef12.mp4","1080":"../media/uc-fotografieren-1080.166d461dd9cc.mp4"},"webm":"../media/uc-fotografieren-720.43b5f3075dc6.webm"}'>
+          <picture>
+        <source type="image/avif" srcset="../media/ucFotografieren-480.avif 480w, ../media/ucFotografieren-800.avif 800w, ../media/ucFotografieren-1280.avif 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw">
+        <source type="image/webp" srcset="../media/ucFotografieren-480.webp 480w, ../media/ucFotografieren-800.webp 800w, ../media/ucFotografieren-1280.webp 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw">
+        <img src="../media/ucFotografieren-1280.jpg" srcset="../media/ucFotografieren-480.jpg 480w, ../media/ucFotografieren-800.jpg 800w, ../media/ucFotografieren-1280.jpg 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw" width="1280" height="720" alt="In the phone camera’s viewfinder a roe doe and her fawn graze between the trees. One lifts its head." loading="lazy" decoding="async">
+          </picture>
+          <noscript><video class="clip__video" muted loop playsinline preload="none" controls poster="../media/ucFotografieren-1280.jpg" width="1280" height="720" aria-label="In the phone camera’s viewfinder a roe doe and her fawn graze between the trees. One lifts its head.">
+            <source src="../media/uc-fotografieren-720.570dcba5ef12.mp4" type="video/mp4">
+          </video></noscript>
+          <button class="clip__toggle" type="button" hidden data-pause="Photograph: pause the clip" data-play="Photograph: play the clip" aria-label="Photograph: play the clip"><span class="badge" aria-hidden="true"><span class="glyph"></span></span></button>
+        </figure>
         <h3>Photograph</h3>
         <p>In the present you carry your phone. Good photos fill an album and unlock cards in the Codex. In the past you have no signal.</p>
       </li>
-      <li class="deed deed--tile deed--narrow">
-        <figure class="shot " style="--ar:4/3">
-      <picture>
-        <source type="image/avif" srcset="../media/doSneak-480.avif 480w, ../media/doSneak-800.avif 800w, ../media/doSneak-1200.avif 1200w, ../media/doSneak-1600.avif 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw">
-        <source type="image/webp" srcset="../media/doSneak-480.webp 480w, ../media/doSneak-800.webp 800w, ../media/doSneak-1200.webp 1200w, ../media/doSneak-1600.webp 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw">
-        <img src="../media/doSneak-1200.jpg" srcset="../media/doSneak-480.jpg 480w, ../media/doSneak-800.jpg 800w, ../media/doSneak-1200.jpg 1200w, ../media/doSneak-1600.jpg 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw" width="1600" height="1200" alt="Crouched in the snow, the surveyor’s staff on the back. A few steps ahead stands a hound of smoke with glowing eyes." loading="lazy" decoding="async">
-      </picture>
-    </figure>
+      <li class="deed">
+        <figure class="clip " style="--pos:55% 52%" data-clip='{"mp4":{"540":"../media/uc-schleichen-540.3385012b53bd.mp4","720":"../media/uc-schleichen-720.1f1af71450ab.mp4","1080":"../media/uc-schleichen-1080.16d4d2bdae3a.mp4"},"webm":null}'>
+          <picture>
+        <source type="image/avif" srcset="../media/ucSchleichen-480.avif 480w, ../media/ucSchleichen-800.avif 800w, ../media/ucSchleichen-1280.avif 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw">
+        <source type="image/webp" srcset="../media/ucSchleichen-480.webp 480w, ../media/ucSchleichen-800.webp 800w, ../media/ucSchleichen-1280.webp 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw">
+        <img src="../media/ucSchleichen-1280.jpg" srcset="../media/ucSchleichen-480.jpg 480w, ../media/ucSchleichen-800.jpg 800w, ../media/ucSchleichen-1280.jpg 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw" width="1280" height="720" alt="A snowy night: a crouched figure with a dark lantern. A few metres ahead a hound of smoke with glowing eyes trots past." loading="lazy" decoding="async">
+          </picture>
+          <noscript><video class="clip__video" muted loop playsinline preload="none" controls poster="../media/ucSchleichen-1280.jpg" width="1280" height="720" aria-label="A snowy night: a crouched figure with a dark lantern. A few metres ahead a hound of smoke with glowing eyes trots past.">
+            <source src="../media/uc-schleichen-720.1f1af71450ab.mp4" type="video/mp4">
+          </video></noscript>
+          <button class="clip__toggle" type="button" hidden data-pause="Sneak: pause the clip" data-play="Sneak: play the clip" aria-label="Sneak: play the clip"><span class="badge" aria-hidden="true"><span class="glyph"></span></span></button>
+        </figure>
         <h3>Sneak</h3>
         <p>You escape the pack; you do not beat it. Crouch, keep to hollow ways and cover, put out the lantern, cross water. The horn tells you what the hounds are doing.</p>
       </li>
-      <li class="deed deed--tile deed--broad">
-        <figure class="shot " style="--ar:16/9">
-      <picture>
-        <source type="image/avif" srcset="../media/doFight-480.avif 480w, ../media/doFight-800.avif 800w, ../media/doFight-1200.avif 1200w, ../media/doFight-1600.avif 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
-        <source type="image/webp" srcset="../media/doFight-480.webp 480w, ../media/doFight-800.webp 800w, ../media/doFight-1200.webp 1200w, ../media/doFight-1600.webp 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
-        <img src="../media/doFight-1200.jpg" srcset="../media/doFight-480.jpg 480w, ../media/doFight-800.jpg 800w, ../media/doFight-1200.jpg 1200w, ../media/doFight-1600.jpg 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw" width="1600" height="900" alt="A giant open book with wings of pages hovers at dusk. In front of it stands a figure in a red jacket in a spray of sparks." loading="lazy" decoding="async">
-      </picture>
-    </figure>
+      <li class="deed">
+        <figure class="clip " style="--pos:42% 45%;--zoom:1.25" data-clip='{"mp4":{"540":"../media/uc-kaempfen-540.f0956da68a02.mp4","720":"../media/uc-kaempfen-720.9e91dcb7fb14.mp4","1080":"../media/uc-kaempfen-1080.aa32a8798498.mp4"},"webm":null}'>
+          <picture>
+        <source type="image/avif" srcset="../media/ucKaempfen-480.avif 480w, ../media/ucKaempfen-800.avif 800w, ../media/ucKaempfen-1280.avif 1280w, ../media/ucKaempfen-1600.avif 1600w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw">
+        <source type="image/webp" srcset="../media/ucKaempfen-480.webp 480w, ../media/ucKaempfen-800.webp 800w, ../media/ucKaempfen-1280.webp 1280w, ../media/ucKaempfen-1600.webp 1600w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw">
+        <img src="../media/ucKaempfen-1280.jpg" srcset="../media/ucKaempfen-480.jpg 480w, ../media/ucKaempfen-800.jpg 800w, ../media/ucKaempfen-1280.jpg 1280w, ../media/ucKaempfen-1600.jpg 1600w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw" width="1600" height="900" alt="A red ring fills under a giant open book. A small figure rolls out of it and answers with a cone of light." loading="lazy" decoding="async">
+          </picture>
+          <noscript><video class="clip__video" muted loop playsinline preload="none" controls poster="../media/ucKaempfen-1280.jpg" width="1280" height="720" aria-label="A red ring fills under a giant open book. A small figure rolls out of it and answers with a cone of light.">
+            <source src="../media/uc-kaempfen-720.9e91dcb7fb14.mp4" type="video/mp4">
+          </video></noscript>
+          <button class="clip__toggle" type="button" hidden data-pause="Fight: pause the clip" data-play="Fight: play the clip" aria-label="Fight: play the clip"><span class="badge" aria-hidden="true"><span class="glyph"></span></span></button>
+        </figure>
         <h3>Fight</h3>
         <p>The surveyor’s staff strikes; hold the attack and it becomes a heavy blow. A roll gets you out of the way. The lantern’s Bannlicht opens what otherwise stays shut, such as the seal on the Schuldbuch, a ledger of debts as big as a door. Every enemy is invented: mist creatures, unpaid decrees on the wing, stone eaters.</p>
       </li>
-      <li class="deed deed--side">
-        <figure class="shot " style="--ar:16/9">
-      <picture>
-        <source type="image/avif" srcset="../media/doChoose-480.avif 480w, ../media/doChoose-800.avif 800w, ../media/doChoose-1200.avif 1200w, ../media/doChoose-1600.avif 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
-        <source type="image/webp" srcset="../media/doChoose-480.webp 480w, ../media/doChoose-800.webp 800w, ../media/doChoose-1200.webp 1200w, ../media/doChoose-1600.webp 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
-        <img src="../media/doChoose-1200.jpg" srcset="../media/doChoose-480.jpg 480w, ../media/doChoose-800.jpg 800w, ../media/doChoose-1200.jpg 1200w, ../media/doChoose-1600.jpg 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw" width="1600" height="900" alt="Hanne waits on the right of the burning ballroom. Bright rings mark three objects on the floor. You can save one of them." loading="lazy" decoding="async">
-      </picture>
-    </figure>
-        <div class="deed__text">
+      <li class="deed">
+        <figure class="clip " style="--pos:55% 55%" data-clip='{"mp4":{"540":"../media/uc-waehlen-540.48840ef2e42e.mp4","720":"../media/uc-waehlen-720.186a8cd74923.mp4","1080":"../media/uc-waehlen-1080.8ceabf62f0bf.mp4"},"webm":"../media/uc-waehlen-720.62741f2fcb7e.webm"}'>
+          <picture>
+        <source type="image/avif" srcset="../media/ucWaehlen-480.avif 480w, ../media/ucWaehlen-800.avif 800w, ../media/ucWaehlen-1280.avif 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw">
+        <source type="image/webp" srcset="../media/ucWaehlen-480.webp 480w, ../media/ucWaehlen-800.webp 800w, ../media/ucWaehlen-1280.webp 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw">
+        <img src="../media/ucWaehlen-1280.jpg" srcset="../media/ucWaehlen-480.jpg 480w, ../media/ucWaehlen-800.jpg 800w, ../media/ucWaehlen-1280.jpg 1280w" sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 46vw, 100vw" width="1280" height="720" alt="Hanne waits in the burning ballroom. Bright rings on the floor mark three things; sparks rise." loading="lazy" decoding="async">
+          </picture>
+          <noscript><video class="clip__video" muted loop playsinline preload="none" controls poster="../media/ucWaehlen-1280.jpg" width="1280" height="720" aria-label="Hanne waits in the burning ballroom. Bright rings on the floor mark three things; sparks rise.">
+            <source src="../media/uc-waehlen-720.186a8cd74923.mp4" type="video/mp4">
+          </video></noscript>
+          <button class="clip__toggle" type="button" hidden data-pause="Choose: pause the clip" data-play="Choose: play the clip" aria-label="Choose: play the clip"><span class="badge" aria-hidden="true"><span class="glyph"></span></span></button>
+        </figure>
         <h3>Choose</h3>
-        <p>In the end the chronicle is in your hands. The museum, the fire, or keep it: no ending is the right one, and each closes with a party.</p>
-        </div>
+        <p>In the burning ballroom you can save exactly one object. And in the end the chronicle is in your hands: the museum, the fire, or keep it. No ending is the right one, and each closes with a party.</p>
       </li>
     </ul>
   </div>
@@ -340,11 +373,11 @@
         <source type="image/webp" srcset="../media/trailerPoster-640.webp 640w, ../media/trailerPoster-960.webp 960w, ../media/trailerPoster-1280.webp 1280w, ../media/trailerPoster-1920.webp 1920w" sizes="(min-width: 80rem) 76rem, 100vw">
         <img src="../media/trailerPoster-960.jpg" srcset="../media/trailerPoster-640.jpg 640w, ../media/trailerPoster-960.jpg 960w, ../media/trailerPoster-1280.jpg 1280w, ../media/trailerPoster-1920.jpg 1920w" sizes="(min-width: 80rem) 76rem, 100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">
       </picture>
-      <video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" width="1920" height="1080" aria-label="Karlsberg Quest trailer" data-large="../media/trailer-en.8416c4acc42f.mp4">
+      <noscript><video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" poster="../media/trailerPoster-1280.jpg" width="1920" height="1080" aria-label="Karlsberg Quest trailer" data-large="../media/trailer-en.8416c4acc42f.mp4">
         <source src="../media/trailer-en-720.22889360099c.mp4" type="video/mp4">
         <track kind="captions" src="../media/trailer-en.6a00f5663bd3.vtt" srclang="en" label="English" default>
         <p>Your browser cannot play this video. <a href="../media/trailer-en.8416c4acc42f.mp4">Download in 1080p (MP4)</a></p>
-      </video>
+      </video></noscript>
       <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">Play the trailer</span> <span class="trailer__play-time">1:15</span></button>
     </div>
     <p class="trailer__note">1:15 minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: 18 MB, or 50 MB on large screens. <a href="../media/trailer-en.8416c4acc42f.mp4" download>Download in 1080p (MP4)</a></p>
@@ -525,7 +558,7 @@
       <p>All pictures and videos on this page were captured in the game.</p>
       <p>Terrain and historic maps: © GeoBasis-DE/LVGL-SL (2026), Data licence Germany – attribution – version 2.0; data processed.</p>
       <p>Paths, water and places: © OpenStreetMap contributors, ODbL 1.0.</p>
-      <p>Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. The palace of 1789 is a hypothesis. The line applies to the trailer, the video at the top of the page and every picture that shows the palace.</p>
+      <p>Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. The palace of 1789 is a hypothesis. The line applies to the trailer, the video at the top of the page and every picture and clip that shows the palace.</p>
     </section>
     <section>
       <h3>Typefaces</h3>

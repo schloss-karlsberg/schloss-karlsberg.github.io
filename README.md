@@ -48,8 +48,24 @@ Any static file server pointed at `site/` works as well.
 - **Two voices in the type.** The past prints in IM Fell English, the game's own typeface. The
   present speaks in Barlow, the lettering of trail signs and survey offices: navigation, keys,
   requirements, small print.
-- **Motion is the lantern and the loop, nothing else.** The hero loop plays only where it is
-  welcome; the lantern flickers; nothing slides in. Under `prefers-reduced-motion` all of it is off.
+- **Motion is the game, shown, and the lantern.** The hero loop and the five clips of "Was du
+  tust" play only where they are welcome; the lantern takes the light of the era it stands in;
+  nothing slides in. The rules are below.
+
+## Motion rules
+
+1. Three things move by themselves: the hero loop, the five clips of "Was du tust", and the
+   lantern's glow, which swells once when it enters an era. Nothing fades or slides in on scroll.
+2. Every video starts from a picture that is its own first frame, starts only after the page has
+   loaded and only while it is in view, pauses out of view and in a hidden tab, and has a visible,
+   keyboard-operable control that pauses it. Phones decode at most two clips at once.
+3. Under `prefers-reduced-motion: reduce` and with data saving on, nothing plays, eases or swells
+   by itself: the pictures stay, and a clip starts only when the visitor asks for it.
+4. One easing (`--ease`) and three durations: `--t-fast` (150 ms) answers pointer and focus,
+   `--t-state` (300 ms) is a change of state (the bar's ground, a clip starting, the lantern's
+   colour), `--t-swap` (1200 ms) is the hero's swap from picture to video.
+5. Only opacity, colour and transform change, never layout: nothing on the page moves another
+   thing out of its place.
 
 ## The hero: night or fire
 
@@ -73,15 +89,17 @@ of 28 July 1793. Change it, then `node src/build.mjs` and, for the social cards,
 | `src/template.mjs` | The page templates (plain functions returning HTML) |
 | `src/styles.css`, `src/site.js` | The stylesheet and the script, copied to `site/assets/` |
 | `src/media.mjs` | The media slots: which source fills which slot, focus points, alt texts, video sources, the attribution line |
+| `src/video.json`, `scripts/video.mjs` | The manifest of every video and captions file (logical name to content-hashed file), and the script that adds or replaces one |
 | `src/credits.mjs` | Music and sound credits of the trailer |
 | `src/build.mjs` | Builds `site/` from the above |
 | `scripts/media.mjs` | Cuts the responsive pictures (needs `ffmpeg`, `ffprobe`, `cwebp`) |
 | `scripts/check.mjs` | Checks the built pages: no foreign hosts, no broken links, alt texts, headings |
 | `scripts/serve.mjs` | Local preview server |
+| `scripts/verify-live.sh` | After a deploy: fails unless the live site serves `site/` byte for byte (`bash scripts/verify-live.sh https://schloss-karlsberg.github.io/ 0` checks once) |
 | `scripts/shots.mjs`, `scripts/cards.mjs` | Screenshots for review; social cards and PNG icons (need a Playwright install, see the files) |
 | `media/` | Sources of the pictures and what fills which slot ([`media/README.md`](media/README.md)) |
 | `site.config.json` | Site address, game address, repository, game version, hero loop |
-| `.github/workflows/pages.yml` | Checks `site/` and deploys it to GitHub Pages |
+| `.github/workflows/pages.yml` | Checks `site/`, deploys it to GitHub Pages, then fetches the live pages and fails unless they serve this very build |
 
 ## Working on it
 
@@ -113,22 +131,35 @@ way: no invented quotes, reviews, numbers or features. The game version on the p
 - The trailer has native controls, a captions track and a description of its scenes. The player
   uses `preload="none"` and defaults to 720p. On wide screens with a fine pointer, JavaScript
   selects 1080p on play if the browser reports no data-saving preference. Both pages link to the
-  1080p download.
+  1080p download. A new cut is a small swap: `node scripts/video.mjs` with the new files (same
+  names), the duration in `src/media.mjs`, a build.
+- The five clips of "Was du tust" are each a lazy picture (the clip's first frame) with a video
+  over it. A clip gets a file and plays only while it is in view; phones get 540p and at most two
+  clips at once, tablets and desktops 720p (WebM where it is clearly smaller and the browser
+  plays VP9, MP4 otherwise and as the fallback), 1080p only where a clip is shown wide
+  (wider than 1280 CSS pixels, or from 900 CSS pixels on a dense screen: the walking band on a
+  laptop). One button pauses or plays the section, and each clip is its own button.
+  Under reduced motion and data saving no clip loads until it is asked for. Without JavaScript
+  each clip is a plain player with native controls.
 - Pictures come as AVIF, WebP and JPEG in several widths, with width and height set and lazy
   loading below the first screen.
 
 ## Weight
 
-Measured on the built page, uncompressed as stored (HTML, CSS and JS shrink from about 95 KiB to
-about 25 KiB with gzip):
+Measured on the built page, uncompressed as stored (HTML, CSS and JS shrink from about 116 KiB
+to about 29 KiB with gzip):
 
-| | First load, still hero | With the hero loop | Whole page scrolled, no video |
+| | First load, still hero | With the hero loop | "Was du tust", when scrolled through |
 | --- | --- | --- | --- |
-| 1280 px wide, 1× | 462 KiB, 11 requests | + 3.7 MB (1080p) | 826 KiB |
-| 390 px wide, 3× | 624 KiB, 11 requests | + 1.6 MB (720p) | 1.5 MB |
+| 1280 px wide, 1× | 482 KiB, 11 requests | + 3.7 MB (1080p) | + 3.8 MB of clips (720p), 140 KiB of first frames |
+| 390 px wide, 3× | 644 KiB, 11 requests | + 1.6 MB (720p) | + 2.8 MB of clips (540p), 222 KiB of first frames |
+
+On a dense laptop screen (1280 px wide, 2×) the walking band takes its 1080p file, so the clips
+come to about 5.5 MB there instead of 3.8 MB.
 
 The German and the English page weigh the same within a few KiB. The hero picture is 96 KiB
-(AVIF, 1920 px) on both. The trailers each run 1:15: the 720p files are about 18 MB, the 1080p
+(AVIF, 1920 px) on both. No clip loads before it nears the screen, and none at all under reduced
+motion or data saving. The trailers each run 1:15: the 720p files are about 18 MB, the 1080p
 files 49–50 MB, and nothing of them loads before play.
 
 Video and caption file names carry a content hash, so a host may cache them for good. The build
@@ -139,8 +170,8 @@ media tools.
 
 The palace reconstruction is CC BY-SA 2.0 DE, and its attribution line has to be on every page
 that shows it. The page prints the line, with the licence linked, in four places and nowhere
-else: once at the head of the journey (for its stills and every other picture of the palace on
-the page), under the trailer, in the footer of every page, and on the credits pages. The social
+else: once at the head of the journey (for its stills and every other picture or clip of the
+palace on the page, among them the clips "Kämpfen" and "Entscheiden"), under the trailer, in the footer of every page, and on the credits pages. The social
 cards carry it in the picture. It does not sit under each still: there the chapter titles stand
 on the pictures, and a caption per picture would break that. `scripts/check.mjs` fails if one of
 the places loses the line.

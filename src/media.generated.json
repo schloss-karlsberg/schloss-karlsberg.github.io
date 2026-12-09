@@ -1035,368 +1035,6 @@
       ]
     }
   },
-  "doWalk": {
-    "aspect": [
-      21,
-      9
-    ],
-    "variants": {
-      "avif": [
-        {
-          "width": 640,
-          "height": 274,
-          "file": "media/doWalk-640.avif",
-          "bytes": 9994
-        },
-        {
-          "width": 960,
-          "height": 411,
-          "file": "media/doWalk-960.avif",
-          "bytes": 19347
-        },
-        {
-          "width": 1280,
-          "height": 549,
-          "file": "media/doWalk-1280.avif",
-          "bytes": 31444
-        },
-        {
-          "width": 1920,
-          "height": 823,
-          "file": "media/doWalk-1920.avif",
-          "bytes": 62362
-        },
-        {
-          "width": 2560,
-          "height": 1097,
-          "file": "media/doWalk-2560.avif",
-          "bytes": 107179
-        }
-      ],
-      "webp": [
-        {
-          "width": 640,
-          "height": 274,
-          "file": "media/doWalk-640.webp",
-          "bytes": 11848
-        },
-        {
-          "width": 960,
-          "height": 411,
-          "file": "media/doWalk-960.webp",
-          "bytes": 24272
-        },
-        {
-          "width": 1280,
-          "height": 549,
-          "file": "media/doWalk-1280.webp",
-          "bytes": 38812
-        },
-        {
-          "width": 1920,
-          "height": 823,
-          "file": "media/doWalk-1920.webp",
-          "bytes": 81080
-        },
-        {
-          "width": 2560,
-          "height": 1097,
-          "file": "media/doWalk-2560.webp",
-          "bytes": 136728
-        }
-      ],
-      "jpg": [
-        {
-          "width": 640,
-          "height": 274,
-          "file": "media/doWalk-640.jpg",
-          "bytes": 17051
-        },
-        {
-          "width": 960,
-          "height": 411,
-          "file": "media/doWalk-960.jpg",
-          "bytes": 34206
-        },
-        {
-          "width": 1280,
-          "height": 549,
-          "file": "media/doWalk-1280.jpg",
-          "bytes": 57541
-        },
-        {
-          "width": 1920,
-          "height": 823,
-          "file": "media/doWalk-1920.jpg",
-          "bytes": 118265
-        },
-        {
-          "width": 2560,
-          "height": 1097,
-          "file": "media/doWalk-2560.jpg",
-          "bytes": 202206
-        }
-      ]
-    }
-  },
-  "doSneak": {
-    "aspect": [
-      4,
-      3
-    ],
-    "variants": {
-      "avif": [
-        {
-          "width": 480,
-          "height": 360,
-          "file": "media/doSneak-480.avif",
-          "bytes": 11115
-        },
-        {
-          "width": 800,
-          "height": 600,
-          "file": "media/doSneak-800.avif",
-          "bytes": 23022
-        },
-        {
-          "width": 1200,
-          "height": 900,
-          "file": "media/doSneak-1200.avif",
-          "bytes": 41603
-        },
-        {
-          "width": 1600,
-          "height": 1200,
-          "file": "media/doSneak-1600.avif",
-          "bytes": 66466
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "height": 360,
-          "file": "media/doSneak-480.webp",
-          "bytes": 12264
-        },
-        {
-          "width": 800,
-          "height": 600,
-          "file": "media/doSneak-800.webp",
-          "bytes": 26474
-        },
-        {
-          "width": 1200,
-          "height": 900,
-          "file": "media/doSneak-1200.webp",
-          "bytes": 48984
-        },
-        {
-          "width": 1600,
-          "height": 1200,
-          "file": "media/doSneak-1600.webp",
-          "bytes": 79644
-        }
-      ],
-      "jpg": [
-        {
-          "width": 480,
-          "height": 360,
-          "file": "media/doSneak-480.jpg",
-          "bytes": 18030
-        },
-        {
-          "width": 800,
-          "height": 600,
-          "file": "media/doSneak-800.jpg",
-          "bytes": 40525
-        },
-        {
-          "width": 1200,
-          "height": 900,
-          "file": "media/doSneak-1200.jpg",
-          "bytes": 77337
-        },
-        {
-          "width": 1600,
-          "height": 1200,
-          "file": "media/doSneak-1600.jpg",
-          "bytes": 129829
-        }
-      ]
-    }
-  },
-  "doFight": {
-    "aspect": [
-      16,
-      9
-    ],
-    "variants": {
-      "avif": [
-        {
-          "width": 480,
-          "height": 270,
-          "file": "media/doFight-480.avif",
-          "bytes": 10687
-        },
-        {
-          "width": 800,
-          "height": 450,
-          "file": "media/doFight-800.avif",
-          "bytes": 25255
-        },
-        {
-          "width": 1200,
-          "height": 675,
-          "file": "media/doFight-1200.avif",
-          "bytes": 49779
-        },
-        {
-          "width": 1600,
-          "height": 900,
-          "file": "media/doFight-1600.avif",
-          "bytes": 80003
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "height": 270,
-          "file": "media/doFight-480.webp",
-          "bytes": 11360
-        },
-        {
-          "width": 800,
-          "height": 450,
-          "file": "media/doFight-800.webp",
-          "bytes": 28034
-        },
-        {
-          "width": 1200,
-          "height": 675,
-          "file": "media/doFight-1200.webp",
-          "bytes": 55872
-        },
-        {
-          "width": 1600,
-          "height": 900,
-          "file": "media/doFight-1600.webp",
-          "bytes": 88518
-        }
-      ],
-      "jpg": [
-        {
-          "width": 480,
-          "height": 270,
-          "file": "media/doFight-480.jpg",
-          "bytes": 15677
-        },
-        {
-          "width": 800,
-          "height": 450,
-          "file": "media/doFight-800.jpg",
-          "bytes": 39021
-        },
-        {
-          "width": 1200,
-          "height": 675,
-          "file": "media/doFight-1200.jpg",
-          "bytes": 79027
-        },
-        {
-          "width": 1600,
-          "height": 900,
-          "file": "media/doFight-1600.jpg",
-          "bytes": 130564
-        }
-      ]
-    }
-  },
-  "doChoose": {
-    "aspect": [
-      16,
-      9
-    ],
-    "variants": {
-      "avif": [
-        {
-          "width": 480,
-          "height": 270,
-          "file": "media/doChoose-480.avif",
-          "bytes": 6113
-        },
-        {
-          "width": 800,
-          "height": 450,
-          "file": "media/doChoose-800.avif",
-          "bytes": 10425
-        },
-        {
-          "width": 1200,
-          "height": 675,
-          "file": "media/doChoose-1200.avif",
-          "bytes": 16487
-        },
-        {
-          "width": 1600,
-          "height": 900,
-          "file": "media/doChoose-1600.avif",
-          "bytes": 24308
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "height": 270,
-          "file": "media/doChoose-480.webp",
-          "bytes": 6730
-        },
-        {
-          "width": 800,
-          "height": 450,
-          "file": "media/doChoose-800.webp",
-          "bytes": 12886
-        },
-        {
-          "width": 1200,
-          "height": 675,
-          "file": "media/doChoose-1200.webp",
-          "bytes": 22796
-        },
-        {
-          "width": 1600,
-          "height": 900,
-          "file": "media/doChoose-1600.webp",
-          "bytes": 35496
-        }
-      ],
-      "jpg": [
-        {
-          "width": 480,
-          "height": 270,
-          "file": "media/doChoose-480.jpg",
-          "bytes": 11107
-        },
-        {
-          "width": 800,
-          "height": 450,
-          "file": "media/doChoose-800.jpg",
-          "bytes": 22737
-        },
-        {
-          "width": 1200,
-          "height": 675,
-          "file": "media/doChoose-1200.jpg",
-          "bytes": 40811
-        },
-        {
-          "width": 1600,
-          "height": 900,
-          "file": "media/doChoose-1600.jpg",
-          "bytes": 65174
-        }
-      ]
-    }
-  },
   "trailerPoster": {
     "aspect": [
       16,
@@ -1701,6 +1339,382 @@
           "height": 1080,
           "file": "media/heroFire-1920.jpg",
           "bytes": 222947
+        }
+      ]
+    }
+  },
+  "ucGehen": {
+    "aspect": [
+      16,
+      9
+    ],
+    "variants": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 360,
+          "file": "media/ucGehen-640.avif",
+          "bytes": 19051
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "file": "media/ucGehen-960.avif",
+          "bytes": 40074
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucGehen-1280.avif",
+          "bytes": 67748
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "file": "media/ucGehen-1920.avif",
+          "bytes": 161373
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 360,
+          "file": "media/ucGehen-640.webp",
+          "bytes": 21486
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "file": "media/ucGehen-960.webp",
+          "bytes": 45648
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucGehen-1280.webp",
+          "bytes": 75268
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "file": "media/ucGehen-1920.webp",
+          "bytes": 178118
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 360,
+          "file": "media/ucGehen-640.jpg",
+          "bytes": 28985
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "file": "media/ucGehen-960.jpg",
+          "bytes": 60599
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucGehen-1280.jpg",
+          "bytes": 102070
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "file": "media/ucGehen-1920.jpg",
+          "bytes": 230294
+        }
+      ]
+    }
+  },
+  "ucFotografieren": {
+    "aspect": [
+      16,
+      9
+    ],
+    "variants": {
+      "avif": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucFotografieren-480.avif",
+          "bytes": 7202
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucFotografieren-800.avif",
+          "bytes": 14921
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucFotografieren-1280.avif",
+          "bytes": 27450
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucFotografieren-480.webp",
+          "bytes": 8424
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucFotografieren-800.webp",
+          "bytes": 19250
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucFotografieren-1280.webp",
+          "bytes": 36598
+        }
+      ],
+      "jpg": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucFotografieren-480.jpg",
+          "bytes": 13820
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucFotografieren-800.jpg",
+          "bytes": 31195
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucFotografieren-1280.jpg",
+          "bytes": 63676
+        }
+      ]
+    }
+  },
+  "ucSchleichen": {
+    "aspect": [
+      16,
+      9
+    ],
+    "variants": {
+      "avif": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucSchleichen-480.avif",
+          "bytes": 9835
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucSchleichen-800.avif",
+          "bytes": 20413
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucSchleichen-1280.avif",
+          "bytes": 39957
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucSchleichen-480.webp",
+          "bytes": 10668
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucSchleichen-800.webp",
+          "bytes": 22376
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucSchleichen-1280.webp",
+          "bytes": 44208
+        }
+      ],
+      "jpg": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucSchleichen-480.jpg",
+          "bytes": 15288
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucSchleichen-800.jpg",
+          "bytes": 34676
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucSchleichen-1280.jpg",
+          "bytes": 70529
+        }
+      ]
+    }
+  },
+  "ucKaempfen": {
+    "aspect": [
+      16,
+      9
+    ],
+    "variants": {
+      "avif": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucKaempfen-480.avif",
+          "bytes": 11218
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucKaempfen-800.avif",
+          "bytes": 30402
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucKaempfen-1280.avif",
+          "bytes": 73705
+        },
+        {
+          "width": 1600,
+          "height": 900,
+          "file": "media/ucKaempfen-1600.avif",
+          "bytes": 109322
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucKaempfen-480.webp",
+          "bytes": 12364
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucKaempfen-800.webp",
+          "bytes": 32716
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucKaempfen-1280.webp",
+          "bytes": 78518
+        },
+        {
+          "width": 1600,
+          "height": 900,
+          "file": "media/ucKaempfen-1600.webp",
+          "bytes": 117852
+        }
+      ],
+      "jpg": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucKaempfen-480.jpg",
+          "bytes": 16508
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucKaempfen-800.jpg",
+          "bytes": 43427
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucKaempfen-1280.jpg",
+          "bytes": 103138
+        },
+        {
+          "width": 1600,
+          "height": 900,
+          "file": "media/ucKaempfen-1600.jpg",
+          "bytes": 155648
+        }
+      ]
+    }
+  },
+  "ucWaehlen": {
+    "aspect": [
+      16,
+      9
+    ],
+    "variants": {
+      "avif": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucWaehlen-480.avif",
+          "bytes": 5544
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucWaehlen-800.avif",
+          "bytes": 10087
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucWaehlen-1280.avif",
+          "bytes": 18927
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucWaehlen-480.webp",
+          "bytes": 6390
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucWaehlen-800.webp",
+          "bytes": 12348
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucWaehlen-1280.webp",
+          "bytes": 23820
+        }
+      ],
+      "jpg": [
+        {
+          "width": 480,
+          "height": 270,
+          "file": "media/ucWaehlen-480.jpg",
+          "bytes": 10403
+        },
+        {
+          "width": 800,
+          "height": 450,
+          "file": "media/ucWaehlen-800.jpg",
+          "bytes": 21595
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "file": "media/ucWaehlen-1280.jpg",
+          "bytes": 42356
         }
       ]
     }
