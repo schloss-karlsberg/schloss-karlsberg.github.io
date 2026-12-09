@@ -198,8 +198,8 @@ export default {
     note: (duration, big, small) =>
       `${duration} minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: ${small} MB, or ${big} MB on large screens.`,
     describe: 'What the trailer shows',
-    description: 'A tour group walks through the autumn wood to the Karlsbergquelle. From the trough speaks Quirin Laub, the brass compass. The water leads into the summer of 1789, to the palace. Then a snowy night with the pack, the palace on fire, a fight in the ruin of 1796. At the end the spring again, and over it the title of the game.',
-    music: 'Music: “The Leviathan” by Eldritch Grim, CC0.',
+    description: 'A quiet opening in the present: a flight over the autumn forest, walkers seen from behind, the spring. Then the time slip into the summer of 1789. “One palace.”: the duel with the Schuldbuch. “One night.”: February 1793, the lantern, the hounds, the huntsman’s chase. “One fire.”: the night of the fire, then 1796 and the creatures of stone. A moment of near silence, a fast final montage, the title with the question “What did the fire not devour?”, and last the pack running at the camera. The film’s end card reads “Coming Winter 2027” and “Play the preview free in your browser now”.',
+    music: 'Music: “The Leviathan” by Eldritch Grim and “Determined Pursuit” by Emma_MA, both CC0.',
     allCredits: 'All credits',
     fallback: 'Your browser cannot play this video.',
     download: 'Download in 1080p (MP4)',
@@ -278,7 +278,7 @@ export default {
       items: [
         'A current browser with WebGL 2. Tested in Chrome; Edge and Firefox should work, Safari is untested.',
         'A dedicated or recent integrated GPU is recommended. On weak hardware the game lowers its quality by itself.',
-        'About 55 MB for the whole game. Terrain and models load per area and era.',
+        'About 55 MB in all. Terrain and models load per area and era.',
         'Your progress is saved in the browser’s local storage. Gamepads are not supported yet.',
       ],
     },
