@@ -22,14 +22,14 @@ const outDir = join(root, 'tmp/shots');
 mkdirSync(outDir, { recursive: true });
 
 const widths = [[390, 844], [768, 1024], [1280, 800], [1920, 1080]];
-const pages = [['de', '/'], ['en', '/en/'], ['de-impressum', '/impressum/'], ['en-privacy', '/en/privacy/']];
+const pages = [['de', '/'], ['en', '/en/'], ['de-nachweise', '/nachweise/'], ['en-credits', '/en/credits/'], ['de-impressum', '/impressum/'], ['en-privacy', '/en/privacy/']];
 
 const browser = await chromium.launch();
 for (const [name, path] of pages) {
   for (const [width, height] of widths) {
     const id = `${name}-${width}`;
     if (filter && !id.includes(filter)) continue;
-    if (name.includes('-') && width !== 390 && width !== 1280) continue; // legal pages: two sizes
+    if (name.includes('-') && width !== 390 && width !== 1280) continue; // credits and legal pages: two sizes
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const page = await context.newPage();
     const external = [];

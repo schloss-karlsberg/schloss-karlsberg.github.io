@@ -8,6 +8,7 @@
 // - every picture has alt, width and height; the hero picture is not lazy, the others are
 // - each page has lang, title, description, canonical and the three hreflang alternates
 // - one h1 per page, no skipped heading levels
+// - no placeholder left on a content page; the palace attribution line where the palace is shown
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -87,6 +88,10 @@ for (const page of pages) {
     }
   }
   for (const m of html.matchAll(/url\((['"]?)(https?:)?\/\/[^)]+\)/g)) fail(page, `external url() in inline style: ${m[0]}`);
+  // no placeholder may be left on a page (the legal pages are placeholders by design)
+  if (/shot__tag|Platzhalter|[Pp]laceholder/.test(html) && !/class="legal__banner"/.test(html)) fail(page, 'a placeholder is left on this page');
+  // a page that shows the palace reconstruction must carry its attribution line
+  if (/class="hero"|trailer__video/.test(html) && !/schloss-carlsberg\.de · <a href="https:\/\/creativecommons\.org\/licenses\/by-sa\/2\.0\/de\/"/.test(html)) fail(page, 'the palace attribution line is missing');
 }
 
 const css = readFileSync(join(site, 'assets/styles.css'), 'utf8');
