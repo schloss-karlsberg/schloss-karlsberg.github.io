@@ -165,7 +165,6 @@ export default {
         text: 'The ground is real: an elevation model from Saarland’s open laser-scan data, one measured point per metre. Paths, pond and spring are where you would find them outdoors.',
       },
       {
-        slot: 'doPhoto',
         title: 'Photograph',
         text: 'In the present you carry your phone. Good photos fill an album and unlock cards in the Codex. In the past you have no signal.',
       },
@@ -189,8 +188,11 @@ export default {
 
   trailer: {
     heading: 'The trailer',
-    note: 'With captions. The video is hosted on this site and loads only when you start it.',
-    placeholderNote: 'Placeholder: the trailer is in production. This slideshow only holds its place.',
+    play: 'Play the trailer',
+    note: (duration, big, small) =>
+      `${duration} minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: ${big} MB, or ${small} MB on small screens.`,
+    music: 'Music: “The Leviathan” by Eldritch Grim, CC0.',
+    allCredits: 'All credits',
     fallback: 'Your browser cannot play this video.',
     download: 'Download the trailer (MP4)',
     label: 'Karlsberg Quest trailer',
@@ -203,7 +205,7 @@ export default {
       'On a February night in 1793 the duke fled from French troops; a farmer had warned him. On 28 July 1793 the palace was plundered and set on fire. The ruin then served as a quarry, and by the early 19th century it had been taken down to its foundations.',
       'Today the Karlsberg is forest. You can still see the remains of the orangery, the clearing of the court of honour, ponds and fountains. The hill is a protected archaeological monument, so the rule in the game is the rule outdoors: look, do not dig. The game shows no find spots and gives no digging tips.',
     ],
-    thenNow: { today: 'The Karlsbergquelle today', then: 'The same slope in the game, 1789' },
+    thenNow: { today: 'The view from the Karlsbergquelle towards the palace hill, today', then: 'The same view in the game, 1789' },
     legendHeading: 'What is documented and what is not',
     legend: [
       {
@@ -345,8 +347,8 @@ export default {
       'All pictures and videos on this page were captured in the game.',
       'Terrain and historic maps: © GeoBasis-DE/LVGL-SL (2026), Data licence Germany – attribution – version 2.0; data processed.',
       'Paths, water and places: © OpenStreetMap contributors, ODbL 1.0.',
-      'Palace reconstruction 1789: a hypothesis. Floor plans partly after the 2006 site plan, schloss-carlsberg.de, CC BY-SA 2.0 DE.',
     ],
+    palaceNote: 'The palace of 1789 is a hypothesis. The line applies to the trailer, the video at the top of the page and every picture that shows the palace.',
     fontsHeading: 'Typefaces',
     fonts: 'IM Fell English by Igino Marini and Barlow by The Barlow Project Authors, both under the SIL Open Font License 1.1 and served from this site.',
     fontLicences: 'Licence texts',
@@ -356,6 +358,7 @@ export default {
       repo: 'Source code',
       licences: 'The game’s licences (LICENSES.json)',
       news: 'What’s new (German)',
+      credits: 'All credits',
       imprint: 'Legal notice',
       privacy: 'Privacy',
     },
@@ -366,7 +369,51 @@ export default {
       'Trademarks belong to their owners. Karlsberg Quest is an independent fan project and is not affiliated with or endorsed by the city of Homburg, the WaldPark Schloss Karlsberg, or any brewery.',
   },
 
-  placeholderTag: 'Placeholder',
+  credits: {
+    slug: 'credits',
+    title: 'Credits',
+    metaTitle: 'Credits – Karlsberg Quest',
+    metaDescription: 'Pictures, videos, music, sounds, data and typefaces of the Karlsberg Quest page: authors, sources and licences.',
+    intro: 'What you see and hear on this site, where it comes from and under which licence.',
+    back: 'Back to the home page',
+    sections: {
+      pictures: {
+        heading: 'Pictures and videos',
+        paras: [
+          'All pictures and videos on this site were captured in the game, on its highest graphics tier. The game’s code and own content are under the MIT licence, © 2026 Karlsberg Quest contributors.',
+        ],
+      },
+      palace: {
+        heading: 'Palace reconstruction',
+        paras: [
+          'The palace of 1789 in the game is a hypothesis. Its model is CC BY-SA 2.0 DE, not MIT. The following line applies to the trailer, both videos at the top of the page and every picture that shows the palace:',
+        ],
+      },
+      data: {
+        heading: 'Terrain, maps, paths',
+        items: [
+          ['Terrain, vegetation height, point cloud and historic maps', '© GeoBasis-DE/LVGL-SL (2026), data processed', 'Data licence Germany – attribution – version 2.0', 'https://www.govdata.de/dl-de/by-2-0'],
+          ['Paths, water and places', '© OpenStreetMap contributors', 'ODbL 1.0', 'https://www.openstreetmap.org/copyright'],
+          ['3D models and textures', 'Poly Haven, poly.pizza (Kenney, Quaternius and others), own models', 'CC0 1.0; every file is listed in the game’s LICENSES.json', 'LICENSES'],
+        ],
+      },
+      trailer: {
+        heading: 'Trailer: music, voice, sounds',
+        music: 'Music',
+        voice: 'Voice',
+        voiceText: 'Quirin Laub, the talking compass: recordings from the game. The voice is synthetic (MOSS-TTS-v1.5), not a real person, and is CC0 1.0.',
+        sounds: 'Sounds',
+        soundsIntro: 'All CC0 1.0, from Freesound:',
+        gameSounds: 'The hunting horn, the pack, the era shift and the collapse were recorded from the game itself, which synthesises its sound at runtime (MIT, like the game’s code).',
+        by: 'by',
+      },
+      fonts: {
+        heading: 'Typefaces',
+        text: 'IM Fell English by Igino Marini and Barlow by The Barlow Project Authors, both under the SIL Open Font License 1.1.',
+        licences: 'Licence texts',
+      },
+    },
+  },
 
   legal: {
     banner: 'Placeholder. The operator of this site must fill in this page before publishing.',

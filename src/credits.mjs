@@ -1,0 +1,28 @@
+// Music and sounds of the trailer, from the export's CREDITS.md (kept as media/CREDITS-export.md).
+// All CC0 1.0. `use` says where in the trailer each one is heard.
+
+export const music = {
+  title: 'The Leviathan',
+  author: 'Eldritch Grim',
+  licence: 'CC0 1.0',
+  url: 'https://opengameart.org/content/the-leviathan',
+};
+
+export const sounds = [
+  { title: 'Ambience: Quiet Windy Forest (Stereo)', author: 'Sheyvan', url: 'https://freesound.org/people/Sheyvan/sounds/479430', use: { de: 'Waldluft', en: 'forest air' } },
+  { title: 'Water, small stream', author: 'peridactyloptrix', url: 'https://freesound.org/people/peridactyloptrix/sounds/197705', use: { de: 'die Quelle', en: 'the spring' } },
+  { title: 'Howling Wind', author: 'Kodack', url: 'https://freesound.org/people/Kodack/sounds/256862', use: { de: 'Februarnacht', en: 'February night' } },
+  { title: 'Fire_Burning_03.flac', author: 'Foleyhaven', url: 'https://freesound.org/people/Foleyhaven/sounds/624425', use: { de: 'das Feuer', en: 'the fire' } },
+  { title: 'Autumn wind grabbs the trees.wav', author: 'straget', url: 'https://freesound.org/people/straget/sounds/403764', use: { de: '1796', en: '1796' } },
+  { title: 'Short Flashback Transition', author: 'SoshJam', url: 'https://freesound.org/people/SoshJam/sounds/582411', use: { de: 'Zeitwechsel', en: 'the time slip' } },
+  { title: 'Massive Hit 1.wav', author: 'Reg1n0ld', url: 'https://freesound.org/people/Reg1n0ld/sounds/500654', use: { de: 'Schlag beim Zeitwechsel', en: 'hit on the time slip' } },
+  { title: 'rise-crash.wav', author: 'soneproject', url: 'https://freesound.org/people/soneproject/sounds/334522', use: { de: 'Anlauf', en: 'riser' } },
+  { title: 'Low impact.wav', author: 'AudioPapkin', url: 'https://freesound.org/people/AudioPapkin/sounds/430978', use: { de: 'Schlag', en: 'hit' } },
+  { title: 'whoosh+boom.wav', author: 'Capashen', url: 'https://freesound.org/people/Capashen/sounds/118934', use: { de: 'Schlussschlag', en: 'final hit' } },
+  { title: 'Animal Dog Growl 01.wav', author: 'abhisheky948', url: 'https://freesound.org/people/abhisheky948/sounds/625500', use: { de: 'der witternde Hund', en: 'the sniffing hound' } },
+  { title: 'footsteps snow -20 degrees C.aif', author: 'Snstro', url: 'https://freesound.org/people/Snstro/sounds/614052', use: { de: 'Schritte im Schnee', en: 'steps in snow' } },
+  { title: 'Fast Sword Swing Sound', author: 'qubodup', url: 'https://freesound.org/people/qubodup/sounds/60004', use: { de: 'Stabhiebe', en: 'staff swings' } },
+  { title: 'FX - Swoosh - normal (for swords, sticks, punches, etc)', author: 'bolkmar', url: 'https://freesound.org/people/bolkmar/sounds/451127', use: { de: 'Stabhieb', en: 'staff swing' } },
+  { title: 'Stone Crumble 2', author: 'Kastenfrosch', url: 'https://freesound.org/people/Kastenfrosch/sounds/521956', use: { de: 'Steinfresser', en: 'Steinfresser' } },
+  { title: 'Stone Crumble', author: 'Kastenfrosch', url: 'https://freesound.org/people/Kastenfrosch/sounds/521955', use: { de: 'Steinfresser', en: 'Steinfresser' } },
+];

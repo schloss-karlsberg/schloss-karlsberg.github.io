@@ -24,7 +24,8 @@ const stamp = (label) => `<span class="stamp stamp--${LABEL_KIND[label] ?? 'fact
 const ERA_KEYS = ['today', 'summer', 'winter', 'fire', 'ruin'];
 
 /**
- * @param {object} ctx  { c: content, cfg: site config, media: generated manifest, slots, video, base, assetVersion }
+ * @param {object} ctx  { c: content, cfg: site config, media: generated manifest, slots, heroLoops, trailer,
+ *                        attribution, credits, bytes(file), base, assetVersion }
  */
 export function createHelpers(ctx) {
   const { c, media, slots, base } = ctx;
@@ -32,38 +33,48 @@ export function createHelpers(ctx) {
 
   const srcset = (variants) => variants.map((v) => `${url(v.file)} ${v.width}w`).join(', ');
 
-  /** Sources and <img> for one slot. `eager` marks the hero picture. */
-  function img(name, { sizes, eager = false, alt, cls = '' }) {
+  /**
+   * Sources and <img> for one slot. `eager` marks the hero picture; `position` sets the CSS
+   * object-position to the slot's focus point, for pictures the layout cuts further.
+   */
+  function img(name, { sizes, eager = false, alt, cls = '', position = false }) {
     const entry = media[name];
     if (!entry) return `<div class="shot__missing">${esc(name)}</div>`;
     const jpg = entry.variants.jpg;
     const largest = jpg.at(-1);
     const fallback = jpg.find((v) => v.width >= 960) ?? largest;
     const text = alt ?? slots[name].alt[c.lang] ?? '';
+    const [fx, fy] = slots[name].focus ?? [0.5, 0.5];
+    const pos = position ? ` style="object-position:${Math.round(fx * 100)}% ${Math.round(fy * 100)}%"` : '';
     const sources = ['avif', 'webp']
       .filter((f) => entry.variants[f])
       .map((f) => `<source type="image/${f}" srcset="${srcset(entry.variants[f])}" sizes="${sizes}">`)
       .join('\n        ');
     return `${sources}
-        <img${cls ? ` class="${cls}"` : ''} src="${url(fallback.file)}" srcset="${srcset(jpg)}" sizes="${sizes}" width="${largest.width}" height="${largest.height}" alt="${esc(text)}"${
+        <img${cls ? ` class="${cls}"` : ''} src="${url(fallback.file)}" srcset="${srcset(jpg)}" sizes="${sizes}" width="${largest.width}" height="${largest.height}" alt="${esc(text)}"${pos}${
           eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'
         }>`;
   }
 
-  /** A framed still: <figure> with the picture, an optional caption and the placeholder tag. */
-  function shot(name, { sizes, cls = '', caption = '' }) {
+  /** A framed still: <figure> with the picture and an optional caption. */
+  function shot(name, { sizes, cls = '', caption = '', position = false }) {
     const slot = slots[name];
-    const tag = slot.placeholder
-      ? `\n      <span class="shot__tag">${esc(c.placeholderTag)} ${esc(slot.label)}, ${slot.aspect.join(':')}</span>`
-      : '';
+    // A slot still marked as a placeholder shows a tag with its label (scripts/check.mjs fails on it).
+    const tag = slot.placeholder ? `\n      <span class="shot__tag">${esc(slot.label)}, ${slot.aspect.join(':')}</span>` : '';
     return `<figure class="shot ${cls}" style="--ar:${slot.aspect[0]}/${slot.aspect[1]}">
       <picture>
-        ${img(name, { sizes })}
+        ${img(name, { sizes, position })}
       </picture>${tag}${caption ? `\n      <figcaption>${esc(caption)}</figcaption>` : ''}
     </figure>`;
   }
 
-  return { url, img, shot, srcset };
+  /** The required attribution line for the palace reconstruction, its licence linked. */
+  function palaceLine() {
+    const [text, licence] = ctx.attribution[c.lang].split(' · ');
+    return `${esc(text)} · <a href="${ctx.attribution.licenceUrl}" rel="license">${esc(licence)}</a>`;
+  }
+
+  return { url, img, shot, srcset, palaceLine };
 }
 
 function head(ctx, { title, description, path, otherPath, noindex = false, social = true }) {
@@ -139,9 +150,10 @@ function bar(ctx, { homeHref, otherHref, sections = true }) {
 </header>`;
 }
 
-function footer(ctx, { imprintHref, privacyHref }) {
+function footer(ctx, { imprintHref, privacyHref, creditsHref }) {
   const { c, cfg, base } = ctx;
   const f = c.footer;
+  const h = createHelpers(ctx);
   return `<footer class="foot">
   <h2 class="vh">${esc(f.heading)}</h2>
   <div class="foot__grid">
@@ -152,6 +164,7 @@ function footer(ctx, { imprintHref, privacyHref }) {
     <section>
       <h3>${esc(f.creditsHeading)}</h3>
       ${f.credits.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
+      <p>${h.palaceLine()}. ${esc(f.palaceNote)}</p>
     </section>
     <section>
       <h3>${esc(f.fontsHeading)}</h3>
@@ -165,6 +178,7 @@ function footer(ctx, { imprintHref, privacyHref }) {
         <li><a href="${cfg.repoUrl}">${esc(f.links.repo)}</a></li>
         <li><a href="${cfg.repoUrl}/blob/main/public/assets/LICENSES.json">${esc(f.links.licences)}</a></li>
         <li><a href="${cfg.newsUrl}"${c.lang === 'en' ? ' hreflang="de"' : ''}>${esc(f.links.news)}</a></li>
+        <li><a href="${creditsHref}">${esc(f.links.credits)}</a></li>
         <li><a href="${imprintHref}">${esc(f.links.imprint)}</a></li>
         <li><a href="${privacyHref}">${esc(f.links.privacy)}</a></li>
       </ul>
@@ -178,38 +192,27 @@ function footer(ctx, { imprintHref, privacyHref }) {
 }
 
 export function homePage(ctx) {
-  const { c, cfg, video, slots, media } = ctx;
+  const { c, cfg, slots } = ctx;
   const h = createHelpers(ctx);
   const otherHref = c.lang === 'de' ? 'en/' : '../';
   const path = c.dir;
   const otherPath = c.other.dir;
 
   // --- hero ------------------------------------------------------------------------------------
-  const portrait = media.heroPortrait;
-  const portraitSources = portrait
-    ? ['avif', 'webp', 'jpg']
-        .filter((f) => portrait.variants[f])
-        .map(
-          (f) =>
-            `<source media="(max-aspect-ratio: 4/5)" type="image/${f === 'jpg' ? 'jpeg' : f}" srcset="${h.srcset(portrait.variants[f])}" sizes="100vw">`,
-        )
-        .join('\n        ')
-    : '';
-  const loop = video.heroLoop.length
-    ? `\n    <video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='${JSON.stringify(
-        video.heroLoop.map((s) => ({ ...s, src: h.url(s.src) })),
-      )}'></video>`
-    : '';
-  const heroTag = slots.hero.placeholder
-    ? `\n    <span class="shot__tag shot__tag--hero">${esc(c.placeholderTag)} ${slots.hero.label}, 16:9</span>`
-    : '';
+  // `heroLoop` in site.config.json picks the loop ("night" or "fire"); its poster is the loop's
+  // first frame, so the swap from picture to video cannot be seen.
+  const heroLoop = ctx.heroLoops[cfg.heroLoop] ?? ctx.heroLoops.night;
+  const [hx, hy] = slots[heroLoop.poster].focus;
+  const loop = `<video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='${JSON.stringify(
+    heroLoop.sources.map((s) => ({ ...s, src: h.url(s.src) })),
+  )}'></video>`;
 
   const hero = `<section class="hero" aria-labelledby="titel">
-  <div class="hero__media">
+  <div class="hero__media" style="--pos:${Math.round(hx * 100)}% ${Math.round(hy * 100)}%">
     <picture>
-        ${portraitSources}
-        ${h.img('hero', { sizes: '100vw', eager: true })}
-    </picture>${loop}${heroTag}
+        ${h.img(heroLoop.poster, { sizes: '(max-aspect-ratio: 4/5) 222vw, 100vw', eager: true })}
+    </picture>
+    ${loop}
   </div>
   <div class="hero__text">
     <h1 id="titel">${esc(c.hero.title)}</h1>
@@ -220,11 +223,7 @@ export function homePage(ctx) {
     </div>
     <p class="hero__note">${esc(c.hero.playNote)}</p>
   </div>
-  ${
-    loop
-      ? `<button class="hero__pause" type="button" hidden data-pause="${esc(c.hero.pause)}" data-resume="${esc(c.hero.resume)}" aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">${esc(c.hero.pause)}</span></button>`
-      : ''
-  }
+  <button class="hero__pause" type="button" hidden data-pause="${esc(c.hero.pause)}" data-resume="${esc(c.hero.resume)}" aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">${esc(c.hero.pause)}</span></button>
 </section>`;
 
   // --- what it is ------------------------------------------------------------------------------
@@ -253,7 +252,7 @@ export function homePage(ctx) {
         <h3><span class="vh">${esc(era.plate)}: </span><span class="era__title"${c.lang === 'en' ? ' lang="de"' : ''}>${esc(era.title)}</span>${
           era.gloss ? ` <span class="era__gloss">${esc(era.gloss)}</span>` : ''
         }</h3>
-        ${h.shot(era.wide, { sizes: '(min-width: 48rem) 92vw, 100vw', cls: 'shot--wide' })}
+        ${h.shot(era.wide, { sizes: '(min-width: 48rem) 92vw, 125vw', cls: 'shot--wide', position: true })}
         <div class="era__body">
           ${era.body.map((p) => `<p>${esc(p)}</p>`).join('\n          ')}
         </div>
@@ -282,55 +281,65 @@ export function homePage(ctx) {
 </section>`;
 
   // --- what you do -----------------------------------------------------------------------------
-  const deed = (item, sizes) => {
-    const slot = slots[item.slot];
-    return `<li class="deed" style="--ratio:${(slot.aspect[0] / slot.aspect[1]).toFixed(4)}">
-        ${h.shot(item.slot, { sizes })}
-        <h3>${esc(item.title)}</h3>
-        <p>${esc(item.text)}</p>
-      </li>`;
-  };
+  // Five things, four pictures. The first picture runs full width and carries two texts: walking
+  // and photographing both belong to the present-day wood it shows.
   const d = c.doing.items;
+  const deedText = (item) => `<h3>${esc(item.title)}</h3>
+        <p>${esc(item.text)}</p>`;
   const doing = `<section class="doing" id="${c.ids.doing}" aria-labelledby="doing-h">
   <div class="wrap">
     <h2 id="doing-h">${esc(c.doing.heading)}</h2>
     <ul class="deeds">
-      ${deed(d[0], '(min-width: 48rem) 55vw, 100vw')}
-      ${deed(d[1], '(min-width: 48rem) 40vw, 100vw')}
-      ${deed(d[2], '(min-width: 48rem) 40vw, 100vw')}
-      ${deed(d[3], '(min-width: 48rem) 55vw, 100vw')}
-      ${deed(d[4], '(min-width: 80rem) 76rem, 100vw')}
+      <li class="deed deed--lead">
+        ${h.shot(d[0].slot, { sizes: '(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw', position: true })}
+        ${deedText(d[0])}
+      </li>
+      <li class="deed deed--text">
+        ${deedText(d[1])}
+      </li>
+      <li class="deed deed--tile deed--narrow">
+        ${h.shot(d[2].slot, { sizes: '(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw' })}
+        ${deedText(d[2])}
+      </li>
+      <li class="deed deed--tile deed--broad">
+        ${h.shot(d[3].slot, { sizes: '(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw' })}
+        ${deedText(d[3])}
+      </li>
+      <li class="deed deed--side">
+        ${h.shot(d[4].slot, { sizes: '(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw' })}
+        <div class="deed__text">
+        ${deedText(d[4])}
+        </div>
+      </li>
     </ul>
   </div>
 </section>`;
 
   // --- trailer ---------------------------------------------------------------------------------
-  const t = video.trailer[c.lang];
-  // The poster is a lazy picture under the video, not the `poster` attribute: browsers fetch
-  // that attribute's file at once, however far down the page the video is.
-  const posterPicture = media.trailerPoster
-    ? `<picture class="trailer__poster">
-        ${h.img('trailerPoster', { sizes: '(min-width: 80rem) 76rem, 100vw', alt: '' })}
-      </picture>`
-    : '';
-  const trailerBody = t.sources.length
-    ? `${posterPicture}
-      <video class="trailer__video" controls playsinline preload="none" width="${video.trailer.width}" height="${video.trailer.height}" aria-label="${esc(c.trailer.label)}">
-        ${t.sources.map((s) => `<source src="${h.url(s.src)}" type="${s.type}">`).join('\n        ')}
-        ${t.captions
-          .map((k) => `<track kind="captions" src="${h.url(k.src)}" srclang="${k.srclang}" label="${esc(k.label)}"${k.default ? ' default' : ''}>`)
-          .join('\n        ')}
-        <p>${esc(c.trailer.fallback)} <a href="${h.url(t.sources.at(-1).src)}">${esc(c.trailer.download)}</a></p>
-      </video>`
-    : posterPicture;
+  // Click to play: `preload="none"`, so no byte of the film is fetched before the visitor starts
+  // it. The poster is a lazy picture under the video, not the `poster` attribute: browsers fetch
+  // that attribute's file at once, however far down the page the video is. With JavaScript a
+  // large play button lies over the poster, and small screens get the 720p file (`data-small`).
+  const t = ctx.trailer[c.lang];
+  const mb = (file) => Math.round(ctx.bytes(file) / 1e6);
   const trailer = `<section class="trailer" id="${c.ids.trailer}" aria-labelledby="trailer-h">
   <div class="wrap">
     <h2 id="trailer-h">${esc(c.trailer.heading)}</h2>
     <div class="trailer__frame">
-      ${trailerBody}
+      <picture class="trailer__poster">
+        ${h.img('trailerPoster', { sizes: '(min-width: 80rem) 76rem, 100vw', alt: '' })}
+      </picture>
+      <video class="trailer__video" controls playsinline preload="none" width="${ctx.trailer.width}" height="${ctx.trailer.height}" aria-label="${esc(c.trailer.label)}" data-small="${h.url(t.small)}">
+        <source src="${h.url(t.src)}" type="video/mp4">
+        ${t.captions
+          .map((k) => `<track kind="captions" src="${h.url(k.src)}" srclang="${k.srclang}" label="${esc(k.label)}"${k.default ? ' default' : ''}>`)
+          .join('\n        ')}
+        <p>${esc(c.trailer.fallback)} <a href="${h.url(t.src)}">${esc(c.trailer.download)}</a></p>
+      </video>
+      <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">${esc(c.trailer.play)}</span> <span class="trailer__play-time">${esc(ctx.trailer.duration)}</span></button>
     </div>
-    <p class="trailer__note">${esc(c.trailer.note)}${t.duration ? ` ${esc(t.duration)}` : ''}</p>
-    ${video.placeholder ? `<p class="trailer__note trailer__note--placeholder">${esc(c.trailer.placeholderNote)}</p>` : ''}
+    <p class="trailer__note">${esc(c.trailer.note(ctx.trailer.duration, mb(t.src), mb(t.small)))}</p>
+    <p class="trailer__credit">${h.palaceLine()}. ${esc(c.trailer.music)} <a href="${c.credits.slug}/">${esc(c.trailer.allCredits)}</a></p>
   </div>
 </section>`;
 
@@ -447,7 +456,66 @@ ${open}
 ${faq}
 ${closing}
 </main>
-${footer(ctx, { imprintHref: `${c.legal.imprint.slug}/`, privacyHref: `${c.legal.privacy.slug}/` })}
+${footer(ctx, { imprintHref: `${c.legal.imprint.slug}/`, privacyHref: `${c.legal.privacy.slug}/`, creditsHref: `${c.credits.slug}/` })}
+</body>
+</html>
+`;
+}
+
+/** The credits page: everything shown and heard on the site, with author, source and licence. */
+export function creditsPage(ctx, other) {
+  const { c, cfg, base } = ctx;
+  const h = createHelpers(ctx);
+  const page = c.credits;
+  const x = page.sections;
+  const path = `${c.dir}${page.slug}/`;
+  const otherPath = `${other.dir}${other.credits.slug}/`;
+  const otherHref = c.lang === 'de' ? `../en/${other.credits.slug}/` : `../../${other.credits.slug}/`;
+  const licences = `${cfg.repoUrl}/blob/main/public/assets/LICENSES.json`;
+  const { music, sounds } = ctx.credits;
+  return `${head(ctx, { title: page.metaTitle, description: page.metaDescription, path, otherPath, social: false })}
+<body class="legal">
+${bar(ctx, { homeHref: '../', otherHref, sections: false })}
+<main id="main" class="legal__main">
+  <div class="sheet sheet--narrow">
+    <h1>${esc(page.title)}</h1>
+    <p>${esc(page.intro)}</p>
+
+    <h2>${esc(x.pictures.heading)}</h2>
+    ${x.pictures.paras.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
+
+    <h2>${esc(x.palace.heading)}</h2>
+    ${x.palace.paras.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
+    <p class="credit-line">${h.palaceLine()}</p>
+
+    <h2>${esc(x.data.heading)}</h2>
+    <ul>
+      ${x.data.items
+        .map(([what, who, licence, url]) => `<li>${esc(what)}: ${esc(who)}. <a href="${url === 'LICENSES' ? licences : url}">${esc(licence)}</a></li>`)
+        .join('\n      ')}
+    </ul>
+
+    <h2>${esc(x.trailer.heading)}</h2>
+    <h3>${esc(x.trailer.music)}</h3>
+    <p><a href="${music.url}" lang="en">“${esc(music.title)}”</a> ${esc(x.trailer.by)} ${esc(music.author)}, ${esc(music.licence)}.</p>
+    <h3>${esc(x.trailer.voice)}</h3>
+    <p>${esc(x.trailer.voiceText)}</p>
+    <h3>${esc(x.trailer.sounds)}</h3>
+    <p>${esc(x.trailer.soundsIntro)}</p>
+    <ul class="credit-list">
+      ${sounds
+        .map((s) => `<li><a href="${s.url}" lang="en">“${esc(s.title)}”</a> ${esc(x.trailer.by)} ${esc(s.author)} <span>(${esc(s.use[c.lang])})</span></li>`)
+        .join('\n      ')}
+    </ul>
+    <p>${esc(x.trailer.gameSounds)}</p>
+
+    <h2>${esc(x.fonts.heading)}</h2>
+    <p>${esc(x.fonts.text)} ${esc(x.fonts.licences)}: <a href="${base}assets/fonts/OFL-IMFell.txt">IM Fell English</a>, <a href="${base}assets/fonts/OFL-Barlow.txt">Barlow</a>.</p>
+
+    <p><a href="../">${esc(page.back)}</a></p>
+  </div>
+</main>
+${footer(ctx, { imprintHref: `../${c.legal.imprint.slug}/`, privacyHref: `../${c.legal.privacy.slug}/`, creditsHref: './' })}
 </body>
 </html>
 `;
@@ -480,7 +548,7 @@ ${bar(ctx, { homeHref: '../', otherHref, sections: false })}
     <p><a href="../">${esc(c.legal.back)}</a></p>
   </div>
 </main>
-${footer(ctx, { imprintHref: `../${c.legal.imprint.slug}/`, privacyHref: `../${c.legal.privacy.slug}/` })}
+${footer(ctx, { imprintHref: `../${c.legal.imprint.slug}/`, privacyHref: `../${c.legal.privacy.slug}/`, creditsHref: `../${c.credits.slug}/` })}
 </body>
 </html>
 `;

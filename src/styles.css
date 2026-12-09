@@ -408,6 +408,8 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* picture and loop share one focus point, so the loop fades in exactly over its first frame */
+  object-position: var(--pos, 50% 50%);
 }
 .hero__loop {
   opacity: 0;
@@ -444,7 +446,7 @@ a:hover {
   padding: calc(var(--bar-h) + 2rem) var(--gutter) clamp(2rem, 6vh, 4.5rem);
 }
 .hero h1 {
-  font-size: clamp(3.25rem, 10.4vw, 10.5rem);
+  font-size: clamp(3.25rem, min(10.4vw, 17.5vh), 10.5rem);
   line-height: 0.92;
   letter-spacing: -0.015em;
   margin-left: -0.04em;
@@ -505,7 +507,46 @@ a:hover {
   border-right: 0;
 }
 
-/* portrait screens: the picture on top in 4:5, the headline over its lower edge */
+/* Landscape screens: the text keeps to the left 45 %, in two-line title and short lines, so the
+   lit palace and the figure in the right half of the frame stay free. */
+@media (min-aspect-ratio: 4/5) and (min-width: 48rem) {
+  .hero h1 {
+    max-width: 5.6em;
+  }
+  .hero__lead {
+    max-width: 17.5em;
+  }
+  .hero__note {
+    max-width: 30em;
+  }
+}
+
+/* short landscape screens (a phone on its side): one-line title, tighter text */
+@media (min-aspect-ratio: 4/5) and (max-height: 32rem) {
+  .hero h1 {
+    max-width: none;
+    font-size: clamp(2.5rem, 14vh, 4rem);
+  }
+  .hero__lead {
+    max-width: 28em;
+    margin-top: 0.6rem;
+    font-size: 1.25rem;
+  }
+  .hero__cta {
+    margin-top: 0.9rem;
+  }
+  .hero__text {
+    padding-top: calc(var(--bar-h) + 0.5rem);
+    padding-bottom: 1rem;
+  }
+  .hero__note {
+    max-width: none;
+    margin-top: 0.6rem;
+  }
+}
+
+/* portrait screens: the picture on top in 4:5 (cut from the same frame around the focus
+   point), the headline over its lower edge */
 @media (max-aspect-ratio: 4/5) {
   .hero {
     display: block;
@@ -676,10 +717,11 @@ a:hover {
   z-index: 2;
   width: var(--staff-w);
   border-radius: 0.25rem 0.25rem 0 0;
-  background: repeating-linear-gradient(to bottom, var(--jacke) 0 var(--staff-band), var(--stab-weiss) var(--staff-band) calc(2 * var(--staff-band)));
+  /* the bands stop where the brass shoe begins */
+  background: repeating-linear-gradient(to bottom, var(--jacke) 0 var(--staff-band), var(--stab-weiss) var(--staff-band) calc(2 * var(--staff-band)))
+    top / 100% calc(100% - 2.9rem) no-repeat;
   box-shadow:
-    inset -0.15rem 0 0 rgba(0, 0, 0, 0.22),
-    0.35rem 0 0.9rem rgba(0, 0, 0, 0.35);
+    inset -0.15rem 0 0 rgba(0, 0, 0, 0.22);
 }
 .staff::after {
   content: '';
@@ -838,6 +880,15 @@ a:hover {
   max-height: 72vh;
   width: 100%;
   outline: 0;
+}
+@media (max-width: 47.99rem) {
+  /* small screens: a taller cut of the same still, around its focus point */
+  .shot--wide picture {
+    aspect-ratio: 4 / 3;
+  }
+  .deed--lead .shot picture {
+    aspect-ratio: 16 / 9;
+  }
 }
 /* the picture sinks into the era's ground, so the title can stand on it */
 .shot--wide::after {
@@ -1008,13 +1059,13 @@ a:hover {
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 .deeds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  --gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 4rem) var(--gap);
   list-style: none;
 }
 .deed {
-  flex: 1 1 100%;
   min-width: 0;
 }
 .deed h3 {
@@ -1027,14 +1078,83 @@ a:hover {
   margin: 0;
   color: var(--hell);
 }
+.deed--text {
+  margin-top: -1rem; /* it belongs to the picture above it */
+}
+.deed--text h3 {
+  margin-top: 0;
+}
 @media (min-width: 48rem) {
-  /* widths in proportion to the aspect ratios: both pictures of a row get the same height */
-  .deed {
-    flex: var(--ratio) 1 0;
-    min-width: 38%; /* two to a row */
+  /* Seven columns: a 16:9 picture over four of them and a 4:3 picture over three come out at
+     (almost) the same height. */
+  .deeds {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
-  .deed:last-child {
-    flex: 1 1 100%;
+  /* Row 1: one picture across, two texts under it. The second text is its own list item, laid
+     into the right-hand columns of the same row and pushed down by the picture's height:
+     the picture is as wide as the grid, the item three columns, hence the sum below. */
+  .deed--lead {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .deed--lead > h3,
+  .deed--lead > p {
+    max-width: calc((100% - 6 * var(--gap)) * 4 / 7 + 3 * var(--gap));
+    padding-right: 1rem;
+  }
+  .deed--text {
+    grid-column: 5 / -1;
+    grid-row: 1;
+    margin-top: calc((100% * 7 / 3 + var(--gap) * 4 / 3) * 9 / 21);
+  }
+  .deed--text h3 {
+    margin-top: 1.1rem;
+  }
+  /* Row 2: the two pictures share the row; subgrid keeps picture, heading and text in line */
+  .deed--tile {
+    grid-row: 2 / span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .deed--tile .shot,
+  .deed--tile .shot picture {
+    height: 100%;
+  }
+  .deed--tile .shot picture {
+    aspect-ratio: auto;
+  }
+  .deed--narrow {
+    grid-column: 1 / span 3;
+  }
+  .deed--broad {
+    grid-column: 4 / -1;
+  }
+  @supports not (grid-template-rows: subgrid) {
+    .deed--tile {
+      display: block;
+    }
+    .deed--tile .shot picture {
+      aspect-ratio: var(--ar);
+    }
+  }
+  /* Row 3: picture left, text beside it */
+  .deed--side {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+  .deed--side .shot {
+    grid-column: 1 / span 4;
+  }
+  .deed--side .deed__text {
+    grid-column: 5 / -1;
+    padding-bottom: 0.4rem;
+  }
+  .deed--side h3 {
+    margin-top: 0;
   }
 }
 
@@ -1046,6 +1166,8 @@ a:hover {
 .trailer h2 {
   margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
 }
+/* 16:9, like the file: the film carries its own 2.39:1 bars, and the player's controls sit on
+   the lower bar instead of on the picture */
 .trailer__frame {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -1067,14 +1189,83 @@ a:hover {
 .trailer__video {
   object-fit: contain;
 }
-.trailer__note {
+/* With the script: the poster lies over the idle video and carries one large button */
+.trailer__frame.is-armed .trailer__poster {
+  z-index: 1;
+}
+.trailer__frame.is-armed .trailer__video {
+  visibility: hidden;
+}
+.trailer__frame.is-playing .trailer__poster,
+.trailer__frame.is-playing .trailer__play {
+  display: none;
+}
+.trailer__play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: center;
+  align-items: center;
+  gap: 0.15rem 1.1rem;
+  width: 100%;
+  border: 0;
+  background: radial-gradient(closest-side, rgba(9, 12, 20, 0.55), rgba(9, 12, 20, 0) 70%);
+  color: var(--hell);
+  font-family: var(--serif);
+  text-align: left;
+  cursor: pointer;
+}
+.trailer__play[hidden] {
+  display: none;
+}
+.trailer__play-icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: clamp(3.75rem, 8vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--jacke);
+  box-shadow: 0 0 0 2px var(--hell), 0 0.5rem 2rem rgba(0, 0, 0, 0.5);
+}
+.trailer__play-icon::before {
+  content: '';
+  width: 0;
+  height: 0;
+  margin-left: 12%;
+  border-block: clamp(0.65rem, 1.4vw, 0.95rem) solid transparent;
+  border-left: clamp(1.05rem, 2.3vw, 1.55rem) solid #fff8ea;
+}
+.trailer__play:hover .trailer__play-icon {
+  background: var(--jacke-hell);
+}
+.trailer__play-label {
+  align-self: end;
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
+  line-height: 1;
+  text-shadow: 0 2px 1rem rgba(9, 12, 20, 0.9);
+}
+.trailer__play-time {
+  align-self: start;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-shadow: 0 1px 0.6rem rgba(9, 12, 20, 0.9);
+}
+.trailer__play:focus-visible {
+  outline-offset: -6px;
+}
+.trailer__note,
+.trailer__credit {
+  max-width: 56em;
   margin: 0.9rem 0 0;
   color: var(--gedaempft);
   font-size: var(--fs-small);
 }
-.trailer__note--placeholder {
-  color: var(--laterne);
-  font-weight: 600;
+.trailer__credit {
+  margin-top: 0.4rem;
 }
 
 /* ---------- the real place: a sheet of paper on the dark ground ---------- */
@@ -1481,6 +1672,25 @@ kbd {
 .sheet--narrow li {
   max-width: 38em;
 }
+.sheet--narrow h3 {
+  margin: 1.5rem 0 0.5rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.375rem;
+}
+.credit-line {
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--schrift);
+  background: rgba(36, 26, 16, 0.06);
+  font-weight: 600;
+}
+.sheet--narrow .credit-list {
+  gap: 0.3rem;
+  font-size: var(--fs-small);
+}
+.credit-list span {
+  color: var(--schrift-leicht);
+}
 .legal__banner {
   margin-bottom: 2rem;
   padding: 0.9rem 1.1rem;
@@ -1520,6 +1730,7 @@ kbd {
   .hero__pause,
   .hero__media::after,
   .trailer__video,
+  .trailer__play,
   .shot__tag,
   .closing__lantern,
   .era__date::before {

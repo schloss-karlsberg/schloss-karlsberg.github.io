@@ -157,7 +157,6 @@ export default {
         text: 'Das Gelände ist echt: ein Geländemodell aus den offenen Laserscan-Daten des Saarlands, ein Messpunkt pro Meter. Wege, Weiher und Quelle liegen dort, wo du sie auch draußen findest.',
       },
       {
-        slot: 'doPhoto',
         title: 'Fotografieren',
         text: 'Im Heute hast du dein Handy dabei. Gute Fotos füllen ein Album und schalten Karten im Codex frei. In der Vergangenheit hast du kein Netz.',
       },
@@ -181,8 +180,11 @@ export default {
 
   trailer: {
     heading: 'Der Trailer',
-    note: 'Mit Untertiteln. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest.',
-    placeholderNote: 'Platzhalter: Der Trailer wird gerade produziert. Diese Diashow steht nur an seiner Stelle.',
+    play: 'Trailer abspielen',
+    note: (duration, big, small) =>
+      `${duration} Minuten, mit Ton. Untertitel lassen sich im Player einschalten. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest: ${big} MB, auf kleinen Bildschirmen ${small} MB.`,
+    music: 'Musik: „The Leviathan“ von Eldritch Grim, CC0.',
+    allCredits: 'Alle Nachweise',
     fallback: 'Dein Browser spielt das Video nicht ab.',
     download: 'Trailer herunterladen (MP4)',
     label: 'Trailer zu Karlsberg Quest',
@@ -195,7 +197,7 @@ export default {
       'In einer Februarnacht 1793 floh der Herzog vor französischen Truppen; ein Bauer hatte ihn gewarnt. Am 28. Juli 1793 wurde das Schloss geplündert und angezündet. Die Ruine diente danach als Steinbruch, und Anfang des 19. Jahrhunderts war sie bis auf die Fundamente abgetragen.',
       'Heute ist der Karlsberg Wald. Zu sehen sind die Reste der Orangerie, die Lichtung des Ehrenhofs, Weiher und Brunnen. Der Berg ist ein geschütztes Bodendenkmal, und deshalb gilt im Spiel wie draußen: schauen, nicht graben. Das Spiel zeigt keine Fundstellen und gibt keine Grabtipps.',
     ],
-    thenNow: { today: 'Die Karlsbergquelle heute', then: 'Derselbe Hang im Spiel, 1789' },
+    thenNow: { today: 'Der Blick von der Karlsbergquelle zum Schlossberg, heute', then: 'Derselbe Blick im Spiel, 1789' },
     legendHeading: 'Was belegt ist und was nicht',
     legend: [
       {
@@ -337,8 +339,8 @@ export default {
       'Alle Bilder und Videos dieser Seite sind Aufnahmen aus dem Spiel.',
       'Gelände und historische Karten: © GeoBasis-DE/LVGL-SL (2026), Datenlizenz Deutschland – Namensnennung – Version 2.0; Daten verändert.',
       'Wege, Gewässer und Orte: © OpenStreetMap-Mitwirkende, ODbL 1.0.',
-      'Schloss-Rekonstruktion 1789: eine Hypothese. Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de, CC BY-SA 2.0 DE.',
     ],
+    palaceNote: 'Das Schloss von 1789 ist eine Hypothese. Die Zeile gilt für den Trailer, das Video am Seitenanfang und alle Bilder, die das Schloss zeigen.',
     fontsHeading: 'Schriften',
     fonts: 'IM Fell English von Igino Marini und Barlow von The Barlow Project Authors, beide unter der SIL Open Font License 1.1 und von dieser Seite selbst ausgeliefert.',
     fontLicences: 'Lizenztexte',
@@ -348,6 +350,7 @@ export default {
       repo: 'Quellcode',
       licences: 'Lizenzen des Spiels (LICENSES.json)',
       news: 'Neuigkeiten',
+      credits: 'Alle Nachweise',
       imprint: 'Impressum',
       privacy: 'Datenschutz',
     },
@@ -358,7 +361,51 @@ export default {
       'Marken gehören ihren Inhabern. Karlsberg Quest ist ein unabhängiges Fanprojekt und steht in keiner Verbindung zur Stadt Homburg, zum WaldPark Schloss Karlsberg oder zu einer Brauerei.',
   },
 
-  placeholderTag: 'Platzhalter',
+  credits: {
+    slug: 'nachweise',
+    title: 'Nachweise',
+    metaTitle: 'Nachweise – Karlsberg Quest',
+    metaDescription: 'Bilder, Videos, Musik, Geräusche, Daten und Schriften der Karlsberg-Quest-Seite: Urheber, Quellen und Lizenzen.',
+    intro: 'Was auf dieser Seite zu sehen und zu hören ist, woher es stammt und unter welcher Lizenz es steht.',
+    back: 'Zurück zur Startseite',
+    sections: {
+      pictures: {
+        heading: 'Bilder und Videos',
+        paras: [
+          'Alle Bilder und Videos dieser Seite sind Aufnahmen aus dem Spiel, in seiner höchsten Grafikstufe. Der Code und die eigenen Inhalte des Spiels stehen unter der MIT-Lizenz, © 2026 Karlsberg Quest contributors.',
+        ],
+      },
+      palace: {
+        heading: 'Schlossrekonstruktion',
+        paras: [
+          'Das Schloss von 1789 ist im Spiel eine Hypothese. Sein Modell steht unter CC BY-SA 2.0 DE, nicht unter MIT. Die folgende Zeile gilt für den Trailer, die beiden Videos des Seitenanfangs und jedes Bild, das das Schloss zeigt:',
+        ],
+      },
+      data: {
+        heading: 'Gelände, Karten, Wege',
+        items: [
+          ['Gelände, Vegetationshöhe, Punktwolke und historische Karten', '© GeoBasis-DE/LVGL-SL (2026), Daten verändert', 'Datenlizenz Deutschland – Namensnennung – Version 2.0', 'https://www.govdata.de/dl-de/by-2-0'],
+          ['Wege, Gewässer und Orte', '© OpenStreetMap-Mitwirkende', 'ODbL 1.0', 'https://www.openstreetmap.org/copyright'],
+          ['3D-Modelle und Texturen', 'Poly Haven, poly.pizza (Kenney, Quaternius und andere), eigene Modelle', 'CC0 1.0; jede Datei steht in der LICENSES.json des Spiels', 'LICENSES'],
+        ],
+      },
+      trailer: {
+        heading: 'Trailer: Musik, Stimme, Geräusche',
+        music: 'Musik',
+        voice: 'Stimme',
+        voiceText: 'Quirin Laub, die sprechende Bussole: Aufnahmen aus dem Spiel. Die Stimme ist synthetisch erzeugt (MOSS-TTS-v1.5), keine reale Person, und steht unter CC0 1.0.',
+        sounds: 'Geräusche',
+        soundsIntro: 'Alle unter CC0 1.0, von Freesound:',
+        gameSounds: 'Jagdhorn, Meute, Zeitwechsel und Einsturz sind aus dem Spiel selbst aufgenommen, das seinen Ton zur Laufzeit erzeugt (MIT, wie der Code des Spiels).',
+        by: 'von',
+      },
+      fonts: {
+        heading: 'Schriften',
+        text: 'IM Fell English von Igino Marini und Barlow von The Barlow Project Authors, beide unter der SIL Open Font License 1.1.',
+        licences: 'Lizenztexte',
+      },
+    },
+  },
 
   legal: {
     banner: 'Platzhalter. Diese Seite muss vor der Veröffentlichung vom Betreiber ausgefüllt werden.',

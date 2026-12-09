@@ -1,18 +1,20 @@
 #!/usr/bin/env node
-// Builds the static site into `site/`: two home pages (German at /, English at /en/), the four
-// legal placeholders, the stylesheet, the script, the fonts, robots.txt and sitemap.xml.
-// No dependencies. Pictures and videos in `site/media/` come from `scripts/media.mjs`.
+// Builds the static site into `site/`: two home pages (German at /, English at /en/), the two
+// credits pages, the four legal placeholders, the stylesheet, the script, the fonts, robots.txt
+// and sitemap.xml. No dependencies. The pictures in `site/media/` come from `scripts/media.mjs`;
+// the videos and captions lie there as delivered (see media/README.md).
 //
 //   node src/build.mjs
 
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import de from './content/de.mjs';
 import en from './content/en.mjs';
-import { slots, video } from './media.mjs';
-import { homePage, legalPage } from './template.mjs';
+import * as credits from './credits.mjs';
+import { attribution, heroLoops, slots, trailer } from './media.mjs';
+import { creditsPage, homePage, legalPage } from './template.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
@@ -39,10 +41,14 @@ cpSync(join(src, 'favicon.svg'), join(out, 'assets/favicon.svg'));
 
 // --- pages ---------------------------------------------------------------------------------------
 const pages = [];
-const ctx = (c, base) => ({ c, cfg, media, slots, video, base, assetVersion });
+const bytes = (file) => statSync(join(out, file)).size;
+const ctx = (c, base) => ({ c, cfg, media, slots, heroLoops, trailer, attribution, credits, bytes, base, assetVersion });
+if (!heroLoops[cfg.heroLoop]) throw new Error(`site.config.json: heroLoop must be one of ${Object.keys(heroLoops).join(', ')}`);
 
 pages.push(write('index.html', homePage(ctx(de, ''))));
 pages.push(write('en/index.html', homePage(ctx(en, '../'))));
+pages.push(write(`${de.credits.slug}/index.html`, creditsPage(ctx(de, '../'), en)));
+pages.push(write(`en/${en.credits.slug}/index.html`, creditsPage(ctx(en, '../../'), de)));
 for (const kind of ['imprint', 'privacy']) {
   write(`${de.legal[kind].slug}/index.html`, legalPage(ctx(de, '../'), kind, en));
   write(`en/${en.legal[kind].slug}/index.html`, legalPage(ctx(en, '../../'), kind, de));
@@ -55,14 +61,19 @@ write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['', 'en/']
-  .map(
-    (p) => `  <url>
+${[
+  ['', 'en/'],
+  [`${de.credits.slug}/`, `en/${en.credits.slug}/`],
+]
+  .flatMap(([dePath, enPath]) =>
+    [dePath, enPath].map(
+      (p) => `  <url>
     <loc>${origin}/${p}</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="${origin}/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${origin}/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="${origin}/${dePath}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${origin}/${enPath}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}/${dePath}"/>
   </url>`,
+    ),
   )
   .join('\n')}
 </urlset>
@@ -75,7 +86,7 @@ const missing = Object.keys(slots).filter((name) => !media[name]);
 if (missing.length) console.warn(`! pictures missing for: ${missing.join(', ')} (run: node scripts/media.mjs)`);
 const placeholders = Object.entries(slots).filter(([, s]) => s.placeholder).length;
 if (placeholders) console.warn(`! ${placeholders} of ${Object.keys(slots).length} picture slots still hold placeholders`);
-if (video.placeholder) console.warn('! hero loop and trailer are placeholders');
+console.log(`hero loop: ${cfg.heroLoop}`);
 if (cfg.siteUrlIsPlaceholder) {
   console.warn(`! siteUrl is the placeholder ${cfg.siteUrl}: set the real address in site.config.json before publishing`);
 }
