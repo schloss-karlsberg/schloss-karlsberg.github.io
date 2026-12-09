@@ -1074,6 +1074,11 @@ a:hover {
   .era__inner {
     grid-template-columns: minmax(0, 37rem) minmax(0, 1fr);
   }
+  /* wide screens: the detail grows with the room beside the text, so the era does not stop at
+     three quarters of a screen whose wide still runs to the edge */
+  .shot--detail {
+    width: min(100% - var(--gutter), 48rem);
+  }
   .notes {
     font-size: 1rem;
   }
@@ -1359,6 +1364,25 @@ a:hover {
   .deed--lead {
     grid-column: 1 / -1;
     max-width: 40rem;
+  }
+}
+/* on wide screens the band's caption takes the grid's two columns, like the journey's head:
+   the name over the left clip, the words over the right one, no empty half */
+@media (min-width: 62rem) {
+  .deed--lead {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    max-width: none;
+  }
+  .deed--lead h3 {
+    margin: 0;
+    font-size: calc(var(--fs-h3) * 1.35);
+  }
+  .deed--lead p {
+    font-family: var(--serif);
+    font-size: var(--fs-lead);
+    line-height: 1.35;
   }
 }
 

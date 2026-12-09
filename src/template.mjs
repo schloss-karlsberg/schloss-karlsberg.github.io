@@ -256,7 +256,7 @@ export function homePage(ctx, other) {
             ${era.notes.map((n) => `<div><dt>${stamp(n.label)}</dt><dd>${esc(n.text)}</dd></div>`).join('\n            ')}
           </dl>
         </div>
-        ${h.shot(era.detail, { sizes: '(min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)', cls: 'shot--detail' })}
+        ${h.shot(era.detail, { sizes: '(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)', cls: 'shot--detail' })}
       </div>
     </li>`;
     })
