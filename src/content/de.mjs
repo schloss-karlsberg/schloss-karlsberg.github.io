@@ -25,8 +25,9 @@ export default {
     home: 'Karlsberg Quest, zum Seitenanfang',
     label: 'Abschnitte',
     items: [
-      { href: '#reise', text: 'Die Reise' },
       { href: '#trailer', text: 'Trailer' },
+      { href: '#spiel', text: 'Das Spiel' },
+      { href: '#reise', text: 'Die Reise' },
       { href: '#ort', text: 'Der Ort' },
       { href: '#steuerung', text: 'Steuerung' },
       { href: '#mitmachen', text: 'Mitmachen' },
@@ -42,29 +43,22 @@ export default {
     playNote: 'Ein Action-Rollenspiel in 3D. Läuft direkt im Browser: kostenlos, ohne Konto, ohne Installation.',
     trailer: 'Trailer ansehen',
     pause: 'Hintergrundvideo anhalten',
-  },
-
-  intro: {
-    heading: 'Was Karlsberg Quest ist',
-    sentences: [
-      'Karlsberg Quest ist ein Action-Rollenspiel in 3D, das im Browser läuft, kostenlos und quelloffen.',
-      'Du gehst an einem Novembernachmittag mit einer Führung über den Karlsberg, berührst an der Karlsbergquelle das Wasser und stehst im Sommer 1789 vor einem Schloss, das es nicht mehr gibt.',
-      'Von dort führt die Geschichte durch die Nacht der Flucht und den Tag des Brandes bis in die Ruine von 1796: mit Aufträgen von den Leuten, die du triffst, mit Kämpfen gegen erfundene Spukgestalten und mit einer Meute, die nie abgeblasen wurde.',
-    ],
-    factsTitle: 'Steckbrief',
+    minutes: 'Minuten',
+    factsHeading: 'Auf einen Blick',
     facts: [
       ['Spielzeit', 'etwa zwei bis drei Stunden'],
       ['Umfang', 'fünf Kapitel, drei Enden'],
       ['Sprache', 'Deutsch, Text und Stimmen'],
-      ['Gespielt wird', 'im Browser, mit Tastatur und Maus oder per Touch im Querformat'],
-      ['Preis', 'kostenlos'],
-      ['Lizenz', 'Open Source, Code unter MIT'],
       ['Alter', 'ab 16, laut Inhaltshinweis im Spiel'],
     ],
   },
 
   journey: {
     heading: 'Fünf Zeiten, ein Berg',
+    story: [
+      'Du gehst an einem Novembernachmittag mit einer Führung über den Karlsberg, berührst an der Karlsbergquelle das Wasser und stehst im Sommer 1789 vor einem Schloss, das es nicht mehr gibt.',
+      'Von dort führt die Geschichte durch die Nacht der Flucht und den Tag des Brandes bis in die Ruine von 1796: mit Aufträgen von den Leuten, die du triffst, mit Kämpfen gegen erfundene Spukgestalten und mit einer Meute, die nie abgeblasen wurde.',
+    ],
     lead: 'Jede Epoche ist derselbe Ort, noch einmal gesehen. Die Zeitreise beginnt an der Karlsbergquelle, unterhalb des Schlosses.',
     credit: 'Gilt für alle Bilder und Clips dieser Seite, die das Schloss zeigen.',
     chapter: 'Kapitel',

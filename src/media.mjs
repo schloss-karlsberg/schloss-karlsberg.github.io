@@ -175,6 +175,7 @@ export const slots = {
     aspect: [16, 9],
     widths: [640, 960, 1280, 1920],
     src: 'media/usecases/uc-gehen.jpg',
+    quality: 'frame',
     focus: [0.5, 0.56],
     alt: {
       de: 'Eine Gestalt in roter Jacke geht auf einem Waldweg durch das Novemberlicht, zwischen hohen Stämmen.',
@@ -186,6 +187,7 @@ export const slots = {
     aspect: [16, 9],
     widths: [480, 800, 1280],
     src: 'media/usecases/uc-fotografieren.jpg',
+    quality: 'frame',
     focus: [0.5, 0.5],
     alt: {
       de: 'Im Sucher der Handykamera äsen eine Ricke und ihr Kitz zwischen den Bäumen. Eines hebt den Kopf.',
@@ -197,6 +199,7 @@ export const slots = {
     aspect: [16, 9],
     widths: [480, 800, 1280],
     src: 'media/usecases/uc-schleichen.jpg',
+    quality: 'frame',
     focus: [0.55, 0.52],
     alt: {
       de: 'Schneenacht: eine geduckte Gestalt mit gelöschter Laterne. Wenige Meter vor ihr trabt ein Hund aus Rauch mit glühenden Augen vorbei.',
@@ -208,6 +211,7 @@ export const slots = {
     aspect: [16, 9],
     widths: [480, 800, 1280, 1600],
     src: 'media/usecases/uc-kaempfen.jpg',
+    quality: 'frame',
     focus: [0.42, 0.45],
     palace: true,
     alt: {
@@ -220,6 +224,7 @@ export const slots = {
     aspect: [16, 9],
     widths: [480, 800, 1280],
     src: 'media/usecases/uc-waehlen.jpg',
+    quality: 'frame',
     focus: [0.55, 0.55],
     palace: true,
     alt: {

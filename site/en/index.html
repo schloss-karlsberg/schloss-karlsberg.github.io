@@ -32,8 +32,8 @@
 <link rel="icon" href="../assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=8f11bc15">
-<script src="../assets/site.js?v=8f11bc15" defer></script>
+<link rel="stylesheet" href="../assets/styles.css?v=f9565961">
+<script src="../assets/site.js?v=f9565961" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,8 +47,9 @@
 </svg><span>Karlsberg Quest</span></a>
   <nav class="bar__nav" aria-label="Sections">
     <ul>
-      <li><a href="#journey">The journey</a></li>
       <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#game">The game</a></li>
+      <li><a href="#journey">The journey</a></li>
       <li><a href="#place">The place</a></li>
       <li><a href="#controls">Controls</a></li>
       <li><a href="#contribute">Contribute</a></li>
@@ -57,7 +58,7 @@
   <div class="bar__end">
     <div class="lang" role="group" aria-label="Language">
       <span class="lang__current" aria-current="true" title="English (current language)">EN</span>
-      <a href="../" data-alternates="{&quot;top&quot;:&quot;top&quot;,&quot;main&quot;:&quot;main&quot;,&quot;intro&quot;:&quot;intro&quot;,&quot;closing&quot;:&quot;closing&quot;,&quot;footer&quot;:&quot;footer&quot;,&quot;journey&quot;:&quot;reise&quot;,&quot;game&quot;:&quot;spiel&quot;,&quot;trailer&quot;:&quot;trailer&quot;,&quot;place&quot;:&quot;ort&quot;,&quot;controls&quot;:&quot;steuerung&quot;,&quot;contribute&quot;:&quot;mitmachen&quot;,&quot;questions&quot;:&quot;fragen&quot;,&quot;today&quot;:&quot;heute&quot;,&quot;summer-1789&quot;:&quot;sommer-1789&quot;,&quot;february-1793&quot;:&quot;februar-1793&quot;,&quot;july-1793&quot;:&quot;juli-1793&quot;,&quot;ruin-1796&quot;:&quot;ruine-1796&quot;}" lang="de" hreflang="de" title="Diese Seite auf Deutsch lesen">DE<span class="vh"> – Deutsch</span></a>
+      <a href="../" data-alternates="{&quot;top&quot;:&quot;top&quot;,&quot;main&quot;:&quot;main&quot;,&quot;closing&quot;:&quot;closing&quot;,&quot;footer&quot;:&quot;footer&quot;,&quot;journey&quot;:&quot;reise&quot;,&quot;game&quot;:&quot;spiel&quot;,&quot;trailer&quot;:&quot;trailer&quot;,&quot;place&quot;:&quot;ort&quot;,&quot;controls&quot;:&quot;steuerung&quot;,&quot;contribute&quot;:&quot;mitmachen&quot;,&quot;questions&quot;:&quot;fragen&quot;,&quot;today&quot;:&quot;heute&quot;,&quot;summer-1789&quot;:&quot;sommer-1789&quot;,&quot;february-1793&quot;:&quot;februar-1793&quot;,&quot;july-1793&quot;:&quot;juli-1793&quot;,&quot;ruin-1796&quot;:&quot;ruine-1796&quot;}" lang="de" hreflang="de" title="Diese Seite auf Deutsch lesen">DE<span class="vh"> – Deutsch</span></a>
     </div>
     <a class="btn btn--small" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Play now</a>
   </div>
@@ -73,205 +74,53 @@
     <video class="hero__loop" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='[{"src":"../media/hero-loop-1080.71cca1223ce1.mp4","type":"video/mp4","minWidth":1024},{"src":"../media/hero-loop-1080.9405d68f0399.webm","type":"video/webm","minWidth":1024},{"src":"../media/hero-loop-720.32ccc31a5a8f.mp4","type":"video/mp4","minWidth":0},{"src":"../media/hero-loop-720.73ff290cb606.webm","type":"video/webm","minWidth":0}]'></video>
   </div>
   <div class="hero__text">
-    <h1 id="titel">Karlsberg Quest</h1>
-    <p class="hero__lead">On 28 July 1793 the palace on the Karlsberg burned. A forest stands there now, and it remembers.</p>
-    <div class="hero__cta">
-      <a class="btn" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Play now</a>
-      <a class="link-quiet" href="#trailer">Watch the trailer</a>
+    <div class="hero__say">
+      <h1 id="titel">Karlsberg Quest</h1>
+      <p class="hero__lead">On 28 July 1793 the palace on the Karlsberg burned. A forest stands there now, and it remembers.</p>
+      <div class="hero__cta">
+        <a class="btn" href="https://schloss-karlsberg.github.io/karlsberg-quest/">Play now</a>
+        <a class="watch" href="#trailer" data-trailer><span class="watch__icon" aria-hidden="true"></span><span class="watch__label">Watch the trailer</span> <span class="watch__time">1:13<span class="vh"> minutes</span></span></a>
+      </div>
+      <p class="hero__note">A 3D action RPG. Runs in your browser: free, no account, no install. The game is in German.</p>
     </div>
-    <p class="hero__note">A 3D action RPG. Runs in your browser: free, no account, no install. The game is in German.</p>
-  </div>
-  <button class="hero__pause" type="button" hidden aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">Pause background video</span></button>
-</section>
-<section class="intro" id="intro" aria-labelledby="intro-h">
-  <div class="wrap intro__grid">
-    <div class="intro__text">
-      <h2 id="intro-h" class="vh">What Karlsberg Quest is</h2>
-      <p class="intro__first">Karlsberg Quest is a 3D action RPG that runs in the browser, free and open source.</p>
-      <p>You join a guided tour of the Karlsberg one November afternoon, touch the water at the Karlsbergquelle, and find yourself in the summer of 1789, in front of a palace that no longer exists.</p>
-      <p>From there the story runs through the night the duke fled and the day the palace burned, to the ruin of 1796: you take on errands for the people you meet, fight invented spectres, and stay out of the way of a pack of hounds that nobody ever called off.</p>
-    </div>
-    <aside class="slip" aria-labelledby="slip-h">
-      <h3 id="slip-h">At a glance</h3>
-      <dl>
+    <div class="hero__legend">
+      <h2 class="vh">At a glance</h2>
+      <dl class="hero__facts">
         <div><dt>Playtime</dt><dd>about two to three hours</dd></div>
         <div><dt>Length</dt><dd>five chapters, three endings</dd></div>
         <div><dt>Language</dt><dd>German, text and voices</dd></div>
-        <div><dt>Played</dt><dd>in the browser, with keyboard and mouse, or by touch in landscape</dd></div>
-        <div><dt>Price</dt><dd>free</dd></div>
-        <div><dt>Licence</dt><dd>open source, code under MIT</dd></div>
         <div><dt>Age</dt><dd>16 and over, by the game’s content note</dd></div>
       </dl>
-    </aside>
+    </div>
   </div>
+  <button class="hero__pause" type="button" hidden aria-pressed="false"><span class="hero__pause-icon" aria-hidden="true"></span><span class="vh">Pause background video</span></button>
 </section>
-<section class="journey" id="journey" aria-labelledby="journey-h">
-  <div class="wrap journey__head">
-    <h2 id="journey-h">Five eras, one hill</h2>
-    <p class="lead">Every era is the same place, seen again. The time travel starts at the Karlsbergquelle, the spring below the palace.</p>
-    <p class="media-credit">Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Applies to every picture and clip on this page that shows the palace.</p>
-  </div>
-  <div class="journey__track">
-    <div class="staff" aria-hidden="true"><span class="staff__light"><svg class="staff__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
-  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
-  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
-  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
-</svg></span></div>
-    <ol class="eras">
-    <li class="era era--today" id="today">
-      <div class="era__inner">
-        <p class="era__when"><span class="era__chapter">Chapter 1</span> <span class="era__date">Today</span></p>
-        <h3><span class="vh">Today: </span><span class="era__title" lang="de">Die Führung</span> <span class="era__gloss">The guided tour</span></h3>
-        <figure class="shot shot--wide" style="--ar:16/9">
-      <picture>
-        <source type="image/avif" srcset="../media/eraHeute-640.avif 640w, ../media/eraHeute-960.avif 960w, ../media/eraHeute-1280.avif 1280w, ../media/eraHeute-1920.avif 1920w, ../media/eraHeute-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <source type="image/webp" srcset="../media/eraHeute-640.webp 640w, ../media/eraHeute-960.webp 960w, ../media/eraHeute-1280.webp 1280w, ../media/eraHeute-1920.webp 1920w, ../media/eraHeute-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <img src="../media/eraHeute-960.jpg" srcset="../media/eraHeute-640.jpg 640w, ../media/eraHeute-960.jpg 960w, ../media/eraHeute-1280.jpg 1280w, ../media/eraHeute-1920.jpg 1920w, ../media/eraHeute-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="A group of walkers follows a forest path between beech trees in golden November light, seen from behind." style="object-position:50% 55%" loading="lazy" decoding="async">
+<section class="trailer" id="trailer" aria-labelledby="trailer-h">
+  <div class="trailer__stage">
+    <h2 id="trailer-h"><span class="plate">The trailer</span></h2>
+    <div class="trailer__frame">
+      <picture class="trailer__poster">
+        <source type="image/avif" srcset="../media/trailerPoster-640.avif 640w, ../media/trailerPoster-960.avif 960w, ../media/trailerPoster-1280.avif 1280w, ../media/trailerPoster-1920.avif 1920w" sizes="(min-width: 48rem) min(100vw - 4rem, 160vh), 100vw">
+        <source type="image/webp" srcset="../media/trailerPoster-640.webp 640w, ../media/trailerPoster-960.webp 960w, ../media/trailerPoster-1280.webp 1280w, ../media/trailerPoster-1920.webp 1920w" sizes="(min-width: 48rem) min(100vw - 4rem, 160vh), 100vw">
+        <img src="../media/trailerPoster-960.jpg" srcset="../media/trailerPoster-640.jpg 640w, ../media/trailerPoster-960.jpg 960w, ../media/trailerPoster-1280.jpg 1280w, ../media/trailerPoster-1920.jpg 1920w" sizes="(min-width: 48rem) min(100vw - 4rem, 160vh), 100vw" width="1920" height="1080" alt="The huntsman and his pack of smoke hounds come through the snow towards the camera, eyes glowing." loading="lazy" decoding="async">
       </picture>
-    </figure>
-        <div class="era__body">
-          <p>The group meets at the hikers’ car park on the edge of the forest. Fifteen people set off: along the Felsenpfad, past the Karlsbergweiher, up to the Karlsbergquelle. On the way you learn to walk, listen, sneak and take photos. There is no fighting here.</p>
-          <p>A roe doe and her fawn stand among the beeches. Two dogs bolt barking into the undergrowth. At the pond Marlene, the forester, lends you her surveyor’s staff. At the spring the group walks on ahead, and in the trough lies a brass compass. It talks.</p>
-        </div>
-        <div class="era__aside">
-          <figure class="shot shot--detail" style="--ar:4/3">
-      <picture>
-        <source type="image/avif" srcset="../media/eraHeuteDetail-400.avif 400w, ../media/eraHeuteDetail-640.avif 640w, ../media/eraHeuteDetail-960.avif 960w, ../media/eraHeuteDetail-1280.avif 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <source type="image/webp" srcset="../media/eraHeuteDetail-400.webp 400w, ../media/eraHeuteDetail-640.webp 640w, ../media/eraHeuteDetail-960.webp 960w, ../media/eraHeuteDetail-1280.webp 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <img src="../media/eraHeuteDetail-960.jpg" srcset="../media/eraHeuteDetail-400.jpg 400w, ../media/eraHeuteDetail-640.jpg 640w, ../media/eraHeuteDetail-960.jpg 960w, ../media/eraHeuteDetail-1280.jpg 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))" width="1280" height="960" alt="A stone trough in the woods with the sign “Karlsbergquelle”. Something brass glints in the water." loading="lazy" decoding="async">
-      </picture>
-    </figure>
-          <dl class="notes">
-            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>The rock path, the pond, the spring and the brook lie in the game where they lie on the hill.</dd></div>
-            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The group, the forester, the talking compass.</dd></div>
-          </dl>
-        </div>
+      <noscript><video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" poster="../media/trailerPoster-1280.jpg" width="1920" height="1080" aria-label="Karlsberg Quest trailer" data-large="../media/trailer-en.b74a26bdc32a.mp4">
+        <source src="../media/trailer-en-720.5a766db7736e.mp4" type="video/mp4">
+        <track kind="captions" src="../media/trailer-en.89aac4c7fd7b.vtt" srclang="en" label="English" default>
+        <p>Your browser cannot play this video. <a href="../media/trailer-en.b74a26bdc32a.mp4">Download in 1080p (MP4)</a></p>
+      </video></noscript>
+      <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">Play the trailer</span> <span class="trailer__play-time">1:13</span></button>
+    </div>
+    <div class="trailer__foot">
+      <div class="trailer__words">
+        <p class="trailer__note">1:13 minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: 9 MB, or 25 MB on large screens. <a href="../media/trailer-en.b74a26bdc32a.mp4" download>Download in 1080p (MP4)</a></p>
+        <details class="trailer__about">
+          <summary>What the trailer shows</summary>
+          <p id="trailer-description">A quiet opening in the present: a flight over the autumn forest, walkers seen from behind, the spring. Then the time slip into the summer of 1789. Three title cards divide the film: “One palace.” leads to the duel with the Schuldbuch, “One night.” to February 1793 with the lantern, the hounds and the huntsman’s chase, “One fire.” to the night of the fire and then 1796 with the creatures of stone. Then a moment of near silence, a fast final montage, the title with the question “What did the fire not devour?”, and last the pack running at the camera. The film’s end card reads “Coming Winter 2027” and “Play the preview free in your browser now”.</p>
+        </details>
       </div>
-    </li>
-    <li class="era era--summer" id="summer-1789">
-      <div class="era__inner">
-        <p class="era__when"><span class="era__chapter">Chapter 2</span> <span class="era__date">Summer 1789</span></p>
-        <h3><span class="vh">Summer 1789: </span><span class="era__title" lang="de">Der Hof</span> <span class="era__gloss">The court</span></h3>
-        <figure class="shot shot--wide" style="--ar:16/9">
-      <picture>
-        <source type="image/avif" srcset="../media/era1789-640.avif 640w, ../media/era1789-960.avif 960w, ../media/era1789-1280.avif 1280w, ../media/era1789-1920.avif 1920w, ../media/era1789-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <source type="image/webp" srcset="../media/era1789-640.webp 640w, ../media/era1789-960.webp 960w, ../media/era1789-1280.webp 1280w, ../media/era1789-1920.webp 1920w, ../media/era1789-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <img src="../media/era1789-960.jpg" srcset="../media/era1789-640.jpg 640w, ../media/era1789-960.jpg 960w, ../media/era1789-1280.jpg 1280w, ../media/era1789-1920.jpg 1920w, ../media/era1789-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The court of honour of Schloss Karlsberg in the summer of 1789, the pale front in evening light. On the right a figure in a red jacket walks with a surveyor’s staff." style="object-position:50% 40%" loading="lazy" decoding="async">
-      </picture>
-    </figure>
-        <div class="era__body">
-          <p>One touch, and the brook runs backwards. The forest gives way to an open hill. At the top stands the palace at its height: pale façades, flags at the gate, and a court that costs millions.</p>
-          <p>You find yourself a coat so as not to stand out. You listen to Hanne, a stonemason’s widow still waiting for her husband’s wages. At dusk you walk into the Karlslust, where the menagerie stands, and hear the pack for the first time.</p>
-        </div>
-        <div class="era__aside">
-          <figure class="shot shot--detail" style="--ar:4/3">
-      <picture>
-        <source type="image/avif" srcset="../media/era1789Detail-400.avif 400w, ../media/era1789Detail-640.avif 640w, ../media/era1789Detail-960.avif 960w, ../media/era1789Detail-1280.avif 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <source type="image/webp" srcset="../media/era1789Detail-400.webp 400w, ../media/era1789Detail-640.webp 640w, ../media/era1789Detail-960.webp 960w, ../media/era1789Detail-1280.webp 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <img src="../media/era1789Detail-960.jpg" srcset="../media/era1789Detail-400.jpg 400w, ../media/era1789Detail-640.jpg 640w, ../media/era1789Detail-960.jpg 960w, ../media/era1789Detail-1280.jpg 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))" width="1280" height="960" alt="Hanne, a stonemason’s widow, stands with a basket beside scaffolding." loading="lazy" decoding="async">
-      </picture>
-    </figure>
-          <dl class="notes">
-            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The duchy took in about 800,000 Gulden a year.</dd></div>
-            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>Hanne.</dd></div>
-            <div><dt><span class="stamp stamp--hypothesis">Hypothesis</span></dt><dd>The palace in the game: a reconstruction.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </li>
-    <li class="era era--winter" id="february-1793">
-      <div class="era__inner">
-        <p class="era__when"><span class="era__chapter">Chapter 3</span> <span class="era__date">February 1793</span></p>
-        <h3><span class="vh">February 1793: </span><span class="era__title" lang="de">Die Flucht</span> <span class="era__gloss">The flight</span></h3>
-        <figure class="shot shot--wide" style="--ar:16/9">
-      <picture>
-        <source type="image/avif" srcset="../media/era179302-640.avif 640w, ../media/era179302-960.avif 960w, ../media/era179302-1280.avif 1280w, ../media/era179302-1920.avif 1920w, ../media/era179302-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <source type="image/webp" srcset="../media/era179302-640.webp 640w, ../media/era179302-960.webp 960w, ../media/era179302-1280.webp 1280w, ../media/era179302-1920.webp 1920w, ../media/era179302-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <img src="../media/era179302-960.jpg" srcset="../media/era179302-640.jpg 640w, ../media/era179302-960.jpg 960w, ../media/era179302-1280.jpg 1280w, ../media/era179302-1920.jpg 1920w, ../media/era179302-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace on a snowy night under the stars. In the middle the windows of the main building are lit; a small figure stands in the snow before it." style="object-position:58% 42%" loading="lazy" decoding="async">
-      </picture>
-    </figure>
-        <div class="era__body">
-          <p>Frost, fog, moonlight on snow. A farmer from Rohrbach has climbed the park fence to warn the duke: French riders are looking for a way to the palace by night. You follow his trail with a lantern.</p>
-          <p>The lantern is the problem. Whoever carries a light is seen, and the duke’s hounds go on hunting although nobody calls them any more. You do not fight them. You crouch, put out the light and wait until the horn moves away.</p>
-        </div>
-        <div class="era__aside">
-          <figure class="shot shot--detail" style="--ar:4/3">
-      <picture>
-        <source type="image/avif" srcset="../media/era179302Detail-400.avif 400w, ../media/era179302Detail-640.avif 640w, ../media/era179302Detail-960.avif 960w, ../media/era179302Detail-1280.avif 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <source type="image/webp" srcset="../media/era179302Detail-400.webp 400w, ../media/era179302Detail-640.webp 640w, ../media/era179302Detail-960.webp 960w, ../media/era179302Detail-1280.webp 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <img src="../media/era179302Detail-960.jpg" srcset="../media/era179302Detail-400.jpg 400w, ../media/era179302Detail-640.jpg 640w, ../media/era179302Detail-960.jpg 960w, ../media/era179302Detail-1280.jpg 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))" width="1280" height="960" alt="Hounds made of smoke with glowing eyes stand close together in the frost fog." loading="lazy" decoding="async">
-      </picture>
-    </figure>
-          <dl class="notes">
-            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>The farmer’s warning and the duke’s departure at about ten at night, as told in the memoirs of the court painter Mannlich.</dd></div>
-            <div><dt><span class="stamp stamp--disputed">Disputed</span></dt><dd>The date: 9 February, 3 February or late February, depending on the source. The game follows 9 February.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </li>
-    <li class="era era--fire" id="july-1793">
-      <div class="era__inner">
-        <p class="era__when"><span class="era__chapter">Chapter 4</span> <span class="era__date">28 July 1793</span></p>
-        <h3><span class="vh">28 July 1793: </span><span class="era__title" lang="de">Der Nachmittag</span> <span class="era__gloss">The afternoon</span></h3>
-        <figure class="shot shot--wide" style="--ar:16/9">
-      <picture>
-        <source type="image/avif" srcset="../media/era179307-640.avif 640w, ../media/era179307-960.avif 960w, ../media/era179307-1280.avif 1280w, ../media/era179307-1920.avif 1920w, ../media/era179307-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <source type="image/webp" srcset="../media/era179307-640.webp 640w, ../media/era179307-960.webp 960w, ../media/era179307-1280.webp 1280w, ../media/era179307-1920.webp 1920w, ../media/era179307-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <img src="../media/era179307-960.jpg" srcset="../media/era179307-640.jpg 640w, ../media/era179307-960.jpg 960w, ../media/era179307-1280.jpg 1280w, ../media/era179307-1920.jpg 1920w, ../media/era179307-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace burns under a black sky. Flames come out of the windows; columns of smoke and sparks rise." style="object-position:60% 42%" loading="lazy" decoding="async">
-      </picture>
-    </figure>
-        <div class="era__body">
-          <p>Straw carts stand in the court of honour. The picture gallery is empty; paler rectangles on the green damask show where the paintings hung. Under its floor somebody has hidden a book.</p>
-          <p>Then the fire starts. You climb through the smoke to the ballroom and can save exactly one object. After that you have to get out.</p>
-        </div>
-        <div class="era__aside">
-          <figure class="shot shot--detail" style="--ar:4/3">
-      <picture>
-        <source type="image/avif" srcset="../media/era179307Detail-400.avif 400w, ../media/era179307Detail-640.avif 640w, ../media/era179307Detail-960.avif 960w, ../media/era179307Detail-1280.avif 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <source type="image/webp" srcset="../media/era179307Detail-400.webp 400w, ../media/era179307Detail-640.webp 640w, ../media/era179307Detail-960.webp 960w, ../media/era179307Detail-1280.webp 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <img src="../media/era179307Detail-960.jpg" srcset="../media/era179307Detail-400.jpg 400w, ../media/era179307Detail-640.jpg 640w, ../media/era179307Detail-960.jpg 960w, ../media/era179307Detail-1280.jpg 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))" width="1280" height="960" alt="Fire burns in front of the tall windows of the ballroom. A chandelier hangs from the ceiling." loading="lazy" decoding="async">
-      </picture>
-    </figure>
-          <dl class="notes">
-            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>On 28 July 1793 withdrawing French troops set fire to the palace. Mannlich had moved the paintings out beforehand; they became part of the founding collection of the Alte Pinakothek in Munich.</dd></div>
-            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The hidden book, and whatever rises from the straw in the courtyard.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </li>
-    <li class="era era--ruin" id="ruin-1796">
-      <div class="era__inner">
-        <p class="era__when"><span class="era__chapter">Chapter 5</span> <span class="era__date">1796</span></p>
-        <h3><span class="vh">1796: </span><span class="era__title" lang="de">Der Steinbruch</span> <span class="era__gloss">The quarry</span></h3>
-        <figure class="shot shot--wide" style="--ar:16/9">
-      <picture>
-        <source type="image/avif" srcset="../media/era1796-640.avif 640w, ../media/era1796-960.avif 960w, ../media/era1796-1280.avif 1280w, ../media/era1796-1920.avif 1920w, ../media/era1796-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <source type="image/webp" srcset="../media/era1796-640.webp 640w, ../media/era1796-960.webp 960w, ../media/era1796-1280.webp 1280w, ../media/era1796-1920.webp 1920w, ../media/era1796-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
-        <img src="../media/era1796-960.jpg" srcset="../media/era1796-640.jpg 640w, ../media/era1796-960.jpg 960w, ../media/era1796-1280.jpg 1280w, ../media/era1796-1920.jpg 1920w, ../media/era1796-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace court in 1796: bare ground and stumps of walls in pale light, a small figure in a red jacket on the left." style="object-position:30% 45%" loading="lazy" decoding="async">
-      </picture>
-    </figure>
-        <div class="era__body">
-          <p>The ruin has lost its roof, and carts stand in the yard. Homburg is taking the stones, just as the palace once took the stones of the Hohenburg. While you search, walls come apart, and something large gets up out of the rubble.</p>
-          <p>In the end you stop running. You face the pack and decide what becomes of the chronicle: the museum, the fire, or your own keeping. Afterwards the tour group is waiting on the plateau, with cake, mulled wine and a string of lights.</p>
-        </div>
-        <div class="era__aside">
-          <figure class="shot shot--detail" style="--ar:4/3">
-      <picture>
-        <source type="image/avif" srcset="../media/era1796Detail-400.avif 400w, ../media/era1796Detail-640.avif 640w, ../media/era1796Detail-960.avif 960w, ../media/era1796Detail-1280.avif 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <source type="image/webp" srcset="../media/era1796Detail-400.webp 400w, ../media/era1796Detail-640.webp 640w, ../media/era1796Detail-960.webp 960w, ../media/era1796Detail-1280.webp 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))">
-        <img src="../media/era1796Detail-960.jpg" srcset="../media/era1796Detail-400.jpg 400w, ../media/era1796Detail-640.jpg 640w, ../media/era1796Detail-960.jpg 960w, ../media/era1796Detail-1280.jpg 1280w" sizes="(min-width: 90rem) 27rem, (min-width: 62rem) 20rem, min(26rem, calc(100vw - 3.5rem))" width="1280" height="960" alt="Two creatures made of stone blocks with glowing seams stand in a red ring in the grass." loading="lazy" decoding="async">
-      </picture>
-    </figure>
-          <dl class="notes">
-            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>By the early 19th century the palace had been taken down to its foundations. Stone for building it had come from the rubble of the Hohenburg.</dd></div>
-            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The chronicle, the “Steinfraß” that eats the stones, and the pack as a haunting.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </li>
-    </ol>
+      <p class="trailer__credit media-credit">Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Music: “The Leviathan” by Eldritch Grim and “Determined Pursuit” by Emma_MA, both CC0. <a href="credits/">All credits</a></p>
+    </div>
   </div>
 </section>
 <section class="doing" id="game" aria-labelledby="doing-h">
@@ -364,28 +213,167 @@
     </ul>
   </div>
 </section>
-<section class="trailer" id="trailer" aria-labelledby="trailer-h">
-  <div class="wrap">
-    <h2 id="trailer-h">The trailer</h2>
-    <div class="trailer__frame">
-      <picture class="trailer__poster">
-        <source type="image/avif" srcset="../media/trailerPoster-640.avif 640w, ../media/trailerPoster-960.avif 960w, ../media/trailerPoster-1280.avif 1280w, ../media/trailerPoster-1920.avif 1920w" sizes="(min-width: 80rem) 76rem, 100vw">
-        <source type="image/webp" srcset="../media/trailerPoster-640.webp 640w, ../media/trailerPoster-960.webp 960w, ../media/trailerPoster-1280.webp 1280w, ../media/trailerPoster-1920.webp 1920w" sizes="(min-width: 80rem) 76rem, 100vw">
-        <img src="../media/trailerPoster-960.jpg" srcset="../media/trailerPoster-640.jpg 640w, ../media/trailerPoster-960.jpg 960w, ../media/trailerPoster-1280.jpg 1280w, ../media/trailerPoster-1920.jpg 1920w" sizes="(min-width: 80rem) 76rem, 100vw" width="1920" height="1080" alt="The huntsman and his pack of smoke hounds come through the snow towards the camera, eyes glowing." loading="lazy" decoding="async">
-      </picture>
-      <noscript><video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" poster="../media/trailerPoster-1280.jpg" width="1920" height="1080" aria-label="Karlsberg Quest trailer" data-large="../media/trailer-en.b74a26bdc32a.mp4">
-        <source src="../media/trailer-en-720.5a766db7736e.mp4" type="video/mp4">
-        <track kind="captions" src="../media/trailer-en.89aac4c7fd7b.vtt" srclang="en" label="English" default>
-        <p>Your browser cannot play this video. <a href="../media/trailer-en.b74a26bdc32a.mp4">Download in 1080p (MP4)</a></p>
-      </video></noscript>
-      <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">Play the trailer</span> <span class="trailer__play-time">1:13</span></button>
+<section class="journey" id="journey" aria-labelledby="journey-h">
+  <div class="wrap journey__head">
+    <h2 id="journey-h">Five eras, one hill</h2>
+    <div class="journey__story">
+      <p>You join a guided tour of the Karlsberg one November afternoon, touch the water at the Karlsbergquelle, and find yourself in the summer of 1789, in front of a palace that no longer exists.</p>
+      <p>From there the story runs through the night the duke fled and the day the palace burned, to the ruin of 1796: you take on errands for the people you meet, fight invented spectres, and stay out of the way of a pack of hounds that nobody ever called off.</p>
     </div>
-    <p class="trailer__note">1:13 minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: 9 MB, or 25 MB on large screens. <a href="../media/trailer-en.b74a26bdc32a.mp4" download>Download in 1080p (MP4)</a></p>
-    <details class="trailer__about">
-      <summary>What the trailer shows</summary>
-      <p id="trailer-description">A quiet opening in the present: a flight over the autumn forest, walkers seen from behind, the spring. Then the time slip into the summer of 1789. Three title cards divide the film: “One palace.” leads to the duel with the Schuldbuch, “One night.” to February 1793 with the lantern, the hounds and the huntsman’s chase, “One fire.” to the night of the fire and then 1796 with the creatures of stone. Then a moment of near silence, a fast final montage, the title with the question “What did the fire not devour?”, and last the pack running at the camera. The film’s end card reads “Coming Winter 2027” and “Play the preview free in your browser now”.</p>
-    </details>
-    <p class="trailer__credit media-credit">Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Music: “The Leviathan” by Eldritch Grim and “Determined Pursuit” by Emma_MA, both CC0. <a href="credits/">All credits</a></p>
+    <p class="lead">Every era is the same place, seen again. The time travel starts at the Karlsbergquelle, the spring below the palace.</p>
+    <p class="media-credit">Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Applies to every picture and clip on this page that shows the palace.</p>
+  </div>
+  <div class="journey__track">
+    <div class="staff" aria-hidden="true"><span class="staff__light"><svg class="staff__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg></span></div>
+    <ol class="eras">
+    <li class="era era--today" id="today">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 1</span> <span class="era__date">Today</span></p>
+        <h3><span class="vh">Today: </span><span class="era__title" lang="de">Die Führung</span> <span class="era__gloss">The guided tour</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/avif" srcset="../media/eraHeute-640.avif 640w, ../media/eraHeute-960.avif 960w, ../media/eraHeute-1280.avif 1280w, ../media/eraHeute-1920.avif 1920w, ../media/eraHeute-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/eraHeute-640.webp 640w, ../media/eraHeute-960.webp 960w, ../media/eraHeute-1280.webp 1280w, ../media/eraHeute-1920.webp 1920w, ../media/eraHeute-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/eraHeute-960.jpg" srcset="../media/eraHeute-640.jpg 640w, ../media/eraHeute-960.jpg 960w, ../media/eraHeute-1280.jpg 1280w, ../media/eraHeute-1920.jpg 1920w, ../media/eraHeute-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="A group of walkers follows a forest path between beech trees in golden November light, seen from behind." style="object-position:50% 55%" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+        <div class="era__body">
+          <p>The group meets at the hikers’ car park on the edge of the forest. Fifteen people set off: along the Felsenpfad, past the Karlsbergweiher, up to the Karlsbergquelle. On the way you learn to walk, listen, sneak and take photos. There is no fighting here.</p>
+          <p>A roe doe and her fawn stand among the beeches. Two dogs bolt barking into the undergrowth. At the pond Marlene, the forester, lends you her surveyor’s staff. At the spring the group walks on ahead, and in the trough lies a brass compass. It talks.</p>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>The rock path, the pond, the spring and the brook lie in the game where they lie on the hill.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The group, the forester, the talking compass.</dd></div>
+          </dl>
+        </div>
+        <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/avif" srcset="../media/eraHeuteDetail-400.avif 400w, ../media/eraHeuteDetail-640.avif 640w, ../media/eraHeuteDetail-960.avif 960w, ../media/eraHeuteDetail-1280.avif 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <source type="image/webp" srcset="../media/eraHeuteDetail-400.webp 400w, ../media/eraHeuteDetail-640.webp 640w, ../media/eraHeuteDetail-960.webp 960w, ../media/eraHeuteDetail-1280.webp 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <img src="../media/eraHeuteDetail-960.jpg" srcset="../media/eraHeuteDetail-400.jpg 400w, ../media/eraHeuteDetail-640.jpg 640w, ../media/eraHeuteDetail-960.jpg 960w, ../media/eraHeuteDetail-1280.jpg 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)" width="1280" height="960" alt="A stone trough in the woods with the sign “Karlsbergquelle”. Something brass glints in the water." loading="lazy" decoding="async">
+      </picture>
+    </figure>
+      </div>
+    </li>
+    <li class="era era--summer" id="summer-1789">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 2</span> <span class="era__date">Summer 1789</span></p>
+        <h3><span class="vh">Summer 1789: </span><span class="era__title" lang="de">Der Hof</span> <span class="era__gloss">The court</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/avif" srcset="../media/era1789-640.avif 640w, ../media/era1789-960.avif 960w, ../media/era1789-1280.avif 1280w, ../media/era1789-1920.avif 1920w, ../media/era1789-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/era1789-640.webp 640w, ../media/era1789-960.webp 960w, ../media/era1789-1280.webp 1280w, ../media/era1789-1920.webp 1920w, ../media/era1789-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/era1789-960.jpg" srcset="../media/era1789-640.jpg 640w, ../media/era1789-960.jpg 960w, ../media/era1789-1280.jpg 1280w, ../media/era1789-1920.jpg 1920w, ../media/era1789-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The court of honour of Schloss Karlsberg in the summer of 1789, the pale front in evening light. On the right a figure in a red jacket walks with a surveyor’s staff." style="object-position:50% 40%" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+        <div class="era__body">
+          <p>One touch, and the brook runs backwards. The forest gives way to an open hill. At the top stands the palace at its height: pale façades, flags at the gate, and a court that costs millions.</p>
+          <p>You find yourself a coat so as not to stand out. You listen to Hanne, a stonemason’s widow still waiting for her husband’s wages. At dusk you walk into the Karlslust, where the menagerie stands, and hear the pack for the first time.</p>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The duchy took in about 800,000 Gulden a year.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>Hanne.</dd></div>
+            <div><dt><span class="stamp stamp--hypothesis">Hypothesis</span></dt><dd>The palace in the game: a reconstruction.</dd></div>
+          </dl>
+        </div>
+        <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/avif" srcset="../media/era1789Detail-400.avif 400w, ../media/era1789Detail-640.avif 640w, ../media/era1789Detail-960.avif 960w, ../media/era1789Detail-1280.avif 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <source type="image/webp" srcset="../media/era1789Detail-400.webp 400w, ../media/era1789Detail-640.webp 640w, ../media/era1789Detail-960.webp 960w, ../media/era1789Detail-1280.webp 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <img src="../media/era1789Detail-960.jpg" srcset="../media/era1789Detail-400.jpg 400w, ../media/era1789Detail-640.jpg 640w, ../media/era1789Detail-960.jpg 960w, ../media/era1789Detail-1280.jpg 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)" width="1280" height="960" alt="Hanne, a stonemason’s widow, stands with a basket beside scaffolding." loading="lazy" decoding="async">
+      </picture>
+    </figure>
+      </div>
+    </li>
+    <li class="era era--winter" id="february-1793">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 3</span> <span class="era__date">February 1793</span></p>
+        <h3><span class="vh">February 1793: </span><span class="era__title" lang="de">Die Flucht</span> <span class="era__gloss">The flight</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/avif" srcset="../media/era179302-640.avif 640w, ../media/era179302-960.avif 960w, ../media/era179302-1280.avif 1280w, ../media/era179302-1920.avif 1920w, ../media/era179302-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/era179302-640.webp 640w, ../media/era179302-960.webp 960w, ../media/era179302-1280.webp 1280w, ../media/era179302-1920.webp 1920w, ../media/era179302-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/era179302-960.jpg" srcset="../media/era179302-640.jpg 640w, ../media/era179302-960.jpg 960w, ../media/era179302-1280.jpg 1280w, ../media/era179302-1920.jpg 1920w, ../media/era179302-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace on a snowy night under the stars. In the middle the windows of the main building are lit; a small figure stands in the snow before it." style="object-position:58% 42%" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+        <div class="era__body">
+          <p>Frost, fog, moonlight on snow. A farmer from Rohrbach has climbed the park fence to warn the duke: French riders are looking for a way to the palace by night. You follow his trail with a lantern.</p>
+          <p>The lantern is the problem. Whoever carries a light is seen, and the duke’s hounds go on hunting although nobody calls them any more. You do not fight them. You crouch, put out the light and wait until the horn moves away.</p>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>The farmer’s warning and the duke’s departure at about ten at night, as told in the memoirs of the court painter Mannlich.</dd></div>
+            <div><dt><span class="stamp stamp--disputed">Disputed</span></dt><dd>The date: 9 February, 3 February or late February, depending on the source. The game follows 9 February.</dd></div>
+          </dl>
+        </div>
+        <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/avif" srcset="../media/era179302Detail-400.avif 400w, ../media/era179302Detail-640.avif 640w, ../media/era179302Detail-960.avif 960w, ../media/era179302Detail-1280.avif 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <source type="image/webp" srcset="../media/era179302Detail-400.webp 400w, ../media/era179302Detail-640.webp 640w, ../media/era179302Detail-960.webp 960w, ../media/era179302Detail-1280.webp 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <img src="../media/era179302Detail-960.jpg" srcset="../media/era179302Detail-400.jpg 400w, ../media/era179302Detail-640.jpg 640w, ../media/era179302Detail-960.jpg 960w, ../media/era179302Detail-1280.jpg 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)" width="1280" height="960" alt="Hounds made of smoke with glowing eyes stand close together in the frost fog." loading="lazy" decoding="async">
+      </picture>
+    </figure>
+      </div>
+    </li>
+    <li class="era era--fire" id="july-1793">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 4</span> <span class="era__date">28 July 1793</span></p>
+        <h3><span class="vh">28 July 1793: </span><span class="era__title" lang="de">Der Nachmittag</span> <span class="era__gloss">The afternoon</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/avif" srcset="../media/era179307-640.avif 640w, ../media/era179307-960.avif 960w, ../media/era179307-1280.avif 1280w, ../media/era179307-1920.avif 1920w, ../media/era179307-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/era179307-640.webp 640w, ../media/era179307-960.webp 960w, ../media/era179307-1280.webp 1280w, ../media/era179307-1920.webp 1920w, ../media/era179307-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/era179307-960.jpg" srcset="../media/era179307-640.jpg 640w, ../media/era179307-960.jpg 960w, ../media/era179307-1280.jpg 1280w, ../media/era179307-1920.jpg 1920w, ../media/era179307-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace burns under a black sky. Flames come out of the windows; columns of smoke and sparks rise." style="object-position:60% 42%" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+        <div class="era__body">
+          <p>Straw carts stand in the court of honour. The picture gallery is empty; paler rectangles on the green damask show where the paintings hung. Under its floor somebody has hidden a book.</p>
+          <p>Then the fire starts. You climb through the smoke to the ballroom and can save exactly one object. After that you have to get out.</p>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>On 28 July 1793 withdrawing French troops set fire to the palace. Mannlich had moved the paintings out beforehand; they became part of the founding collection of the Alte Pinakothek in Munich.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The hidden book, and whatever rises from the straw in the courtyard.</dd></div>
+          </dl>
+        </div>
+        <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/avif" srcset="../media/era179307Detail-400.avif 400w, ../media/era179307Detail-640.avif 640w, ../media/era179307Detail-960.avif 960w, ../media/era179307Detail-1280.avif 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <source type="image/webp" srcset="../media/era179307Detail-400.webp 400w, ../media/era179307Detail-640.webp 640w, ../media/era179307Detail-960.webp 960w, ../media/era179307Detail-1280.webp 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <img src="../media/era179307Detail-960.jpg" srcset="../media/era179307Detail-400.jpg 400w, ../media/era179307Detail-640.jpg 640w, ../media/era179307Detail-960.jpg 960w, ../media/era179307Detail-1280.jpg 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)" width="1280" height="960" alt="Fire burns in front of the tall windows of the ballroom. A chandelier hangs from the ceiling." loading="lazy" decoding="async">
+      </picture>
+    </figure>
+      </div>
+    </li>
+    <li class="era era--ruin" id="ruin-1796">
+      <div class="era__inner">
+        <p class="era__when"><span class="era__chapter">Chapter 5</span> <span class="era__date">1796</span></p>
+        <h3><span class="vh">1796: </span><span class="era__title" lang="de">Der Steinbruch</span> <span class="era__gloss">The quarry</span></h3>
+        <figure class="shot shot--wide" style="--ar:16/9">
+      <picture>
+        <source type="image/avif" srcset="../media/era1796-640.avif 640w, ../media/era1796-960.avif 960w, ../media/era1796-1280.avif 1280w, ../media/era1796-1920.avif 1920w, ../media/era1796-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/era1796-640.webp 640w, ../media/era1796-960.webp 960w, ../media/era1796-1280.webp 1280w, ../media/era1796-1920.webp 1920w, ../media/era1796-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/era1796-960.jpg" srcset="../media/era1796-640.jpg 640w, ../media/era1796-960.jpg 960w, ../media/era1796-1280.jpg 1280w, ../media/era1796-1920.jpg 1920w, ../media/era1796-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace court in 1796: bare ground and stumps of walls in pale light, a small figure in a red jacket on the left." style="object-position:30% 45%" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+        <div class="era__body">
+          <p>The ruin has lost its roof, and carts stand in the yard. Homburg is taking the stones, just as the palace once took the stones of the Hohenburg. While you search, walls come apart, and something large gets up out of the rubble.</p>
+          <p>In the end you stop running. You face the pack and decide what becomes of the chronicle: the museum, the fire, or your own keeping. Afterwards the tour group is waiting on the plateau, with cake, mulled wine and a string of lights.</p>
+          <dl class="notes">
+            <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>By the early 19th century the palace had been taken down to its foundations. Stone for building it had come from the rubble of the Hohenburg.</dd></div>
+            <div><dt><span class="stamp stamp--fiction">Fiction</span></dt><dd>The chronicle, the “Steinfraß” that eats the stones, and the pack as a haunting.</dd></div>
+          </dl>
+        </div>
+        <figure class="shot shot--detail" style="--ar:4/3">
+      <picture>
+        <source type="image/avif" srcset="../media/era1796Detail-400.avif 400w, ../media/era1796Detail-640.avif 640w, ../media/era1796Detail-960.avif 960w, ../media/era1796Detail-1280.avif 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <source type="image/webp" srcset="../media/era1796Detail-400.webp 400w, ../media/era1796Detail-640.webp 640w, ../media/era1796Detail-960.webp 960w, ../media/era1796Detail-1280.webp 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)">
+        <img src="../media/era1796Detail-960.jpg" srcset="../media/era1796Detail-400.jpg 400w, ../media/era1796Detail-640.jpg 640w, ../media/era1796Detail-960.jpg 960w, ../media/era1796Detail-1280.jpg 1280w" sizes="(min-width: 90rem) min(48rem, 100vw - 52rem), (min-width: 62rem) min(44rem, 46vw), (min-width: 40rem) 34rem, calc(100vw - 3.5rem)" width="1280" height="960" alt="Two creatures made of stone blocks with glowing seams stand in a red ring in the grass." loading="lazy" decoding="async">
+      </picture>
+    </figure>
+      </div>
+    </li>
+    </ol>
   </div>
 </section>
 <section class="place" id="place" aria-labelledby="place-h">
@@ -547,6 +535,26 @@
 </main>
 <footer class="foot" id="footer">
   <h2 class="vh">Licences, sources, legal</h2>
+  <div class="foot__top">
+    <p class="foot__mark"><svg class="foot__lantern" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M16 3.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 9h10l-1 2.2h-8z" fill="currentColor"/>
+  <rect x="11" y="11.2" width="10" height="12" rx="3" class="lantern__glass" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="16" cy="17.2" r="2.4" class="lantern__flame"/>
+  <path d="M10 23.2h12l1 4H9z" fill="currentColor"/>
+</svg><span>Karlsberg Quest</span></p>
+    <nav aria-label="More">
+      <ul>
+        <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/">Start the game</a></li>
+        <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest">Source code</a></li>
+        <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/public/assets/LICENSES.json">The game’s licences (LICENSES.json)</a></li>
+        <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/neu.html" hreflang="de">What’s new (German)</a></li>
+        <li><a href="credits/">All credits</a></li>
+        <li><a href="legal-notice/">Legal notice</a></li>
+        <li><a href="privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
   <div class="foot__grid">
     <section>
       <h3>Licence</h3>
@@ -565,18 +573,6 @@
       <p>IM Fell English by Igino Marini and Barlow by The Barlow Project Authors, both under the SIL Open Font License 1.1 and served from this site.</p>
       <p>Licence texts: <a href="../assets/fonts/OFL-IMFell.txt">IM Fell English</a>, <a href="../assets/fonts/OFL-Barlow.txt">Barlow</a></p>
     </section>
-    <nav aria-label="More">
-      <h3>More</h3>
-      <ul>
-        <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/">Start the game</a></li>
-        <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest">Source code</a></li>
-        <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/public/assets/LICENSES.json">The game’s licences (LICENSES.json)</a></li>
-        <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/neu.html" hreflang="de">What’s new (German)</a></li>
-        <li><a href="credits/">All credits</a></li>
-        <li><a href="legal-notice/">Legal notice</a></li>
-        <li><a href="privacy/">Privacy</a></li>
-      </ul>
-    </nav>
   </div>
   <div class="foot__base">
     <p>This page describes game version 0.16.2 of 9 December 2026. This page sets no cookies, counts no visits and loads nothing from third parties.</p>
