@@ -190,8 +190,8 @@ export default {
     note: (duration, big, small) =>
       `${duration} Minuten, mit Ton. Untertitel lassen sich im Player einschalten. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest: ${small} MB, auf großen Bildschirmen ${big} MB.`,
     describe: 'Was der Trailer zeigt',
-    description: 'Eine Wandergruppe geht durch den Herbstwald zur Karlsbergquelle. Aus dem Brunnentrog spricht Quirin Laub, die Bussole aus Messing. Das Wasser führt in den Sommer 1789, vor das Schloss. Dann eine Schneenacht mit der Meute, das brennende Schloss, ein Kampf in der Ruine von 1796. Am Ende steht wieder die Quelle, darüber der Titel des Spiels.',
-    music: 'Musik: „The Leviathan“ von Eldritch Grim, CC0.',
+    description: 'Ein ruhiger Anfang im Heute: ein Flug über den Herbstwald, Wanderer von hinten, die Quelle. Dann der Zeitsprung in den Sommer 1789. Drei Tafeln gliedern den Film. Auf „Ein Schloss.“ folgt das Duell mit dem Schuldbuch, auf „Eine Nacht.“ der Februar 1793 mit Laterne, Hunden und der Jagd des Pikeurs, auf „Ein Feuer.“ die Brandnacht und danach 1796 mit den Wesen aus Stein. Dann ein Moment fast ohne Ton, eine schnelle Schlussmontage, der Titel mit der Frage „Was hat das Feuer nicht gefressen?“ und zuletzt die Meute, die auf die Kamera zuläuft. Auf der Schlusstafel des Films stehen „Winter 2027“ und „Vorabversion jetzt kostenlos im Browser spielen“.',
+    music: 'Musik: „The Leviathan“ von Eldritch Grim und „Determined Pursuit“ von Emma_MA, beide CC0.',
     allCredits: 'Alle Nachweise',
     fallback: 'Dein Browser spielt das Video nicht ab.',
     download: 'In 1080p herunterladen (MP4)',
@@ -270,7 +270,7 @@ export default {
       items: [
         'Einen aktuellen Browser mit WebGL 2. Getestet ist Chrome; Edge und Firefox sollten laufen, Safari ist ungetestet.',
         'Empfohlen ist eine eigene oder eine neuere integrierte Grafikkarte. Auf schwacher Hardware senkt das Spiel die Qualität von selbst.',
-        'Etwa 55 MB für das ganze Spiel. Gelände und Modelle laden je Gebiet und Epoche nach.',
+        'Etwa 55 MB insgesamt. Gelände und Modelle laden je Gebiet und Epoche nach.',
         'Der Spielstand liegt im lokalen Speicher deines Browsers. Gamepads werden noch nicht unterstützt.',
       ],
     },

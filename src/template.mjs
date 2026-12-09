@@ -353,7 +353,7 @@ export function homePage(ctx, other) {
     <h2 id="trailer-h">${esc(c.trailer.heading)}</h2>
     <div class="trailer__frame">
       <picture class="trailer__poster">
-        ${h.img('trailerPoster', { sizes: '(min-width: 80rem) 76rem, 100vw', alt: '' })}
+        ${h.img('trailerPoster', { sizes: '(min-width: 80rem) 76rem, 100vw' })}
       </picture>
       <noscript><video class="trailer__video" controls tabindex="0" aria-describedby="trailer-description" playsinline preload="none" poster="${h.url(posterFor('trailerPoster'))}" width="${ctx.trailer.width}" height="${ctx.trailer.height}" aria-label="${esc(c.trailer.label)}" data-large="${h.url(t.src)}">
         <source src="${h.url(t.small)}" type="video/mp4">
@@ -528,7 +528,11 @@ ${bar(ctx, { homeHref: '../', otherHref, sections: false })}
 
     <h2>${esc(x.trailer.heading)}</h2>
     <h3>${esc(x.trailer.music)}</h3>
-    <p><a href="${music.url}" lang="en">${c.lang === 'de' ? '„' : '“'}${esc(music.title)}${c.lang === 'de' ? '“' : '”'}</a> ${esc(x.trailer.by)} ${esc(music.author)}, ${esc(music.licence)}.</p>
+    <ul class="credit-list">
+      ${music
+        .map((m) => `<li><a href="${m.url}" lang="en">${c.lang === 'de' ? '„' : '“'}${esc(m.title)}${c.lang === 'de' ? '“' : '”'}</a> ${esc(x.trailer.by)} ${esc(m.author)}, ${esc(m.licence)}</li>`)
+        .join('\n      ')}
+    </ul>
     <h3>${esc(x.trailer.voice)}</h3>
     <p>${esc(x.trailer.voiceText)}</p>
     <h3>${esc(x.trailer.sounds)}</h3>

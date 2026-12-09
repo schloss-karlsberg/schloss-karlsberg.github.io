@@ -228,14 +228,16 @@ export const slots = {
     },
   },
 
-  // --- Trailer poster (carries the film's 2.39:1 bars, like the trailer itself) ------------------
+  // --- Trailer poster: a full 16:9 picture from the film (the second cut's has no bars) ----------
   trailerPoster: {
     label: 'T1',
     aspect: [16, 9],
     widths: [640, 960, 1280, 1920],
     src: 'media/trailer/trailer-poster.jpg',
-    palace: true,
-    alt: { de: '', en: '' }, // decorative: the play button names the video
+    alt: {
+      de: 'Der Pikeur und seine Meute aus Rauch kommen mit glühenden Augen durch den Schnee auf die Kamera zu.',
+      en: 'The huntsman and his pack of smoke hounds come through the snow towards the camera, eyes glowing.',
+    },
   },
 
   // --- The real place: the same camera today and in 1789 ----------------------------------------
@@ -322,15 +324,15 @@ export const clips = {
 };
 
 /**
- * The trailer, one file per language. `small` is the 720p rendition (the default without
- * JavaScript and on small screens), `src` the 1080p one. A new cut is a matter of
+ * The trailer (second cut, 73 s), one file per language. `small` is the 720p rendition (the
+ * default without JavaScript and on small screens), `src` the 1080p one. A new cut is a matter of
  * `node scripts/video.mjs trailer-de.mp4 trailer-de-720.mp4 trailer-de.vtt ...`, the duration
  * below, and a build.
  */
 export const trailer = {
   width: 1920,
   height: 1080,
-  duration: '1:15',
+  duration: '1:13',
   de: {
     src: stored('trailer-de.mp4'),
     small: stored('trailer-de-720.mp4'),

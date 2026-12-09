@@ -1312,8 +1312,8 @@ a:hover {
 .trailer h2 {
   margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
 }
-/* 16:9, like the file: the film carries its own 2.39:1 bars, and the player's controls sit on
-   the lower bar instead of on the picture */
+/* 16:9, like the file. The film letterboxes its scenes in the past by itself; the poster is a
+   full 16:9 picture and fills the frame. */
 .trailer__frame {
   margin-bottom: 1rem;
   position: relative;
@@ -1358,7 +1358,9 @@ a:hover {
   gap: 0.15rem 1.1rem;
   width: 100%;
   border: 0;
-  background: radial-gradient(closest-side, rgba(9, 12, 20, 0.55), rgba(9, 12, 20, 0) 70%);
+  /* a dark pool under the button and its label, wide enough for the label on a phone: the
+     second cut's poster is bright snow and fog */
+  background: radial-gradient(ellipse 46% 42% at 50% 50%, rgba(9, 12, 20, 0.62) 0, rgba(9, 12, 20, 0.5) 55%, rgba(9, 12, 20, 0) 100%);
   color: var(--hell);
   font-family: var(--serif);
   text-align: left;
