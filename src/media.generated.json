@@ -1354,25 +1354,25 @@
           "width": 640,
           "height": 360,
           "file": "media/ucGehen-640.avif",
-          "bytes": 19051
+          "bytes": 10943
         },
         {
           "width": 960,
           "height": 540,
           "file": "media/ucGehen-960.avif",
-          "bytes": 40074
+          "bytes": 23093
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucGehen-1280.avif",
-          "bytes": 67748
+          "bytes": 39346
         },
         {
           "width": 1920,
           "height": 1080,
           "file": "media/ucGehen-1920.avif",
-          "bytes": 161373
+          "bytes": 91604
         }
       ],
       "webp": [
@@ -1380,25 +1380,25 @@
           "width": 640,
           "height": 360,
           "file": "media/ucGehen-640.webp",
-          "bytes": 21486
+          "bytes": 16764
         },
         {
           "width": 960,
           "height": 540,
           "file": "media/ucGehen-960.webp",
-          "bytes": 45648
+          "bytes": 35136
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucGehen-1280.webp",
-          "bytes": 75268
+          "bytes": 59134
         },
         {
           "width": 1920,
           "height": 1080,
           "file": "media/ucGehen-1920.webp",
-          "bytes": 178118
+          "bytes": 139114
         }
       ],
       "jpg": [
@@ -1406,25 +1406,25 @@
           "width": 640,
           "height": 360,
           "file": "media/ucGehen-640.jpg",
-          "bytes": 28985
+          "bytes": 24017
         },
         {
           "width": 960,
           "height": 540,
           "file": "media/ucGehen-960.jpg",
-          "bytes": 60599
+          "bytes": 50353
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucGehen-1280.jpg",
-          "bytes": 102070
+          "bytes": 85134
         },
         {
           "width": 1920,
           "height": 1080,
           "file": "media/ucGehen-1920.jpg",
-          "bytes": 230294
+          "bytes": 190996
         }
       ]
     }
@@ -1440,19 +1440,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucFotografieren-480.avif",
-          "bytes": 7202
+          "bytes": 4378
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucFotografieren-800.avif",
-          "bytes": 14921
+          "bytes": 8937
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucFotografieren-1280.avif",
-          "bytes": 27450
+          "bytes": 16696
         }
       ],
       "webp": [
@@ -1460,19 +1460,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucFotografieren-480.webp",
-          "bytes": 8424
+          "bytes": 6610
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucFotografieren-800.webp",
-          "bytes": 19250
+          "bytes": 14996
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucFotografieren-1280.webp",
-          "bytes": 36598
+          "bytes": 29342
         }
       ],
       "jpg": [
@@ -1480,19 +1480,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucFotografieren-480.jpg",
-          "bytes": 13820
+          "bytes": 11880
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucFotografieren-800.jpg",
-          "bytes": 31195
+          "bytes": 26631
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucFotografieren-1280.jpg",
-          "bytes": 63676
+          "bytes": 54692
         }
       ]
     }
@@ -1508,19 +1508,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucSchleichen-480.avif",
-          "bytes": 9835
+          "bytes": 7051
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucSchleichen-800.avif",
-          "bytes": 20413
+          "bytes": 14382
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucSchleichen-1280.avif",
-          "bytes": 39957
+          "bytes": 27534
         }
       ],
       "webp": [
@@ -1528,19 +1528,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucSchleichen-480.webp",
-          "bytes": 10668
+          "bytes": 8926
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucSchleichen-800.webp",
-          "bytes": 22376
+          "bytes": 18900
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucSchleichen-1280.webp",
-          "bytes": 44208
+          "bytes": 36654
         }
       ],
       "jpg": [
@@ -1548,19 +1548,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucSchleichen-480.jpg",
-          "bytes": 15288
+          "bytes": 13018
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucSchleichen-800.jpg",
-          "bytes": 34676
+          "bytes": 29777
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucSchleichen-1280.jpg",
-          "bytes": 70529
+          "bytes": 61035
         }
       ]
     }
@@ -1576,25 +1576,25 @@
           "width": 480,
           "height": 270,
           "file": "media/ucKaempfen-480.avif",
-          "bytes": 11218
+          "bytes": 6125
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucKaempfen-800.avif",
-          "bytes": 30402
+          "bytes": 16101
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucKaempfen-1280.avif",
-          "bytes": 73705
+          "bytes": 40448
         },
         {
           "width": 1600,
           "height": 900,
           "file": "media/ucKaempfen-1600.avif",
-          "bytes": 109322
+          "bytes": 61765
         }
       ],
       "webp": [
@@ -1602,25 +1602,25 @@
           "width": 480,
           "height": 270,
           "file": "media/ucKaempfen-480.webp",
-          "bytes": 12364
+          "bytes": 9600
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucKaempfen-800.webp",
-          "bytes": 32716
+          "bytes": 25478
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucKaempfen-1280.webp",
-          "bytes": 78518
+          "bytes": 60352
         },
         {
           "width": 1600,
           "height": 900,
           "file": "media/ucKaempfen-1600.webp",
-          "bytes": 117852
+          "bytes": 92358
         }
       ],
       "jpg": [
@@ -1628,25 +1628,25 @@
           "width": 480,
           "height": 270,
           "file": "media/ucKaempfen-480.jpg",
-          "bytes": 16508
+          "bytes": 13633
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucKaempfen-800.jpg",
-          "bytes": 43427
+          "bytes": 35855
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucKaempfen-1280.jpg",
-          "bytes": 103138
+          "bytes": 84981
         },
         {
           "width": 1600,
           "height": 900,
           "file": "media/ucKaempfen-1600.jpg",
-          "bytes": 155648
+          "bytes": 128907
         }
       ]
     }
@@ -1662,19 +1662,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucWaehlen-480.avif",
-          "bytes": 5544
+          "bytes": 3969
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucWaehlen-800.avif",
-          "bytes": 10087
+          "bytes": 6560
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucWaehlen-1280.avif",
-          "bytes": 18927
+          "bytes": 11657
         }
       ],
       "webp": [
@@ -1682,19 +1682,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucWaehlen-480.webp",
-          "bytes": 6390
+          "bytes": 5294
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucWaehlen-800.webp",
-          "bytes": 12348
+          "bytes": 10188
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucWaehlen-1280.webp",
-          "bytes": 23820
+          "bytes": 19370
         }
       ],
       "jpg": [
@@ -1702,19 +1702,19 @@
           "width": 480,
           "height": 270,
           "file": "media/ucWaehlen-480.jpg",
-          "bytes": 10403
+          "bytes": 9090
         },
         {
           "width": 800,
           "height": 450,
           "file": "media/ucWaehlen-800.jpg",
-          "bytes": 21595
+          "bytes": 18778
         },
         {
           "width": 1280,
           "height": 720,
           "file": "media/ucWaehlen-1280.jpg",
-          "bytes": 42356
+          "bytes": 36817
         }
       ]
     }

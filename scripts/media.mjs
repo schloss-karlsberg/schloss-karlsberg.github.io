@@ -53,6 +53,9 @@ const QUALITY = {
   // Placeholders are temporary: smaller files, no AVIF.
   placeholder: { formats: ['webp', 'jpg'], jpg: 5, webp: 72, avif: 36 },
   final: { formats: ['avif', 'webp', 'jpg'], jpg: 4, webp: 78, avif: 23 },
+  // A clip's first frame comes out of a compressed video and gives way to that video: a softer
+  // encode shows nothing new and saves a third of the bytes of the first load.
+  frame: { formats: ['avif', 'webp', 'jpg'], jpg: 5, webp: 70, avif: 30 },
 };
 
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
@@ -70,7 +73,7 @@ for (const [name, slot] of Object.entries(slots)) {
   }
   const source = probe(srcPath);
   const { cw, ch, x, y } = cropFor(source, slot.aspect, slot.focus);
-  const q = slot.placeholder ? QUALITY.placeholder : QUALITY.final;
+  const q = slot.placeholder ? QUALITY.placeholder : QUALITY[slot.quality ?? 'final'];
   const formats = slot.formats ?? q.formats;
   // Never upscale; a size within a tenth of the largest one is not worth its bytes.
   const cap = Math.min(Math.max(...slot.widths), cw);
