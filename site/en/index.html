@@ -32,8 +32,8 @@
 <link rel="icon" href="../assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=62494298">
-<script src="../assets/site.js?v=62494298" defer></script>
+<link rel="stylesheet" href="../assets/styles.css?v=572e6b1c">
+<script src="../assets/site.js?v=572e6b1c" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -64,15 +64,13 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="titel">
-  <div class="hero__media">
+  <div class="hero__media" style="--pos:60% 42%">
     <picture>
-        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="../media/heroPortrait-480.webp 480w, ../media/heroPortrait-576.webp 576w" sizes="100vw">
-        <source media="(max-aspect-ratio: 4/5)" type="image/jpeg" srcset="../media/heroPortrait-480.jpg 480w, ../media/heroPortrait-576.jpg 576w" sizes="100vw">
-        <source type="image/webp" srcset="../media/hero-640.webp 640w, ../media/hero-960.webp 960w, ../media/hero-1280.webp 1280w" sizes="100vw">
-        <img src="../media/hero-960.jpg" srcset="../media/hero-640.jpg 640w, ../media/hero-960.jpg 960w, ../media/hero-1280.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Placeholder: the palace on a winter night, every window lit; a figure in a red jacket stands in the snow before it." fetchpriority="high" decoding="async">
+        <source type="image/avif" srcset="../media/hero-640.avif 640w, ../media/hero-960.avif 960w, ../media/hero-1280.avif 1280w, ../media/hero-1920.avif 1920w" sizes="(max-aspect-ratio: 4/5) 222vw, 100vw">
+        <source type="image/webp" srcset="../media/hero-640.webp 640w, ../media/hero-960.webp 960w, ../media/hero-1280.webp 1280w, ../media/hero-1920.webp 1920w" sizes="(max-aspect-ratio: 4/5) 222vw, 100vw">
+        <img src="../media/hero-960.jpg" srcset="../media/hero-640.jpg 640w, ../media/hero-960.jpg 960w, ../media/hero-1280.jpg 1280w, ../media/hero-1920.jpg 1920w" sizes="(max-aspect-ratio: 4/5) 222vw, 100vw" width="1920" height="1080" alt="A snowy night in February 1793: between the gate houses every window of the palace is lit. A small figure in a red jacket stands in the snow before it." fetchpriority="high" decoding="async">
     </picture>
-    <video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='[{"src":"../media/hero-loop-720.webm","type":"video/webm","minWidth":0},{"src":"../media/hero-loop-720.mp4","type":"video/mp4","minWidth":0}]'></video>
-    <span class="shot__tag shot__tag--hero">Placeholder H1, 16:9</span>
+    <video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='[{"src":"../media/hero-loop-1080.mp4","type":"video/mp4","minWidth":1024},{"src":"../media/hero-loop-1080.webm","type":"video/webm","minWidth":1024},{"src":"../media/hero-loop-720.mp4","type":"video/mp4","minWidth":0},{"src":"../media/hero-loop-720.webm","type":"video/webm","minWidth":0}]'></video>
   </div>
   <div class="hero__text">
     <h1 id="titel">Karlsberg Quest</h1>
@@ -127,10 +125,10 @@
         <h3><span class="vh">Today: </span><span class="era__title" lang="de">Die Führung</span> <span class="era__gloss">The guided tour</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="../media/eraHeute-640.webp 640w, ../media/eraHeute-960.webp 960w, ../media/eraHeute-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="../media/eraHeute-960.jpg" srcset="../media/eraHeute-640.jpg 640w, ../media/eraHeute-960.jpg 960w, ../media/eraHeute-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: autumn forest against the light, the tour group on the path to the Karlsbergquelle." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/eraHeute-640.avif 640w, ../media/eraHeute-960.avif 960w, ../media/eraHeute-1280.avif 1280w, ../media/eraHeute-1920.avif 1920w, ../media/eraHeute-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/eraHeute-640.webp 640w, ../media/eraHeute-960.webp 960w, ../media/eraHeute-1280.webp 1280w, ../media/eraHeute-1920.webp 1920w, ../media/eraHeute-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/eraHeute-960.jpg" srcset="../media/eraHeute-640.jpg 640w, ../media/eraHeute-960.jpg 960w, ../media/eraHeute-1280.jpg 1280w, ../media/eraHeute-1920.jpg 1920w, ../media/eraHeute-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="A group of walkers follows a forest path uphill between beech trees in golden November light, seen from behind." style="object-position:50% 55%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J1, 16:9</span>
     </figure>
         <div class="era__body">
           <p>The group meets at the hikers’ car park on the edge of the forest. Fifteen people set off: along the Felsenpfad, past the Karlsbergweiher, up to the Karlsbergquelle. On the way you learn to walk, listen, sneak and take photos. There is no fighting here.</p>
@@ -139,10 +137,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="../media/eraHeuteDetail-400.webp 400w, ../media/eraHeuteDetail-640.webp 640w, ../media/eraHeuteDetail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="../media/eraHeuteDetail-960.jpg" srcset="../media/eraHeuteDetail-400.jpg 400w, ../media/eraHeuteDetail-640.jpg 640w, ../media/eraHeuteDetail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the stone trough of the Karlsbergquelle with its name plate." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/eraHeuteDetail-400.avif 400w, ../media/eraHeuteDetail-640.avif 640w, ../media/eraHeuteDetail-960.avif 960w, ../media/eraHeuteDetail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="../media/eraHeuteDetail-400.webp 400w, ../media/eraHeuteDetail-640.webp 640w, ../media/eraHeuteDetail-960.webp 960w, ../media/eraHeuteDetail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/eraHeuteDetail-960.jpg" srcset="../media/eraHeuteDetail-400.jpg 400w, ../media/eraHeuteDetail-640.jpg 640w, ../media/eraHeuteDetail-960.jpg 960w, ../media/eraHeuteDetail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="A stone trough in the woods with the sign “Karlsbergquelle”. Something brass glints in the water." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J1b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>The rock path, the pond, the spring and the brook lie in the game where they lie on the ground.</dd></div>
@@ -157,10 +155,10 @@
         <h3><span class="vh">Summer 1789: </span><span class="era__title" lang="de">Der Hof</span> <span class="era__gloss">The court</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="../media/era1789-640.webp 640w, ../media/era1789-960.webp 960w, ../media/era1789-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="../media/era1789-960.jpg" srcset="../media/era1789-640.jpg 640w, ../media/era1789-960.jpg 960w, ../media/era1789-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: the palace gate in the summer of 1789, flags on the pillars, the pale wings of the palace behind." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/era1789-640.avif 640w, ../media/era1789-960.avif 960w, ../media/era1789-1280.avif 1280w, ../media/era1789-1920.avif 1920w, ../media/era1789-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/era1789-640.webp 640w, ../media/era1789-960.webp 960w, ../media/era1789-1280.webp 1280w, ../media/era1789-1920.webp 1920w, ../media/era1789-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/era1789-960.jpg" srcset="../media/era1789-640.jpg 640w, ../media/era1789-960.jpg 960w, ../media/era1789-1280.jpg 1280w, ../media/era1789-1920.jpg 1920w, ../media/era1789-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The court of honour of Schloss Karlsberg in the summer of 1789, the pale front in evening light. On the right a figure in a red jacket walks with a surveyor’s staff." style="object-position:50% 40%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J2, 16:9</span>
     </figure>
         <div class="era__body">
           <p>One touch, and the brook runs backwards. The forest gives way to an open hill. At the top stands the palace at its height: pale façades, flags at the gate, and a court that costs more than the country earns.</p>
@@ -169,10 +167,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="../media/era1789Detail-400.webp 400w, ../media/era1789Detail-640.webp 640w, ../media/era1789Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="../media/era1789Detail-960.jpg" srcset="../media/era1789Detail-400.jpg 400w, ../media/era1789Detail-640.jpg 640w, ../media/era1789Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the registry, shelves full of files, a pale figure by the window." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/era1789Detail-400.avif 400w, ../media/era1789Detail-640.avif 640w, ../media/era1789Detail-960.avif 960w, ../media/era1789Detail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="../media/era1789Detail-400.webp 400w, ../media/era1789Detail-640.webp 640w, ../media/era1789Detail-960.webp 960w, ../media/era1789Detail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/era1789Detail-960.jpg" srcset="../media/era1789Detail-400.jpg 400w, ../media/era1789Detail-640.jpg 640w, ../media/era1789Detail-960.jpg 960w, ../media/era1789Detail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Hanne, a stonemason’s widow, stands with a basket beside scaffolding." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J2b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>According to the Allgemeine Deutsche Biographie, building and running the Karlsberg cost almost 14 million Gulden. The duchy took in about 800,000 a year.</dd></div>
@@ -187,10 +185,10 @@
         <h3><span class="vh">February 1793: </span><span class="era__title" lang="de">Die Flucht</span> <span class="era__gloss">The flight</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="../media/era179302-640.webp 640w, ../media/era179302-960.webp 960w, ../media/era179302-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="../media/era179302-960.jpg" srcset="../media/era179302-640.jpg 640w, ../media/era179302-960.jpg 960w, ../media/era179302-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: a February night in 1793, the palace above the snowy slope, every window lit." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/era179302-640.avif 640w, ../media/era179302-960.avif 960w, ../media/era179302-1280.avif 1280w, ../media/era179302-1920.avif 1920w, ../media/era179302-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/era179302-640.webp 640w, ../media/era179302-960.webp 960w, ../media/era179302-1280.webp 1280w, ../media/era179302-1920.webp 1920w, ../media/era179302-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/era179302-960.jpg" srcset="../media/era179302-640.jpg 640w, ../media/era179302-960.jpg 960w, ../media/era179302-1280.jpg 1280w, ../media/era179302-1920.jpg 1920w, ../media/era179302-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace on a snowy night under the stars. In the middle the windows of the main building are lit; a small figure stands in the snow before it." style="object-position:58% 42%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J3, 16:9</span>
     </figure>
         <div class="era__body">
           <p>Frost, fog, moonlight on snow. A farmer from Rohrbach has climbed the park fence to warn the duke: French riders are looking for a way to the palace by night. You follow his trail with a lantern.</p>
@@ -199,10 +197,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="../media/era179302Detail-400.webp 400w, ../media/era179302Detail-640.webp 640w, ../media/era179302Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="../media/era179302Detail-960.jpg" srcset="../media/era179302Detail-400.jpg 400w, ../media/era179302Detail-640.jpg 640w, ../media/era179302Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the pack in the snow, dark hounds between the palace wall and the lantern light." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/era179302Detail-400.avif 400w, ../media/era179302Detail-640.avif 640w, ../media/era179302Detail-960.avif 960w, ../media/era179302Detail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="../media/era179302Detail-400.webp 400w, ../media/era179302Detail-640.webp 640w, ../media/era179302Detail-960.webp 960w, ../media/era179302Detail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/era179302Detail-960.jpg" srcset="../media/era179302Detail-400.jpg 400w, ../media/era179302Detail-640.jpg 640w, ../media/era179302Detail-960.jpg 960w, ../media/era179302Detail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Hounds made of smoke with glowing eyes stand close together in the frost fog." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J3b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>The farmer’s warning and the duke’s departure at about ten at night, as told in the memoirs of the court painter Mannlich.</dd></div>
@@ -217,10 +215,10 @@
         <h3><span class="vh">28 July 1793: </span><span class="era__title" lang="de">Der Nachmittag</span> <span class="era__gloss">The afternoon</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="../media/era179307-640.webp 640w, ../media/era179307-960.webp 960w, ../media/era179307-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="../media/era179307-960.jpg" srcset="../media/era179307-640.jpg 640w, ../media/era179307-960.jpg 960w, ../media/era179307-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: the spring on the night of 28 July 1793; the palace burns above the slope." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/era179307-640.avif 640w, ../media/era179307-960.avif 960w, ../media/era179307-1280.avif 1280w, ../media/era179307-1920.avif 1920w, ../media/era179307-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/era179307-640.webp 640w, ../media/era179307-960.webp 960w, ../media/era179307-1280.webp 1280w, ../media/era179307-1920.webp 1920w, ../media/era179307-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/era179307-960.jpg" srcset="../media/era179307-640.jpg 640w, ../media/era179307-960.jpg 960w, ../media/era179307-1280.jpg 1280w, ../media/era179307-1920.jpg 1920w, ../media/era179307-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace burns under a black sky. Flames come out of the windows; columns of smoke and sparks rise." style="object-position:60% 42%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J4, 16:9</span>
     </figure>
         <div class="era__body">
           <p>Straw carts stand in the court of honour. The picture gallery is empty; paler rectangles on the green damask show where the paintings hung. Under its floor somebody has hidden a book.</p>
@@ -229,10 +227,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="../media/era179307Detail-400.webp 400w, ../media/era179307Detail-640.webp 640w, ../media/era179307Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="../media/era179307Detail-960.jpg" srcset="../media/era179307Detail-400.jpg 400w, ../media/era179307Detail-640.jpg 640w, ../media/era179307Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the ballroom in smoke, a chandelier, pale patches on the walls." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/era179307Detail-400.avif 400w, ../media/era179307Detail-640.avif 640w, ../media/era179307Detail-960.avif 960w, ../media/era179307Detail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="../media/era179307Detail-400.webp 400w, ../media/era179307Detail-640.webp 640w, ../media/era179307Detail-960.webp 960w, ../media/era179307Detail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/era179307Detail-960.jpg" srcset="../media/era179307Detail-400.jpg 400w, ../media/era179307Detail-640.jpg 640w, ../media/era179307Detail-960.jpg 960w, ../media/era179307Detail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Fire burns in front of the tall windows of the ballroom. One chandelier hangs from the ceiling; another lies broken on the floor." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J4b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>On 28 July 1793 withdrawing French troops set fire to the palace. Mannlich had moved the paintings out beforehand; they became part of the founding stock of the Alte Pinakothek in Munich.</dd></div>
@@ -247,10 +245,10 @@
         <h3><span class="vh">1796: </span><span class="era__title" lang="de">Der Steinbruch</span> <span class="era__gloss">The quarry</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="../media/era1796-640.webp 640w, ../media/era1796-960.webp 960w, ../media/era1796-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="../media/era1796-960.jpg" srcset="../media/era1796-640.jpg 640w, ../media/era1796-960.jpg 960w, ../media/era1796-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Placeholder: the court of honour in 1796 as a stone yard, a giant of wall blocks at its edge." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/era1796-640.avif 640w, ../media/era1796-960.avif 960w, ../media/era1796-1280.avif 1280w, ../media/era1796-1920.avif 1920w, ../media/era1796-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="../media/era1796-640.webp 640w, ../media/era1796-960.webp 960w, ../media/era1796-1280.webp 1280w, ../media/era1796-1920.webp 1920w, ../media/era1796-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="../media/era1796-960.jpg" srcset="../media/era1796-640.jpg 640w, ../media/era1796-960.jpg 960w, ../media/era1796-1280.jpg 1280w, ../media/era1796-1920.jpg 1920w, ../media/era1796-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="The palace court in 1796: bare ground and stumps of walls in pale light, a small figure in a red jacket on the left." style="object-position:30% 45%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J5, 16:9</span>
     </figure>
         <div class="era__body">
           <p>The ruin has lost its roof, and carts stand in the yard. Homburg is taking the stones, just as the palace once took the stones of the Hohenburg. While you search, walls come apart, and something large gets up out of the rubble.</p>
@@ -259,10 +257,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="../media/era1796Detail-400.webp 400w, ../media/era1796Detail-640.webp 640w, ../media/era1796Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="../media/era1796Detail-960.jpg" srcset="../media/era1796Detail-400.jpg 400w, ../media/era1796Detail-640.jpg 640w, ../media/era1796Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Placeholder: the spring in 1796, the well house half dismantled, smoke over the slope." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/era1796Detail-400.avif 400w, ../media/era1796Detail-640.avif 640w, ../media/era1796Detail-960.avif 960w, ../media/era1796Detail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="../media/era1796Detail-400.webp 400w, ../media/era1796Detail-640.webp 640w, ../media/era1796Detail-960.webp 960w, ../media/era1796Detail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="../media/era1796Detail-960.jpg" srcset="../media/era1796Detail-400.jpg 400w, ../media/era1796Detail-640.jpg 640w, ../media/era1796Detail-960.jpg 960w, ../media/era1796Detail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Two creatures made of stone blocks with glowing seams stand in a red ring in the grass." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder J5b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fact</span></dt><dd>By the early 19th century the palace had been taken down to its foundations. Stone for building it had come from the rubble of the Hohenburg.</dd></div>
@@ -278,60 +276,55 @@
   <div class="wrap">
     <h2 id="doing-h">What you do</h2>
     <ul class="deeds">
-      <li class="deed" style="--ratio:1.7778">
-        <figure class="shot " style="--ar:16/9">
+      <li class="deed deed--lead">
+        <figure class="shot " style="--ar:21/9">
       <picture>
-        <source type="image/webp" srcset="../media/doWalk-480.webp 480w, ../media/doWalk-800.webp 800w, ../media/doWalk-1280.webp 1280w" sizes="(min-width: 48rem) 55vw, 100vw">
-        <img src="../media/doWalk-1280.jpg" srcset="../media/doWalk-480.jpg 480w, ../media/doWalk-800.jpg 800w, ../media/doWalk-1280.jpg 1280w" sizes="(min-width: 48rem) 55vw, 100vw" width="1280" height="720" alt="Placeholder: view through pines and ferns to the Karlsbergweiher in autumn." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/doWalk-640.avif 640w, ../media/doWalk-960.avif 960w, ../media/doWalk-1280.avif 1280w, ../media/doWalk-1920.avif 1920w, ../media/doWalk-2560.avif 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw">
+        <source type="image/webp" srcset="../media/doWalk-640.webp 640w, ../media/doWalk-960.webp 960w, ../media/doWalk-1280.webp 1280w, ../media/doWalk-1920.webp 1920w, ../media/doWalk-2560.webp 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw">
+        <img src="../media/doWalk-960.jpg" srcset="../media/doWalk-640.jpg 640w, ../media/doWalk-960.jpg 960w, ../media/doWalk-1280.jpg 1280w, ../media/doWalk-1920.jpg 1920w, ../media/doWalk-2560.jpg 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw" width="2560" height="1097" alt="A path runs along the Karlsbergweiher pond through the autumn wood. On it, very small, walks a figure in a red jacket." style="object-position:50% 62%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder D1, 16:9</span>
     </figure>
         <h3>Walk</h3>
         <p>The ground is real: an elevation model from Saarland’s open laser-scan data, one measured point per metre. Paths, pond and spring are where you would find them outdoors.</p>
       </li>
-      <li class="deed" style="--ratio:1.3333">
-        <figure class="shot " style="--ar:4/3">
-      <picture>
-        <source type="image/webp" srcset="../media/doPhoto-480.webp 480w, ../media/doPhoto-800.webp 800w, ../media/doPhoto-960.webp 960w" sizes="(min-width: 48rem) 40vw, 100vw">
-        <img src="../media/doPhoto-960.jpg" srcset="../media/doPhoto-480.jpg 480w, ../media/doPhoto-800.jpg 800w, ../media/doPhoto-960.jpg 960w" sizes="(min-width: 48rem) 40vw, 100vw" width="960" height="720" alt="Placeholder: the roe doe and her fawn in the phone camera’s viewfinder." loading="lazy" decoding="async">
-      </picture>
-      <span class="shot__tag">Placeholder D2, 4:3</span>
-    </figure>
+      <li class="deed deed--text">
         <h3>Photograph</h3>
         <p>In the present you carry your phone. Good photos fill an album and unlock cards in the Codex. In the past you have no signal.</p>
       </li>
-      <li class="deed" style="--ratio:1.3333">
+      <li class="deed deed--tile deed--narrow">
         <figure class="shot " style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="../media/doSneak-480.webp 480w, ../media/doSneak-800.webp 800w, ../media/doSneak-960.webp 960w" sizes="(min-width: 48rem) 40vw, 100vw">
-        <img src="../media/doSneak-960.jpg" srcset="../media/doSneak-480.jpg 480w, ../media/doSneak-800.jpg 800w, ../media/doSneak-960.jpg 960w" sizes="(min-width: 48rem) 40vw, 100vw" width="960" height="720" alt="Placeholder: winter night, lantern in hand, the huntsman on horseback on the slope." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/doSneak-480.avif 480w, ../media/doSneak-800.avif 800w, ../media/doSneak-1200.avif 1200w, ../media/doSneak-1600.avif 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw">
+        <source type="image/webp" srcset="../media/doSneak-480.webp 480w, ../media/doSneak-800.webp 800w, ../media/doSneak-1200.webp 1200w, ../media/doSneak-1600.webp 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw">
+        <img src="../media/doSneak-1200.jpg" srcset="../media/doSneak-480.jpg 480w, ../media/doSneak-800.jpg 800w, ../media/doSneak-1200.jpg 1200w, ../media/doSneak-1600.jpg 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw" width="1600" height="1200" alt="Crouched in the snow, the surveyor’s staff on the back. A few steps ahead stands a hound of smoke with glowing eyes." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder D3, 4:3</span>
     </figure>
         <h3>Sneak</h3>
         <p>You escape the pack; you do not beat it. Crouch, keep to hollow ways and cover, put out the lantern, cross water. The horn tells you what the hounds are doing.</p>
       </li>
-      <li class="deed" style="--ratio:1.7778">
+      <li class="deed deed--tile deed--broad">
         <figure class="shot " style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="../media/doFight-480.webp 480w, ../media/doFight-800.webp 800w, ../media/doFight-1280.webp 1280w" sizes="(min-width: 48rem) 55vw, 100vw">
-        <img src="../media/doFight-1280.jpg" srcset="../media/doFight-480.jpg 480w, ../media/doFight-800.jpg 800w, ../media/doFight-1280.jpg 1280w" sizes="(min-width: 48rem) 55vw, 100vw" width="1280" height="720" alt="Placeholder: a fight in the court of honour against a swarm of Mahnbriefe." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/doFight-480.avif 480w, ../media/doFight-800.avif 800w, ../media/doFight-1200.avif 1200w, ../media/doFight-1600.avif 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
+        <source type="image/webp" srcset="../media/doFight-480.webp 480w, ../media/doFight-800.webp 800w, ../media/doFight-1200.webp 1200w, ../media/doFight-1600.webp 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
+        <img src="../media/doFight-1200.jpg" srcset="../media/doFight-480.jpg 480w, ../media/doFight-800.jpg 800w, ../media/doFight-1200.jpg 1200w, ../media/doFight-1600.jpg 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw" width="1600" height="900" alt="A giant open book with wings of pages hovers at dusk. In front of it stands a figure in a red jacket in a spray of sparks." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder D4, 16:9</span>
     </figure>
         <h3>Fight</h3>
         <p>The surveyor’s staff strikes; hold the attack and it becomes a heavy blow. A roll gets you out of the way. The lantern’s Bannlicht opens what otherwise stays shut. Every enemy is invented: mist creatures, unpaid decrees on the wing, stone eaters, and four large ones, among them a ledger of debts as big as a door.</p>
       </li>
-      <li class="deed" style="--ratio:2.3333">
-        <figure class="shot " style="--ar:21/9">
+      <li class="deed deed--side">
+        <figure class="shot " style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="../media/doChoose-640.webp 640w, ../media/doChoose-960.webp 960w, ../media/doChoose-1280.webp 1280w" sizes="(min-width: 80rem) 76rem, 100vw">
-        <img src="../media/doChoose-960.jpg" srcset="../media/doChoose-640.jpg 640w, ../media/doChoose-960.jpg 960w, ../media/doChoose-1280.jpg 1280w" sizes="(min-width: 80rem) 76rem, 100vw" width="1280" height="549" alt="Placeholder: the party on the plateau at dusk, fairy lights between the trees, a laid table." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/doChoose-480.avif 480w, ../media/doChoose-800.avif 800w, ../media/doChoose-1200.avif 1200w, ../media/doChoose-1600.avif 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
+        <source type="image/webp" srcset="../media/doChoose-480.webp 480w, ../media/doChoose-800.webp 800w, ../media/doChoose-1200.webp 1200w, ../media/doChoose-1600.webp 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
+        <img src="../media/doChoose-1200.jpg" srcset="../media/doChoose-480.jpg 480w, ../media/doChoose-800.jpg 800w, ../media/doChoose-1200.jpg 1200w, ../media/doChoose-1600.jpg 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw" width="1600" height="900" alt="Hanne waits on the right of the burning ballroom. Bright rings on the floor mark the things of which one can be saved." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder D5, 21:9</span>
     </figure>
+        <div class="deed__text">
         <h3>Choose</h3>
         <p>In the end the chronicle is in your hands. The museum, the fire, or keep it: no ending is the right one, and each closes with a party.</p>
+        </div>
       </li>
     </ul>
   </div>
@@ -341,17 +334,19 @@
     <h2 id="trailer-h">The trailer</h2>
     <div class="trailer__frame">
       <picture class="trailer__poster">
-        <source type="image/webp" srcset="../media/trailerPoster-640.webp 640w, ../media/trailerPoster-960.webp 960w, ../media/trailerPoster-1280.webp 1280w" sizes="(min-width: 80rem) 76rem, 100vw">
-        <img src="../media/trailerPoster-960.jpg" srcset="../media/trailerPoster-640.jpg 640w, ../media/trailerPoster-960.jpg 960w, ../media/trailerPoster-1280.jpg 1280w" sizes="(min-width: 80rem) 76rem, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/trailerPoster-640.avif 640w, ../media/trailerPoster-960.avif 960w, ../media/trailerPoster-1280.avif 1280w, ../media/trailerPoster-1920.avif 1920w" sizes="(min-width: 80rem) 76rem, 100vw">
+        <source type="image/webp" srcset="../media/trailerPoster-640.webp 640w, ../media/trailerPoster-960.webp 960w, ../media/trailerPoster-1280.webp 1280w, ../media/trailerPoster-1920.webp 1920w" sizes="(min-width: 80rem) 76rem, 100vw">
+        <img src="../media/trailerPoster-960.jpg" srcset="../media/trailerPoster-640.jpg 640w, ../media/trailerPoster-960.jpg 960w, ../media/trailerPoster-1280.jpg 1280w, ../media/trailerPoster-1920.jpg 1920w" sizes="(min-width: 80rem) 76rem, 100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">
       </picture>
-      <video class="trailer__video" controls playsinline preload="none" width="1280" height="720" aria-label="Karlsberg Quest trailer">
+      <video class="trailer__video" controls playsinline preload="none" width="1920" height="1080" aria-label="Karlsberg Quest trailer" data-small="../media/trailer-en-720.mp4">
         <source src="../media/trailer-en.mp4" type="video/mp4">
         <track kind="captions" src="../media/trailer-en.vtt" srclang="en" label="English" default>
         <p>Your browser cannot play this video. <a href="../media/trailer-en.mp4">Download the trailer (MP4)</a></p>
       </video>
+      <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">Play the trailer</span> <span class="trailer__play-time">1:15</span></button>
     </div>
-    <p class="trailer__note">With captions. The video is hosted on this site and loads only when you start it.</p>
-    <p class="trailer__note trailer__note--placeholder">Placeholder: the trailer is in production. This slideshow only holds its place.</p>
+    <p class="trailer__note">1:15 minutes, with sound. German voice, English captions. The video is hosted on this site and loads only when you start it: 50 MB, or 18 MB on small screens.</p>
+    <p class="trailer__credit">Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Music: “The Leviathan” by Eldritch Grim, CC0. <a href="credits/">All credits</a></p>
   </div>
 </section>
 <section class="place" id="place" aria-labelledby="place-h">
@@ -366,19 +361,19 @@
       <div class="thennow">
         <figure class="shot " style="--ar:3/2">
       <picture>
-        <source type="image/webp" srcset="../media/placeToday-480.webp 480w, ../media/placeToday-800.webp 800w, ../media/placeToday-1080.webp 1080w" sizes="(min-width: 62rem) 30rem, 100vw">
-        <img src="../media/placeToday-1080.jpg" srcset="../media/placeToday-480.jpg 480w, ../media/placeToday-800.jpg 800w, ../media/placeToday-1080.jpg 1080w" sizes="(min-width: 62rem) 30rem, 100vw" width="1080" height="720" alt="Placeholder: the Karlsbergquelle today, a walled trough on the slope in the autumn forest." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/placeToday-480.avif 480w, ../media/placeToday-800.avif 800w, ../media/placeToday-1200.avif 1200w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <source type="image/webp" srcset="../media/placeToday-480.webp 480w, ../media/placeToday-800.webp 800w, ../media/placeToday-1200.webp 1200w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <img src="../media/placeToday-1200.jpg" srcset="../media/placeToday-480.jpg 480w, ../media/placeToday-800.jpg 800w, ../media/placeToday-1200.jpg 1200w" sizes="(min-width: 62rem) 30rem, 100vw" width="1200" height="800" alt="The view from the Karlsbergquelle towards the palace hill today: dense wood, trunk after trunk." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder O1, 3:2</span>
-      <figcaption>The Karlsbergquelle today</figcaption>
+      <figcaption>The view from the Karlsbergquelle towards the palace hill, today</figcaption>
     </figure>
         <figure class="shot " style="--ar:3/2">
       <picture>
-        <source type="image/webp" srcset="../media/place1789-480.webp 480w, ../media/place1789-800.webp 800w, ../media/place1789-1080.webp 1080w" sizes="(min-width: 62rem) 30rem, 100vw">
-        <img src="../media/place1789-1080.jpg" srcset="../media/place1789-480.jpg 480w, ../media/place1789-800.jpg 800w, ../media/place1789-1080.jpg 1080w" sizes="(min-width: 62rem) 30rem, 100vw" width="1080" height="720" alt="Placeholder: the same slope in 1789, a well house at the spring, the palace on the hill above." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="../media/place1789-480.avif 480w, ../media/place1789-800.avif 800w, ../media/place1789-1200.avif 1200w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <source type="image/webp" srcset="../media/place1789-480.webp 480w, ../media/place1789-800.webp 800w, ../media/place1789-1200.webp 1200w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <img src="../media/place1789-1200.jpg" srcset="../media/place1789-480.jpg 480w, ../media/place1789-800.jpg 800w, ../media/place1789-1200.jpg 1200w" sizes="(min-width: 62rem) 30rem, 100vw" width="1200" height="800" alt="The same view in 1789: an open slope with the pale palace buildings on top." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Placeholder O2, 3:2</span>
-      <figcaption>The same slope in the game, 1789</figcaption>
+      <figcaption>The same view in the game, 1789</figcaption>
     </figure>
       </div>
     </div>
@@ -524,7 +519,7 @@
       <p>All pictures and videos on this page were captured in the game.</p>
       <p>Terrain and historic maps: © GeoBasis-DE/LVGL-SL (2026), Data licence Germany – attribution – version 2.0; data processed.</p>
       <p>Paths, water and places: © OpenStreetMap contributors, ODbL 1.0.</p>
-      <p>Palace reconstruction 1789: a hypothesis. Floor plans partly after the 2006 site plan, schloss-carlsberg.de, CC BY-SA 2.0 DE.</p>
+      <p>Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. The palace of 1789 is a hypothesis. The line applies to the trailer, the video at the top of the page and every picture that shows the palace.</p>
     </section>
     <section>
       <h3>Typefaces</h3>
@@ -538,13 +533,14 @@
         <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest">Source code</a></li>
         <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/public/assets/LICENSES.json">The game’s licences (LICENSES.json)</a></li>
         <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/neu.html" hreflang="de">What’s new (German)</a></li>
+        <li><a href="credits/">All credits</a></li>
         <li><a href="legal-notice/">Legal notice</a></li>
         <li><a href="privacy/">Privacy</a></li>
       </ul>
     </nav>
   </div>
   <div class="foot__base">
-    <p>This page describes game version 0.15.2 of 9 December 2026. This page sets no cookies, counts no visits and loads nothing from third parties.</p>
+    <p>This page describes game version 0.15.3 of 9 December 2026. This page sets no cookies, counts no visits and loads nothing from third parties.</p>
     <p>Trademarks belong to their owners. Karlsberg Quest is an independent fan project and is not affiliated with or endorsed by the city of Homburg, the WaldPark Schloss Karlsberg, or any brewery.</p>
   </div>
 </footer>

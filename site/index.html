@@ -32,8 +32,8 @@
 <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/im-fell-english.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=62494298">
-<script src="assets/site.js?v=62494298" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=572e6b1c">
+<script src="assets/site.js?v=572e6b1c" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -64,15 +64,13 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="titel">
-  <div class="hero__media">
+  <div class="hero__media" style="--pos:60% 42%">
     <picture>
-        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="media/heroPortrait-480.webp 480w, media/heroPortrait-576.webp 576w" sizes="100vw">
-        <source media="(max-aspect-ratio: 4/5)" type="image/jpeg" srcset="media/heroPortrait-480.jpg 480w, media/heroPortrait-576.jpg 576w" sizes="100vw">
-        <source type="image/webp" srcset="media/hero-640.webp 640w, media/hero-960.webp 960w, media/hero-1280.webp 1280w" sizes="100vw">
-        <img src="media/hero-960.jpg" srcset="media/hero-640.jpg 640w, media/hero-960.jpg 960w, media/hero-1280.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Platzhalter: Das Schloss in einer Winternacht, alle Fenster erleuchtet; davor eine Gestalt in roter Jacke im Schnee." fetchpriority="high" decoding="async">
+        <source type="image/avif" srcset="media/hero-640.avif 640w, media/hero-960.avif 960w, media/hero-1280.avif 1280w, media/hero-1920.avif 1920w" sizes="(max-aspect-ratio: 4/5) 222vw, 100vw">
+        <source type="image/webp" srcset="media/hero-640.webp 640w, media/hero-960.webp 960w, media/hero-1280.webp 1280w, media/hero-1920.webp 1920w" sizes="(max-aspect-ratio: 4/5) 222vw, 100vw">
+        <img src="media/hero-960.jpg" srcset="media/hero-640.jpg 640w, media/hero-960.jpg 960w, media/hero-1280.jpg 1280w, media/hero-1920.jpg 1920w" sizes="(max-aspect-ratio: 4/5) 222vw, 100vw" width="1920" height="1080" alt="Schneenacht im Februar 1793: Zwischen den Torhäusern leuchten alle Fenster des Schlosses. Davor steht eine kleine Gestalt in roter Jacke im Schnee." fetchpriority="high" decoding="async">
     </picture>
-    <video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='[{"src":"media/hero-loop-720.webm","type":"video/webm","minWidth":0},{"src":"media/hero-loop-720.mp4","type":"video/mp4","minWidth":0}]'></video>
-    <span class="shot__tag shot__tag--hero">Platzhalter H1, 16:9</span>
+    <video class="hero__loop" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-loop='[{"src":"media/hero-loop-1080.mp4","type":"video/mp4","minWidth":1024},{"src":"media/hero-loop-1080.webm","type":"video/webm","minWidth":1024},{"src":"media/hero-loop-720.mp4","type":"video/mp4","minWidth":0},{"src":"media/hero-loop-720.webm","type":"video/webm","minWidth":0}]'></video>
   </div>
   <div class="hero__text">
     <h1 id="titel">Karlsberg Quest</h1>
@@ -127,10 +125,10 @@
         <h3><span class="vh">Heute: </span><span class="era__title">Die Führung</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="media/eraHeute-640.webp 640w, media/eraHeute-960.webp 960w, media/eraHeute-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="media/eraHeute-960.jpg" srcset="media/eraHeute-640.jpg 640w, media/eraHeute-960.jpg 960w, media/eraHeute-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Herbstwald im Gegenlicht, die Gruppe der Führung auf dem Weg zur Karlsbergquelle." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/eraHeute-640.avif 640w, media/eraHeute-960.avif 960w, media/eraHeute-1280.avif 1280w, media/eraHeute-1920.avif 1920w, media/eraHeute-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="media/eraHeute-640.webp 640w, media/eraHeute-960.webp 960w, media/eraHeute-1280.webp 1280w, media/eraHeute-1920.webp 1920w, media/eraHeute-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="media/eraHeute-960.jpg" srcset="media/eraHeute-640.jpg 640w, media/eraHeute-960.jpg 960w, media/eraHeute-1280.jpg 1280w, media/eraHeute-1920.jpg 1920w, media/eraHeute-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="Eine Wandergruppe geht im goldenen Novemberlicht einen Waldweg zwischen Buchen hinauf, von hinten gesehen." style="object-position:50% 55%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J1, 16:9</span>
     </figure>
         <div class="era__body">
           <p>Treffpunkt ist der Wanderparkplatz am Waldrand. Eine Gruppe von fünfzehn Leuten geht los: über den Felsenpfad, am Karlsbergweiher entlang, hinauf zur Karlsbergquelle. Unterwegs lernst du gehen, zuhören, schleichen und fotografieren. Gekämpft wird hier nicht.</p>
@@ -139,10 +137,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="media/eraHeuteDetail-400.webp 400w, media/eraHeuteDetail-640.webp 640w, media/eraHeuteDetail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="media/eraHeuteDetail-960.jpg" srcset="media/eraHeuteDetail-400.jpg 400w, media/eraHeuteDetail-640.jpg 640w, media/eraHeuteDetail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Der steinerne Trog der Karlsbergquelle mit dem Schild „Karlsbergquelle“." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/eraHeuteDetail-400.avif 400w, media/eraHeuteDetail-640.avif 640w, media/eraHeuteDetail-960.avif 960w, media/eraHeuteDetail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="media/eraHeuteDetail-400.webp 400w, media/eraHeuteDetail-640.webp 640w, media/eraHeuteDetail-960.webp 960w, media/eraHeuteDetail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/eraHeuteDetail-960.jpg" srcset="media/eraHeuteDetail-400.jpg 400w, media/eraHeuteDetail-640.jpg 640w, media/eraHeuteDetail-960.jpg 960w, media/eraHeuteDetail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Ein steinerner Brunnentrog im Wald mit dem Schild „Karlsbergquelle“. Im Wasser glänzt etwas aus Messing." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J1b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Felsenpfad, Weiher, Quelle und Bach liegen im Spiel dort, wo sie im Gelände liegen.</dd></div>
@@ -157,10 +155,10 @@
         <h3><span class="vh">Sommer 1789: </span><span class="era__title">Der Hof</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="media/era1789-640.webp 640w, media/era1789-960.webp 960w, media/era1789-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="media/era1789-960.jpg" srcset="media/era1789-640.jpg 640w, media/era1789-960.jpg 960w, media/era1789-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Das Schlosstor im Sommer 1789, Fahnen an den Pfeilern, dahinter die hellen Flügel des Schlosses." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/era1789-640.avif 640w, media/era1789-960.avif 960w, media/era1789-1280.avif 1280w, media/era1789-1920.avif 1920w, media/era1789-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="media/era1789-640.webp 640w, media/era1789-960.webp 960w, media/era1789-1280.webp 1280w, media/era1789-1920.webp 1920w, media/era1789-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="media/era1789-960.jpg" srcset="media/era1789-640.jpg 640w, media/era1789-960.jpg 960w, media/era1789-1280.jpg 1280w, media/era1789-1920.jpg 1920w, media/era1789-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="Der Ehrenhof von Schloss Karlsberg im Sommer 1789, die helle Front im Abendlicht. Rechts geht eine Gestalt in roter Jacke mit einem Messstab." style="object-position:50% 40%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J2, 16:9</span>
     </figure>
         <div class="era__body">
           <p>Eine Berührung, und der Bach läuft rückwärts. Der Wald weicht einem offenen Berg. Oben steht das Schloss auf seiner Höhe: helle Fassaden, Fahnen am Tor und ein Hof, der mehr kostet, als das Land einnimmt.</p>
@@ -169,10 +167,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="media/era1789Detail-400.webp 400w, media/era1789Detail-640.webp 640w, media/era1789Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="media/era1789Detail-960.jpg" srcset="media/era1789Detail-400.jpg 400w, media/era1789Detail-640.jpg 640w, media/era1789Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Die Registratur, Regale voller Akten, am Fenster eine blasse Gestalt." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/era1789Detail-400.avif 400w, media/era1789Detail-640.avif 640w, media/era1789Detail-960.avif 960w, media/era1789Detail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="media/era1789Detail-400.webp 400w, media/era1789Detail-640.webp 640w, media/era1789Detail-960.webp 960w, media/era1789Detail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/era1789Detail-960.jpg" srcset="media/era1789Detail-400.jpg 400w, media/era1789Detail-640.jpg 640w, media/era1789Detail-960.jpg 960w, media/era1789Detail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Hanne, die Witwe eines Steinhauers, steht mit einem Korb an einem Baugerüst." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J2b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Bau und Betrieb des Karlsbergs kosteten nach der Allgemeinen Deutschen Biographie fast 14 Millionen Gulden. Das Herzogtum nahm im Jahr etwa 800 000 ein.</dd></div>
@@ -187,10 +185,10 @@
         <h3><span class="vh">Februar 1793: </span><span class="era__title">Die Flucht</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="media/era179302-640.webp 640w, media/era179302-960.webp 960w, media/era179302-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="media/era179302-960.jpg" srcset="media/era179302-640.jpg 640w, media/era179302-960.jpg 960w, media/era179302-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Februarnacht 1793, das Schloss über dem verschneiten Hang, alle Fenster erleuchtet." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/era179302-640.avif 640w, media/era179302-960.avif 960w, media/era179302-1280.avif 1280w, media/era179302-1920.avif 1920w, media/era179302-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="media/era179302-640.webp 640w, media/era179302-960.webp 960w, media/era179302-1280.webp 1280w, media/era179302-1920.webp 1920w, media/era179302-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="media/era179302-960.jpg" srcset="media/era179302-640.jpg 640w, media/era179302-960.jpg 960w, media/era179302-1280.jpg 1280w, media/era179302-1920.jpg 1920w, media/era179302-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="Das Schloss in einer Schneenacht unter Sternen. In der Mitte leuchten die Fenster des Hauptbaus, davor steht eine kleine Gestalt im Schnee." style="object-position:58% 42%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J3, 16:9</span>
     </figure>
         <div class="era__body">
           <p>Frost, Nebel, Mondlicht auf Schnee. Ein Bauer aus Rohrbach ist über den Parkzaun geklettert, um den Herzog zu warnen: Französische Reiter suchen nachts einen Weg zum Schloss. Du folgst seiner Spur mit der Laterne.</p>
@@ -199,10 +197,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="media/era179302Detail-400.webp 400w, media/era179302Detail-640.webp 640w, media/era179302Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="media/era179302Detail-960.jpg" srcset="media/era179302Detail-400.jpg 400w, media/era179302Detail-640.jpg 640w, media/era179302Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Die Meute im Schnee, dunkle Hunde zwischen Schlossmauer und Laternenlicht." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/era179302Detail-400.avif 400w, media/era179302Detail-640.avif 640w, media/era179302Detail-960.avif 960w, media/era179302Detail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="media/era179302Detail-400.webp 400w, media/era179302Detail-640.webp 640w, media/era179302Detail-960.webp 960w, media/era179302Detail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/era179302Detail-960.jpg" srcset="media/era179302Detail-400.jpg 400w, media/era179302Detail-640.jpg 640w, media/era179302Detail-960.jpg 960w, media/era179302Detail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Hunde aus Rauch mit glühenden Augen stehen dicht im Frostnebel." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J3b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Die Warnung des Bauern und die Abfahrt des Herzogs gegen zehn Uhr abends, überliefert in den Lebenserinnerungen des Hofmalers Mannlich.</dd></div>
@@ -217,10 +215,10 @@
         <h3><span class="vh">28. Juli 1793: </span><span class="era__title">Der Nachmittag</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="media/era179307-640.webp 640w, media/era179307-960.webp 960w, media/era179307-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="media/era179307-960.jpg" srcset="media/era179307-640.jpg 640w, media/era179307-960.jpg 960w, media/era179307-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Die Quelle in der Nacht des 28. Juli 1793, über dem Hang brennt das Schloss." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/era179307-640.avif 640w, media/era179307-960.avif 960w, media/era179307-1280.avif 1280w, media/era179307-1920.avif 1920w, media/era179307-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="media/era179307-640.webp 640w, media/era179307-960.webp 960w, media/era179307-1280.webp 1280w, media/era179307-1920.webp 1920w, media/era179307-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="media/era179307-960.jpg" srcset="media/era179307-640.jpg 640w, media/era179307-960.jpg 960w, media/era179307-1280.jpg 1280w, media/era179307-1920.jpg 1920w, media/era179307-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="Das Schloss brennt unter schwarzem Himmel. Flammen schlagen aus den Fenstern, Rauchsäulen und Funken steigen auf." style="object-position:60% 42%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J4, 16:9</span>
     </figure>
         <div class="era__body">
           <p>Im Ehrenhof stehen Strohwagen. Die Bildergalerie ist leer; hellere Rechtecke auf dem grünen Damast zeigen, wo die Bilder hingen. Unter ihrem Boden hat jemand ein Buch versteckt.</p>
@@ -229,10 +227,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="media/era179307Detail-400.webp 400w, media/era179307Detail-640.webp 640w, media/era179307Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="media/era179307Detail-960.jpg" srcset="media/era179307Detail-400.jpg 400w, media/era179307Detail-640.jpg 640w, media/era179307Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Der Festsaal im Rauch, ein Kronleuchter, an den Wänden helle Stellen." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/era179307Detail-400.avif 400w, media/era179307Detail-640.avif 640w, media/era179307Detail-960.avif 960w, media/era179307Detail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="media/era179307Detail-400.webp 400w, media/era179307Detail-640.webp 640w, media/era179307Detail-960.webp 960w, media/era179307Detail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/era179307Detail-960.jpg" srcset="media/era179307Detail-400.jpg 400w, media/era179307Detail-640.jpg 640w, media/era179307Detail-960.jpg 960w, media/era179307Detail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Im Festsaal brennt es vor den hohen Fenstern. An der Decke hängt ein Kronleuchter, am Boden liegt ein zerbrochener." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J4b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Am 28. Juli 1793 zündeten abziehende französische Truppen das Schloss an. Die Gemälde hatte Mannlich vorher fortgebracht; sie wurden ein Grundstock der Alten Pinakothek in München.</dd></div>
@@ -247,10 +245,10 @@
         <h3><span class="vh">1796: </span><span class="era__title">Der Steinbruch</span></h3>
         <figure class="shot shot--wide" style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="media/era1796-640.webp 640w, media/era1796-960.webp 960w, media/era1796-1280.webp 1280w" sizes="(min-width: 48rem) 92vw, 100vw">
-        <img src="media/era1796-960.jpg" srcset="media/era1796-640.jpg 640w, media/era1796-960.jpg 960w, media/era1796-1280.jpg 1280w" sizes="(min-width: 48rem) 92vw, 100vw" width="1280" height="720" alt="Platzhalter: Der Ehrenhof 1796 als Steinplatz, am Rand ein Riese aus Mauerblöcken." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/era1796-640.avif 640w, media/era1796-960.avif 960w, media/era1796-1280.avif 1280w, media/era1796-1920.avif 1920w, media/era1796-2560.avif 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <source type="image/webp" srcset="media/era1796-640.webp 640w, media/era1796-960.webp 960w, media/era1796-1280.webp 1280w, media/era1796-1920.webp 1920w, media/era1796-2560.webp 2560w" sizes="(min-width: 48rem) 92vw, 125vw">
+        <img src="media/era1796-960.jpg" srcset="media/era1796-640.jpg 640w, media/era1796-960.jpg 960w, media/era1796-1280.jpg 1280w, media/era1796-1920.jpg 1920w, media/era1796-2560.jpg 2560w" sizes="(min-width: 48rem) 92vw, 125vw" width="2560" height="1440" alt="Der Schlosshof 1796: kahler Boden und Mauerstümpfe im fahlen Licht, links eine kleine Gestalt in roter Jacke." style="object-position:30% 45%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J5, 16:9</span>
     </figure>
         <div class="era__body">
           <p>Die Ruine hat kein Dach mehr, im Hof stehen Karren. Homburg holt sich die Steine, so wie sich das Schloss einst die Steine der Hohenburg geholt hat. Während du suchst, lösen sich Mauern auf, und aus dem Schutt erhebt sich etwas Großes.</p>
@@ -259,10 +257,10 @@
         <div class="era__aside">
           <figure class="shot shot--detail" style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="media/era1796Detail-400.webp 400w, media/era1796Detail-640.webp 640w, media/era1796Detail-960.webp 960w" sizes="(min-width: 62rem) 26rem, 70vw">
-        <img src="media/era1796Detail-960.jpg" srcset="media/era1796Detail-400.jpg 400w, media/era1796Detail-640.jpg 640w, media/era1796Detail-960.jpg 960w" sizes="(min-width: 62rem) 26rem, 70vw" width="960" height="720" alt="Platzhalter: Die Quelle 1796, die Brunnenstube halb abgetragen, Rauch über dem Hang." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/era1796Detail-400.avif 400w, media/era1796Detail-640.avif 640w, media/era1796Detail-960.avif 960w, media/era1796Detail-1280.avif 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <source type="image/webp" srcset="media/era1796Detail-400.webp 400w, media/era1796Detail-640.webp 640w, media/era1796Detail-960.webp 960w, media/era1796Detail-1280.webp 1280w" sizes="(min-width: 62rem) 26rem, 70vw">
+        <img src="media/era1796Detail-960.jpg" srcset="media/era1796Detail-400.jpg 400w, media/era1796Detail-640.jpg 640w, media/era1796Detail-960.jpg 960w, media/era1796Detail-1280.jpg 1280w" sizes="(min-width: 62rem) 26rem, 70vw" width="1280" height="960" alt="Zwei Wesen aus Steinquadern mit glühenden Fugen stehen in einem roten Ring im Gras." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter J5b, 4:3</span>
     </figure>
           <dl class="notes">
             <div><dt><span class="stamp stamp--fact">Fakt</span></dt><dd>Anfang des 19. Jahrhunderts war das Schloss bis auf die Fundamente abgetragen. Für seinen Bau hatte man Steine aus den Trümmern der Hohenburg geholt.</dd></div>
@@ -278,60 +276,55 @@
   <div class="wrap">
     <h2 id="doing-h">Was du tust</h2>
     <ul class="deeds">
-      <li class="deed" style="--ratio:1.7778">
-        <figure class="shot " style="--ar:16/9">
+      <li class="deed deed--lead">
+        <figure class="shot " style="--ar:21/9">
       <picture>
-        <source type="image/webp" srcset="media/doWalk-480.webp 480w, media/doWalk-800.webp 800w, media/doWalk-1280.webp 1280w" sizes="(min-width: 48rem) 55vw, 100vw">
-        <img src="media/doWalk-1280.jpg" srcset="media/doWalk-480.jpg 480w, media/doWalk-800.jpg 800w, media/doWalk-1280.jpg 1280w" sizes="(min-width: 48rem) 55vw, 100vw" width="1280" height="720" alt="Platzhalter: Blick durch Kiefern und Farn auf den Karlsbergweiher im Herbst." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/doWalk-640.avif 640w, media/doWalk-960.avif 960w, media/doWalk-1280.avif 1280w, media/doWalk-1920.avif 1920w, media/doWalk-2560.avif 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw">
+        <source type="image/webp" srcset="media/doWalk-640.webp 640w, media/doWalk-960.webp 960w, media/doWalk-1280.webp 1280w, media/doWalk-1920.webp 1920w, media/doWalk-2560.webp 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw">
+        <img src="media/doWalk-960.jpg" srcset="media/doWalk-640.jpg 640w, media/doWalk-960.jpg 960w, media/doWalk-1280.jpg 1280w, media/doWalk-1920.jpg 1920w, media/doWalk-2560.jpg 2560w" sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 130vw" width="2560" height="1097" alt="Ein Weg führt am Karlsbergweiher entlang durch den Herbstwald. Darauf geht, ganz klein, eine Gestalt in roter Jacke." style="object-position:50% 62%" loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter D1, 16:9</span>
     </figure>
         <h3>Gehen</h3>
         <p>Das Gelände ist echt: ein Geländemodell aus den offenen Laserscan-Daten des Saarlands, ein Messpunkt pro Meter. Wege, Weiher und Quelle liegen dort, wo du sie auch draußen findest.</p>
       </li>
-      <li class="deed" style="--ratio:1.3333">
-        <figure class="shot " style="--ar:4/3">
-      <picture>
-        <source type="image/webp" srcset="media/doPhoto-480.webp 480w, media/doPhoto-800.webp 800w, media/doPhoto-960.webp 960w" sizes="(min-width: 48rem) 40vw, 100vw">
-        <img src="media/doPhoto-960.jpg" srcset="media/doPhoto-480.jpg 480w, media/doPhoto-800.jpg 800w, media/doPhoto-960.jpg 960w" sizes="(min-width: 48rem) 40vw, 100vw" width="960" height="720" alt="Platzhalter: Ricke und Kitz im Sucher der Handykamera." loading="lazy" decoding="async">
-      </picture>
-      <span class="shot__tag">Platzhalter D2, 4:3</span>
-    </figure>
+      <li class="deed deed--text">
         <h3>Fotografieren</h3>
         <p>Im Heute hast du dein Handy dabei. Gute Fotos füllen ein Album und schalten Karten im Codex frei. In der Vergangenheit hast du kein Netz.</p>
       </li>
-      <li class="deed" style="--ratio:1.3333">
+      <li class="deed deed--tile deed--narrow">
         <figure class="shot " style="--ar:4/3">
       <picture>
-        <source type="image/webp" srcset="media/doSneak-480.webp 480w, media/doSneak-800.webp 800w, media/doSneak-960.webp 960w" sizes="(min-width: 48rem) 40vw, 100vw">
-        <img src="media/doSneak-960.jpg" srcset="media/doSneak-480.jpg 480w, media/doSneak-800.jpg 800w, media/doSneak-960.jpg 960w" sizes="(min-width: 48rem) 40vw, 100vw" width="960" height="720" alt="Platzhalter: Winternacht, die Laterne in der Hand, am Hang der Pikeur zu Pferd." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/doSneak-480.avif 480w, media/doSneak-800.avif 800w, media/doSneak-1200.avif 1200w, media/doSneak-1600.avif 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw">
+        <source type="image/webp" srcset="media/doSneak-480.webp 480w, media/doSneak-800.webp 800w, media/doSneak-1200.webp 1200w, media/doSneak-1600.webp 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw">
+        <img src="media/doSneak-1200.jpg" srcset="media/doSneak-480.jpg 480w, media/doSneak-800.jpg 800w, media/doSneak-1200.jpg 1200w, media/doSneak-1600.jpg 1600w" sizes="(min-width: 80rem) 32rem, (min-width: 48rem) 42vw, 100vw" width="1600" height="1200" alt="Geduckt im Schnee, den Messstab auf dem Rücken. Wenige Schritte voraus steht ein Hund aus Rauch mit glühenden Augen." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter D3, 4:3</span>
     </figure>
         <h3>Schleichen</h3>
         <p>Der Meute entkommst du, du besiegst sie nicht: ducken, Hohlwege und Deckung nutzen, die Laterne löschen, durchs Wasser gehen. Das Horn verrät, was sie gerade tut.</p>
       </li>
-      <li class="deed" style="--ratio:1.7778">
+      <li class="deed deed--tile deed--broad">
         <figure class="shot " style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="media/doFight-480.webp 480w, media/doFight-800.webp 800w, media/doFight-1280.webp 1280w" sizes="(min-width: 48rem) 55vw, 100vw">
-        <img src="media/doFight-1280.jpg" srcset="media/doFight-480.jpg 480w, media/doFight-800.jpg 800w, media/doFight-1280.jpg 1280w" sizes="(min-width: 48rem) 55vw, 100vw" width="1280" height="720" alt="Platzhalter: Kampf im Ehrenhof gegen einen Schwarm Mahnbriefe." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/doFight-480.avif 480w, media/doFight-800.avif 800w, media/doFight-1200.avif 1200w, media/doFight-1600.avif 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
+        <source type="image/webp" srcset="media/doFight-480.webp 480w, media/doFight-800.webp 800w, media/doFight-1200.webp 1200w, media/doFight-1600.webp 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
+        <img src="media/doFight-1200.jpg" srcset="media/doFight-480.jpg 480w, media/doFight-800.jpg 800w, media/doFight-1200.jpg 1200w, media/doFight-1600.jpg 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw" width="1600" height="900" alt="Ein riesiges aufgeschlagenes Buch mit Flügeln aus Seiten schwebt in der Dämmerung. Davor steht eine Gestalt in roter Jacke, um die Funken stieben." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter D4, 16:9</span>
     </figure>
         <h3>Kämpfen</h3>
         <p>Der Messstab schlägt zu; hältst du den Angriff, wird ein Wuchthieb daraus. Mit einer Rolle weichst du aus. Das Bannlicht der Laterne öffnet, was sonst verschlossen bleibt. Alle Gegner sind erfunden: Nebellinge, Mahnbriefe, Steinfresser und vier große, darunter ein Schuldbuch, groß wie eine Tür.</p>
       </li>
-      <li class="deed" style="--ratio:2.3333">
-        <figure class="shot " style="--ar:21/9">
+      <li class="deed deed--side">
+        <figure class="shot " style="--ar:16/9">
       <picture>
-        <source type="image/webp" srcset="media/doChoose-640.webp 640w, media/doChoose-960.webp 960w, media/doChoose-1280.webp 1280w" sizes="(min-width: 80rem) 76rem, 100vw">
-        <img src="media/doChoose-960.jpg" srcset="media/doChoose-640.jpg 640w, media/doChoose-960.jpg 960w, media/doChoose-1280.jpg 1280w" sizes="(min-width: 80rem) 76rem, 100vw" width="1280" height="549" alt="Platzhalter: Das Fest auf dem Plateau in der Dämmerung, Lichterketten zwischen den Bäumen, ein gedeckter Tisch." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/doChoose-480.avif 480w, media/doChoose-800.avif 800w, media/doChoose-1200.avif 1200w, media/doChoose-1600.avif 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
+        <source type="image/webp" srcset="media/doChoose-480.webp 480w, media/doChoose-800.webp 800w, media/doChoose-1200.webp 1200w, media/doChoose-1600.webp 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw">
+        <img src="media/doChoose-1200.jpg" srcset="media/doChoose-480.jpg 480w, media/doChoose-800.jpg 800w, media/doChoose-1200.jpg 1200w, media/doChoose-1600.jpg 1600w" sizes="(min-width: 80rem) 43rem, (min-width: 48rem) 56vw, 100vw" width="1600" height="900" alt="Im brennenden Festsaal wartet rechts Hanne. Am Boden markieren helle Ringe die Dinge, von denen sich eines retten lässt." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter D5, 21:9</span>
     </figure>
+        <div class="deed__text">
         <h3>Entscheiden</h3>
         <p>Am Ende liegt die Chronik bei dir. Museum, verbrennen oder behalten: Kein Ende ist das richtige, und jedes schließt mit einem Fest.</p>
+        </div>
       </li>
     </ul>
   </div>
@@ -341,17 +334,19 @@
     <h2 id="trailer-h">Der Trailer</h2>
     <div class="trailer__frame">
       <picture class="trailer__poster">
-        <source type="image/webp" srcset="media/trailerPoster-640.webp 640w, media/trailerPoster-960.webp 960w, media/trailerPoster-1280.webp 1280w" sizes="(min-width: 80rem) 76rem, 100vw">
-        <img src="media/trailerPoster-960.jpg" srcset="media/trailerPoster-640.jpg 640w, media/trailerPoster-960.jpg 960w, media/trailerPoster-1280.jpg 1280w" sizes="(min-width: 80rem) 76rem, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/trailerPoster-640.avif 640w, media/trailerPoster-960.avif 960w, media/trailerPoster-1280.avif 1280w, media/trailerPoster-1920.avif 1920w" sizes="(min-width: 80rem) 76rem, 100vw">
+        <source type="image/webp" srcset="media/trailerPoster-640.webp 640w, media/trailerPoster-960.webp 960w, media/trailerPoster-1280.webp 1280w, media/trailerPoster-1920.webp 1920w" sizes="(min-width: 80rem) 76rem, 100vw">
+        <img src="media/trailerPoster-960.jpg" srcset="media/trailerPoster-640.jpg 640w, media/trailerPoster-960.jpg 960w, media/trailerPoster-1280.jpg 1280w, media/trailerPoster-1920.jpg 1920w" sizes="(min-width: 80rem) 76rem, 100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">
       </picture>
-      <video class="trailer__video" controls playsinline preload="none" width="1280" height="720" aria-label="Trailer zu Karlsberg Quest">
+      <video class="trailer__video" controls playsinline preload="none" width="1920" height="1080" aria-label="Trailer zu Karlsberg Quest" data-small="media/trailer-de-720.mp4">
         <source src="media/trailer-de.mp4" type="video/mp4">
-        <track kind="captions" src="media/trailer-de.vtt" srclang="de" label="Deutsch" default>
+        <track kind="captions" src="media/trailer-de.vtt" srclang="de" label="Deutsch">
         <p>Dein Browser spielt das Video nicht ab. <a href="media/trailer-de.mp4">Trailer herunterladen (MP4)</a></p>
       </video>
+      <button class="trailer__play" type="button" hidden><span class="trailer__play-icon" aria-hidden="true"></span><span class="trailer__play-label">Trailer abspielen</span> <span class="trailer__play-time">1:15</span></button>
     </div>
-    <p class="trailer__note">Mit Untertiteln. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest.</p>
-    <p class="trailer__note trailer__note--placeholder">Platzhalter: Der Trailer wird gerade produziert. Diese Diashow steht nur an seiner Stelle.</p>
+    <p class="trailer__note">1:15 Minuten, mit Ton. Untertitel lassen sich im Player einschalten. Das Video liegt auf dieser Seite und lädt erst, wenn du es startest: 49 MB, auf kleinen Bildschirmen 18 MB.</p>
+    <p class="trailer__credit">Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Musik: „The Leviathan“ von Eldritch Grim, CC0. <a href="nachweise/">Alle Nachweise</a></p>
   </div>
 </section>
 <section class="place" id="ort" aria-labelledby="place-h">
@@ -366,19 +361,19 @@
       <div class="thennow">
         <figure class="shot " style="--ar:3/2">
       <picture>
-        <source type="image/webp" srcset="media/placeToday-480.webp 480w, media/placeToday-800.webp 800w, media/placeToday-1080.webp 1080w" sizes="(min-width: 62rem) 30rem, 100vw">
-        <img src="media/placeToday-1080.jpg" srcset="media/placeToday-480.jpg 480w, media/placeToday-800.jpg 800w, media/placeToday-1080.jpg 1080w" sizes="(min-width: 62rem) 30rem, 100vw" width="1080" height="720" alt="Platzhalter: Die Karlsbergquelle heute, ein gemauerter Trog am Hang im Herbstwald." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/placeToday-480.avif 480w, media/placeToday-800.avif 800w, media/placeToday-1200.avif 1200w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <source type="image/webp" srcset="media/placeToday-480.webp 480w, media/placeToday-800.webp 800w, media/placeToday-1200.webp 1200w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <img src="media/placeToday-1200.jpg" srcset="media/placeToday-480.jpg 480w, media/placeToday-800.jpg 800w, media/placeToday-1200.jpg 1200w" sizes="(min-width: 62rem) 30rem, 100vw" width="1200" height="800" alt="Blick von der Karlsbergquelle zum Schlossberg heute: dichter Wald, Stamm an Stamm." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter O1, 3:2</span>
-      <figcaption>Die Karlsbergquelle heute</figcaption>
+      <figcaption>Der Blick von der Karlsbergquelle zum Schlossberg, heute</figcaption>
     </figure>
         <figure class="shot " style="--ar:3/2">
       <picture>
-        <source type="image/webp" srcset="media/place1789-480.webp 480w, media/place1789-800.webp 800w, media/place1789-1080.webp 1080w" sizes="(min-width: 62rem) 30rem, 100vw">
-        <img src="media/place1789-1080.jpg" srcset="media/place1789-480.jpg 480w, media/place1789-800.jpg 800w, media/place1789-1080.jpg 1080w" sizes="(min-width: 62rem) 30rem, 100vw" width="1080" height="720" alt="Platzhalter: Derselbe Hang 1789, eine Brunnenstube an der Quelle, oben auf dem Berg das Schloss." loading="lazy" decoding="async">
+        <source type="image/avif" srcset="media/place1789-480.avif 480w, media/place1789-800.avif 800w, media/place1789-1200.avif 1200w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <source type="image/webp" srcset="media/place1789-480.webp 480w, media/place1789-800.webp 800w, media/place1789-1200.webp 1200w" sizes="(min-width: 62rem) 30rem, 100vw">
+        <img src="media/place1789-1200.jpg" srcset="media/place1789-480.jpg 480w, media/place1789-800.jpg 800w, media/place1789-1200.jpg 1200w" sizes="(min-width: 62rem) 30rem, 100vw" width="1200" height="800" alt="Derselbe Blick 1789: ein offener Hang, oben die hellen Gebäude des Schlosses." loading="lazy" decoding="async">
       </picture>
-      <span class="shot__tag">Platzhalter O2, 3:2</span>
-      <figcaption>Derselbe Hang im Spiel, 1789</figcaption>
+      <figcaption>Derselbe Blick im Spiel, 1789</figcaption>
     </figure>
       </div>
     </div>
@@ -524,7 +519,7 @@
       <p>Alle Bilder und Videos dieser Seite sind Aufnahmen aus dem Spiel.</p>
       <p>Gelände und historische Karten: © GeoBasis-DE/LVGL-SL (2026), Datenlizenz Deutschland – Namensnennung – Version 2.0; Daten verändert.</p>
       <p>Wege, Gewässer und Orte: © OpenStreetMap-Mitwirkende, ODbL 1.0.</p>
-      <p>Schloss-Rekonstruktion 1789: eine Hypothese. Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de, CC BY-SA 2.0 DE.</p>
+      <p>Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" rel="license">CC BY-SA 2.0 DE</a>. Das Schloss von 1789 ist eine Hypothese. Die Zeile gilt für den Trailer, das Video am Seitenanfang und alle Bilder, die das Schloss zeigen.</p>
     </section>
     <section>
       <h3>Schriften</h3>
@@ -538,13 +533,14 @@
         <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest">Quellcode</a></li>
         <li><a href="https://github.com/schloss-karlsberg/karlsberg-quest/blob/main/public/assets/LICENSES.json">Lizenzen des Spiels (LICENSES.json)</a></li>
         <li><a href="https://schloss-karlsberg.github.io/karlsberg-quest/neu.html">Neuigkeiten</a></li>
+        <li><a href="nachweise/">Alle Nachweise</a></li>
         <li><a href="impressum/">Impressum</a></li>
         <li><a href="datenschutz/">Datenschutz</a></li>
       </ul>
     </nav>
   </div>
   <div class="foot__base">
-    <p>Stand dieser Seite: Spielversion 0.15.2 vom 9. Dezember 2026. Diese Seite setzt keine Cookies, zählt keine Besuche und lädt nichts von Dritten.</p>
+    <p>Stand dieser Seite: Spielversion 0.15.3 vom 9. Dezember 2026. Diese Seite setzt keine Cookies, zählt keine Besuche und lädt nichts von Dritten.</p>
     <p>Marken gehören ihren Inhabern. Karlsberg Quest ist ein unabhängiges Fanprojekt und steht in keiner Verbindung zur Stadt Homburg, zum WaldPark Schloss Karlsberg oder zu einer Brauerei.</p>
   </div>
 </footer>
