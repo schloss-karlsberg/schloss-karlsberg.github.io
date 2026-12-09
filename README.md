@@ -153,11 +153,13 @@ way: no invented quotes, reviews, numbers or features. The game version on the p
   uses `preload="none"` and defaults to 720p. On wide screens with a fine pointer, JavaScript
   selects 1080p on play if the browser reports no data-saving preference. Both pages link to the
   1080p download. The hero's "Trailer ansehen" link is a plain link to the trailer's section; with
-  JavaScript the same click also starts the film with sound and puts the keyboard focus on it.
+  JavaScript the same click also starts the film with sound and puts the keyboard focus on it;
+  Back from there pauses the film.
   A new cut is a small swap: `node scripts/video.mjs` with the new files (same names), the
   duration and poster in `src/media.mjs`, the description in `src/content/*.mjs` (`trailer`), a
   build. The length on the hero's link, on the play button and in the note all come from that
-  one `duration`.
+  one `duration`, and `scripts/check.mjs` fails when it differs from the length in the files'
+  own headers by more than a second.
 - The five clips of "Was du tust" are each a lazy picture (the clip's first frame) with a video
   over it. A clip gets a file and plays only while it is in view; phones get 540p and at most two
   clips at once, tablets and desktops 720p (WebM where it is clearly smaller and the browser
@@ -177,8 +179,8 @@ to about 31 KiB with gzip):
 
 | | First load, still hero | With the hero loop | "Was du tust", when scrolled through |
 | --- | --- | --- | --- |
-| 1280 px wide, 1× | 480 KiB, 14 requests | + 3.7 MB (1080p) | + 3.8 MB of clips (720p) |
-| 390 px wide, 3× | 530 KiB, 14 requests | + 1.6 MB (720p) | + 2.8 MB of clips (540p) |
+| 1280 px wide, 1× | 483 KiB, 14 requests | + 3.7 MB (1080p) | + 3.8 MB of clips (720p) |
+| 390 px wide, 3× | 533 KiB, 14 requests | + 1.6 MB (720p) | + 2.8 MB of clips (540p) |
 
 The first load now includes the trailer's poster (34 KiB) and the first frames of the five clips
 (about 110 KiB at 1280 px, 190 KiB at 390 px), because both stand right under the hero and the

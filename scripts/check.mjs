@@ -117,6 +117,26 @@ const used = new Set([
   ...[trailer.de, trailer.en].flatMap(({ src, small, captions }) => [src, small, ...captions.map((t) => t.src)]),
 ]);
 for (const file of used) if (!videoNames.includes(file)) fail(file, 'used on the page but not in src/video.json');
+// The length the page prints (hero link, play button, note) must be the files' own: read it from
+// each trailer file's movie header, so a new cut cannot keep the old length by mistake.
+const mp4Seconds = (file) => {
+  const bytes = readFileSync(file);
+  const at = bytes.indexOf('mvhd');
+  if (at < 0) return null;
+  const v1 = bytes[at + 4] === 1;
+  const scale = bytes.readUInt32BE(at + (v1 ? 24 : 16));
+  const length = v1 ? Number(bytes.readBigUInt64BE(at + 28)) : bytes.readUInt32BE(at + 20);
+  return scale ? length / scale : null;
+};
+const [minutes, seconds] = trailer.duration.split(':').map(Number);
+for (const { src, small } of [trailer.de, trailer.en]) {
+  for (const file of [src, small]) {
+    const actual = existsSync(join(site, file)) ? mp4Seconds(join(site, file)) : null;
+    if (actual === null || Math.abs(actual - (minutes * 60 + seconds)) > 1) {
+      fail(file, `trailer.duration in src/media.mjs says ${trailer.duration}, the file runs ${actual?.toFixed(1)} s`);
+    }
+  }
+}
 // a clip file that nothing plays is dead weight on every deploy (the two hero loops stay: one
 // line in site.config.json switches between them)
 for (const [name, { file }] of Object.entries(videoManifest)) {
@@ -227,7 +247,10 @@ for (const [path, { tags, html }] of localFiles) {
     const order = find('section').map(({ a }) => a.id).filter((id) => Object.values(c.ids).includes(id));
     const expected = ['trailer', 'doing', 'journey', 'place', 'play', 'open', 'faq'].map((key) => c.ids[key]);
     if (JSON.stringify(order) !== JSON.stringify(expected)) fail(path, `sections out of order: ${order.join(', ')}`);
-    if (!new RegExp(`<section class="hero"[\\s\\S]*?</section>\\s*<section class="trailer" id="${c.ids.trailer}"`).test(html)) {
+    // (the next <section> after the hero's must be the trailer's: a lazy regex across the hero
+    // would also match with another section in between)
+    const afterHero = html.slice(html.indexOf('<section class="hero"') + 1).match(/<section class="([^"]*)" id="([^"]*)"/);
+    if (!afterHero || afterHero[1] !== 'trailer' || afterHero[2] !== c.ids.trailer) {
       fail(path, 'the trailer must follow the hero directly');
     }
     // The hero's second action goes to the trailer and names the length the manifest records.
